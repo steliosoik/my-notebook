@@ -1,0 +1,1320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Tale of Two Cultures | My Notebook</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+
+  <style>
+    :root {
+      --ink: #303748;
+      --muted: #788092;
+      --border: #e7e9ed;
+      --qual: #668b7d;
+      --qual-bg: #edf4f0;
+      --quant: #7089ad;
+      --quant-bg: #eef2f8;
+      --gold: #b28a5d;
+      --gold-bg: #f8f2e9;
+    }
+
+    .reading-header { margin: 42px 0 28px; }
+    .reading-kicker, .section-kicker {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .reading-header h1 {
+      font-size: clamp(34px, 5vw, 46px);
+      letter-spacing: -1.6px;
+      line-height: 1.08;
+      margin: 12px 0;
+    }
+
+    .reading-subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 700px;
+    }
+
+    .reading-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .meta-pill {
+      padding: 6px 11px;
+      border-radius: 20px;
+      background: var(--gold-bg);
+      color: #987448;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .reading-layout {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 27px;
+      align-items: start;
+    }
+
+    .reading-sidebar {
+      position: sticky;
+      top: 20px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 17px;
+    }
+
+    .reading-sidebar p {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .reading-sidebar a {
+      display: block;
+      padding: 8px 9px;
+      margin: 2px 0;
+      border-radius: 9px;
+      color: #697386;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .reading-sidebar a:hover {
+      background: var(--gold-bg);
+      color: var(--gold);
+    }
+
+    .reading-content { min-width: 0; }
+
+    .content-section {
+      margin-bottom: 32px;
+      scroll-margin-top: 24px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      color: var(--ink);
+      font-size: 22px;
+      letter-spacing: -.5px;
+      margin-top: 5px;
+    }
+
+    .section-index {
+      color: #a1a7b2;
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    .overview-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 22px 24px;
+    }
+
+    .overview-card p {
+      color: #5f6878;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 11px;
+    }
+
+    .overview-card p:last-child { margin-bottom: 0; }
+
+    .thesis-panel {
+      background: var(--ink);
+      border-radius: 20px;
+      padding: 23px 24px;
+      color: white;
+      margin: 20px 0 28px;
+    }
+
+    .thesis-panel .section-kicker { color: #e0c49e; }
+    .thesis-panel h2 {
+      color: white;
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 9px 0;
+    }
+
+    .thesis-panel p {
+      color: #d3d8e2;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .thesis-contrast {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .thesis-side {
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.09);
+    }
+
+    .thesis-side span {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .thesis-side strong {
+      display: block;
+      color: white;
+      font-size: 13px;
+      margin: 7px 0;
+    }
+
+    .thesis-side small {
+      color: #d3d8e2;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .culture-heading {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .culture-label {
+      padding: 15px 17px;
+      border-radius: 14px;
+    }
+
+    .culture-label.qual {
+      background: var(--qual-bg);
+      border: 1px solid #dfeae3;
+    }
+
+    .culture-label.quant {
+      background: var(--quant-bg);
+      border: 1px solid #dfe6f0;
+    }
+
+    .culture-label span {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .culture-label.qual span { color: var(--qual); }
+    .culture-label.quant span { color: var(--quant); }
+
+    .culture-label strong {
+      display: block;
+      color: var(--ink);
+      font-size: 15px;
+      margin: 5px 0;
+    }
+
+    .culture-label small {
+      color: #788092;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .dimension-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dimension {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .dimension-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 15px;
+      background: #f8f9fa;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dimension-number {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #7d8795;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .dimension-top h3 {
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .dimension-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .dimension-side {
+      padding: 14px 15px;
+    }
+
+    .dimension-side.qual {
+      background: linear-gradient(90deg, var(--qual-bg), #fff);
+      border-right: 1px solid var(--border);
+    }
+
+    .dimension-side.quant {
+      background: linear-gradient(90deg, var(--quant-bg), #fff);
+    }
+
+    .dimension-side p {
+      color: #657080;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .dimension-side strong {
+      display: block;
+      font-size: 9px;
+      letter-spacing: .8px;
+      margin-bottom: 6px;
+    }
+
+    .dimension-side.qual strong { color: var(--qual); }
+    .dimension-side.quant strong { color: var(--quant); }
+
+    .dimension-note {
+      padding: 10px 15px;
+      color: #8a765c;
+      background: #fcfaf6;
+      border-top: 1px solid #f0e9dd;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .causal-panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 21px;
+    }
+
+    .causal-panel > p {
+      color: #687282;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .causal-models {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .causal-model {
+      padding: 17px;
+      border-radius: 14px;
+    }
+
+    .causal-model.qual { background: var(--qual-bg); }
+    .causal-model.quant { background: var(--quant-bg); }
+
+    .causal-model span {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .8px;
+    }
+
+    .causal-model.qual span { color: var(--qual); }
+    .causal-model.quant span { color: var(--quant); }
+
+    .causal-model h3 {
+      color: var(--ink);
+      font-size: 15px;
+      margin: 7px 0;
+    }
+
+    .causal-model p {
+      color: #687282;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .causal-diagram {
+      margin-top: 13px;
+      background: rgba(255,255,255,.8);
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      color: #586477;
+      font-size: 11px;
+      font-weight: 750;
+      line-height: 1.8;
+    }
+
+    .logic-explainer {
+      background: var(--gold-bg);
+      border: 1px solid #eee3d2;
+      border-radius: 17px;
+      padding: 19px;
+      margin-top: 14px;
+    }
+
+    .logic-explainer h3 {
+      color: #947348;
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .logic-explainer p {
+      color: #786e60;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .inus-visual {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr;
+      align-items: center;
+      gap: 8px;
+      margin: 15px 0;
+    }
+
+    .inus-box {
+      background: white;
+      border: 1px solid #eee3d2;
+      border-radius: 12px;
+      padding: 13px;
+      text-align: center;
+    }
+
+    .inus-box strong {
+      display: block;
+      color: #947348;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .inus-box small {
+      color: #807767;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .inus-arrow {
+      text-align: center;
+      color: #b28a5d;
+      font-size: 20px;
+    }
+
+    .equifinality {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 21px;
+    }
+
+    .equifinality > p {
+      color: #687282;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .path-diagram {
+      display: grid;
+      grid-template-columns: 1fr 70px 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 17px;
+    }
+
+    .path-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .path {
+      padding: 11px;
+      background: var(--qual-bg);
+      border: 1px solid #dfeae3;
+      border-radius: 10px;
+      color: #58796b;
+      font-size: 10px;
+      font-weight: 750;
+      text-align: center;
+    }
+
+    .path-outcome {
+      padding: 19px 8px;
+      border-radius: 13px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .path-arrows {
+      color: var(--qual);
+      text-align: center;
+      font-size: 19px;
+      line-height: 2.3;
+    }
+
+    .path-caption {
+      margin-top: 12px;
+      color: #7c8592;
+      font-size: 10px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .glossary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .glossary-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .glossary-card h3 {
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .glossary-card p {
+      color: #6b7584;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .glossary-card.wide { grid-column: 1 / -1; }
+
+    .pluralism-panel {
+      background: var(--ink);
+      border-radius: 19px;
+      padding: 22px;
+      margin: 30px 0;
+    }
+
+    .pluralism-panel .section-kicker { color: #e0c49e; }
+    .pluralism-panel h2 {
+      color: white;
+      font-size: 19px;
+      margin: 8px 0 10px;
+    }
+
+    .pluralism-panel p {
+      color: #d3d8e2;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .pluralism-panel strong { color: white; }
+
+    .source-footer {
+      border-top: 1px solid var(--border);
+      padding: 17px 0 45px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .source-footer a { color: var(--gold); }
+
+    @media(max-width: 850px) {
+      .reading-layout { grid-template-columns: 1fr; }
+      .reading-sidebar { position: static; }
+      .reading-sidebar nav { display: flex; flex-wrap: wrap; gap: 3px; }
+      .reading-sidebar a { margin: 0; }
+    }
+
+    @media(max-width: 620px) {
+      .dimension-body, .culture-heading, .causal-models,
+      .thesis-contrast, .glossary { grid-template-columns: 1fr; }
+      .dimension-side.qual {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .glossary-card.wide { grid-column: auto; }
+      .path-diagram { grid-template-columns: 1fr 35px 1fr; gap: 4px; }
+      .inus-visual { grid-template-columns: 1fr; }
+      .inus-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-icon">✳</span>
+      <span>my notebook</span>
+    </a>
+    <nav class="navigation">
+      <a href="../../../index.html">Home</a>
+      <a class="active" href="../index.html">Course</a>
+      <a href="../cheat-sheet.html">Cheat Sheet</a>
+      <a href="../syllabus.html">Syllabus</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <header class="reading-header">
+      <p class="reading-kicker">WEEK 01 / RESEARCH FOUNDATIONS</p>
+      <h1>A Tale of Two Cultures</h1>
+      <p class="reading-subtitle">
+        Contrasting quantitative and qualitative research.
+        Two methodological cultures, two different approaches
+        to causal explanation, and two sets of assumptions
+        about what counts as good evidence.
+      </p>
+      <div class="reading-meta">
+        <span class="meta-pill">James Mahoney & Gary Goertz</span>
+        <span class="meta-pill">2006</span>
+        <span class="meta-pill">Political Analysis · 14(3)</span>
+      </div>
+    </header>
+
+    <div class="reading-layout">
+
+      <aside class="reading-sidebar">
+        <p>ON THIS PAGE</p>
+        <nav>
+          <a href="#overview">Overview</a>
+          <a href="#thesis">The central argument</a>
+          <a href="#dimensions">Ten dimensions</a>
+          <a href="#causation">Two approaches to causation</a>
+          <a href="#inus">INUS causation</a>
+          <a href="#equifinality">Equifinality</a>
+          <a href="#concepts">Core concepts</a>
+          <a href="#pluralism">Methodological pluralism</a>
+        </nav>
+      </aside>
+
+      <article class="reading-content">
+
+        <section class="content-section" id="overview">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE ARGUMENT</p>
+              <h2>Overview</h2>
+            </div>
+            <span class="section-index">01</span>
+          </div>
+
+          <div class="overview-card">
+            <p>
+              Mahoney and Goertz argue that quantitative and qualitative
+              research should be understood as two distinct methodological
+              cultures, each with its own values, assumptions and norms.
+              Their differences extend beyond the use of numbers or words:
+              they concern what researchers seek to explain, how they
+              understand causation, how they select cases and how they
+              evaluate evidence.
+            </p>
+            <p>
+              The central distinction is between a qualitative
+              <strong>causes-of-effects</strong> approach, which seeks
+              to explain particular outcomes in individual cases, and
+              a quantitative <strong>effects-of-causes</strong> approach,
+              which estimates the average effects of independent variables
+              across populations.
+            </p>
+            <p>
+              These different goals produce different standards of
+              methodological practice. Qualitative researchers tend
+              to focus on causal configurations, necessary and sufficient
+              conditions, and case-specific explanations. Quantitative
+              researchers tend to focus on probabilistic relationships,
+              average effects and general patterns across observations.
+              The authors do not argue that one culture is superior.
+              They aim to make their assumptions intelligible to one
+              another and improve communication across traditions.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="thesis">
+          <div class="thesis-panel">
+            <p class="section-kicker">THE CENTRAL DISTINCTION</p>
+            <h2>Different research goals produce different methodological standards.</h2>
+            <p>
+              The authors' comparison is not a contest over which
+              tradition is more scientific. It is an explanation
+              of why practices that make sense within one research
+              culture may appear inappropriate when judged by
+              the standards of the other.
+            </p>
+
+            <div class="thesis-contrast">
+              <div class="thesis-side">
+                <span style="color:#b8cdbf;">QUALITATIVE</span>
+                <strong>Why did this outcome happen?</strong>
+                <small>
+                  Explain a particular outcome by identifying
+                  the combination of conditions and processes
+                  that produced it.
+                </small>
+              </div>
+              <div class="thesis-side">
+                <span style="color:#b8c9e2;">QUANTITATIVE</span>
+                <strong>What is the effect of this cause?</strong>
+                <small>
+                  Estimate how much a variable changes the
+                  probability or value of an outcome across
+                  a population.
+                </small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="dimensions">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE COMPARATIVE FRAMEWORK</p>
+              <h2>Ten dimensions of difference</h2>
+            </div>
+            <span class="section-index">02</span>
+          </div>
+
+          <div class="culture-heading">
+            <div class="culture-label qual">
+              <span>CASE-ORIENTED</span>
+              <strong>Qualitative research</strong>
+              <small>Explaining particular outcomes and causal configurations.</small>
+            </div>
+            <div class="culture-label quant">
+              <span>POPULATION-ORIENTED</span>
+              <strong>Quantitative research</strong>
+              <small>Estimating average effects and population-level patterns.</small>
+            </div>
+          </div>
+
+          <div class="dimension-list">
+
+            <div class="dimension">
+              <div class="dimension-top">
+                <span class="dimension-number">01</span>
+                <h3>Approaches to explanation</h3>
+              </div>
+              <div class="dimension-body">
+                <div class="dimension-side qual">
+                  <strong>CAUSES-OF-EFFECTS</strong>
+                  <p>
+                    Seeks to explain an observed outcome in a
+                    particular case. The outcome is known, and
+                    the researcher investigates the causes that
+                    produced it.
+                  </p>
+                </div>
+                <div class="dimension-side quant">
+                  <strong>EFFECTS-OF-CAUSES</strong>
+                  <p>
+                    Seeks to estimate the average causal effect
+                    of an independent variable across a population.
+                    The focus is on how changes in X affect Y.
+                  </p>
+                </div>
+              </div>
+              <div class="dimension-note">
+                Example: explaining why World War I occurred versus
+                estimating the average effect of alliances on the
+                probability of war.
+              </div>
+            </div>
+
+            <div class="dimension">
+              <div class="dimension-top">
+                <span class="dimension-number">02</span>
+                <h3>Conceptions of causation</h3>
+              </div>
+              <div class="dimension-body">
+                <div class="dimension-side qual">
+                  <strong>LOGICAL CAUSATION</strong>
+                  <p>
+                    Emphasises necessary and sufficient conditions,
+                    causal configurations and set-theoretic logic.
+                    Causes are understood through their relationship
+                    to the outcome in a particular case.
+                  </p>
+                </div>
+                <div class="dimension-side quant">
+                  <strong>PROBABILISTIC CAUSATION</strong>
+                  <p>
+                    Emphasises correlations, probability theory
+                    and statistical contrasts. A cause changes
+                    the probability or expected value of an outcome.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dimension">
+              <div class="dimension-top">
+                <span class="dimension-number">03</span>
+                <h3>Multivariate explanations</h3>
+              </div>
+              <div class="dimension-body">
+                <div class="dimension-side qual">
+                  <strong>CONJUNCTIONS OF CONDITIONS</strong>
+                  <p>
+                    Multiple conditions combine to produce an
+                    outcome. A factor may matter only in the
+                    presence of other factors, rather than having
+                    an independent effect.
+                  </p>
+                </div>
+                <div class="dimension-side quant">
+                  <strong>ADDITIVE CAUSATION</strong>
+                  <p>
+                    Variables are generally modelled as having
+                    separate additive effects. Interaction terms
+                    can capture cases where effects depend on
+                    other variables.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dimension">
+              <div class="dimension-top">
+                <span class="dimension-number">04</span>
+                <h3>Equifinality</h3>
+              </div>
+              <div class="dimension-body">
+                <div class="dimension-side qual">
+                  <strong>MULTIPLE CAUSAL PATHS</strong>
+                  <p>
+                    Different combinations of conditions can
+                    independently produce the same outcome.
+                    Equifinality is a central concept.
+                  </p>
+                </div>
+                <div class="dimension-side quant">
+                  <strong>AVERAGE RELATIONSHIPS</strong>
+                  <p>
+                    Equifinality is not normally a central
+                    analytical concept. Models generally estimate
+                    the average contribution of variables across
+                    observations.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dimension">
+              <div class="dimension-top">
+                <span class="dimension-number">05</span>
+                <h3>Scope and causal generalisation</h3>
+              </div>
+              <div class="dimension-body">
+                <div class="dimension-side qual">
+                  <strong>NARROWER SCOPE</strong>
+                  <p>
+                    Often restricts the scope of a theory to
+                    relatively homogeneous cases in order to
+                    avoid causal heterogeneity and preserve
+                    the validity of case-specific explanations.
+                  </p>
+                </div>
+                <div class="dimension-side quant">
+                  <strong>BROADER SCOPE</strong>
+                  <p>
+                    Often seeks broader populations to increase
+                    statistical leverage and support generalisation
+                    of average causal effects.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dimension">
+              <div class="dimension-top">
+                <span class="dimension-number">06</span>
+                <h3>Case selection practices</h3>
+              </div>
+              <div class="dimension-body">
+                <div class="dimension-side qual">
+                  <strong>OUTCOME-ORIENTED SELECTION</strong>
+                  <p>
+                    Often selects cases where the dependent
+                    variable is present. Researchers may focus
+                    on positive cases and exclude cases where
+                    relevant conditions and outcomes are all absent.
+                  </p>
+                </div>
+                <div class="dimension-side quant">
+                  <strong>INDEPENDENT-VARIABLE SELECTION</strong>
+                  <p>
+                    Ideally selects observations randomly or
+                    through a design based on the independent
+                    variable, then analyses all observations
+                    in the selected sample.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dimension">
+              <div class="dimension-top">
+                <span class="dimension-number">07</span>
+                <h3>Weighting observations</h3>
+              </div>
+              <div class="dimension-body">
+                <div class="dimension-side qual">
+                  <strong>INDIVIDUAL OBSERVATIONS MATTER</strong>
+                  <p>
+                    A single nonconforming case can seriously
+                    challenge a proposed explanation. Researchers
+                    examine the particular evidence and causal
+                    sequence in each case.
+                  </p>
+                </div>
+                <div class="dimension-side quant">
+                  <strong>OVERALL PATTERN MATTERS</strong>
+                  <p>
+                    Observations are generally treated as equally
+                    important ex ante. The overall pattern of
+                    fit and the estimated parameters matter more
+                    than any single observation.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dimension">
+              <div class="dimension-top">
+                <span class="dimension-number">08</span>
+                <h3>Substantively important cases</h3>
+              </div>
+              <div class="dimension-body">
+                <div class="dimension-side qual">
+                  <strong>THEORETICALLY OR HISTORICALLY IMPORTANT</strong>
+                  <p>
+                    Some cases carry special theoretical or
+                    normative importance. A theory may be
+                    seriously challenged if it cannot explain
+                    a major historical event.
+                  </p>
+                </div>
+                <div class="dimension-side quant">
+                  <strong>NO SPECIAL EX ANTE STATUS</strong>
+                  <p>
+                    A historically important case does not
+                    automatically count more than an obscure
+                    one. Cases are generally evaluated through
+                    their contribution to population-level estimates.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dimension">
+              <div class="dimension-top">
+                <span class="dimension-number">09</span>
+                <h3>Lack of fit</h3>
+              </div>
+              <div class="dimension-body">
+                <div class="dimension-side qual">
+                  <strong>EXPLAIN THE DEVIATION</strong>
+                  <p>
+                    A case that does not conform to expectations
+                    should be investigated. Researchers seek
+                    specific factors that explain why it followed
+                    a different causal pattern.
+                  </p>
+                </div>
+                <div class="dimension-side quant">
+                  <strong>MODEL THE ERROR</strong>
+                  <p>
+                    Idiosyncratic factors, randomness and
+                    nonsystematic measurement error can be
+                    treated as part of the error term, provided
+                    they do not systematically bias estimates.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dimension">
+              <div class="dimension-top">
+                <span class="dimension-number">10</span>
+                <h3>Concepts and measurement</h3>
+              </div>
+              <div class="dimension-body">
+                <div class="dimension-side qual">
+                  <strong>CONCEPTUAL VALIDITY</strong>
+                  <p>
+                    Emphasises precise definitions and the
+                    logical structure of concepts. Measurement
+                    problems may require revising the concept
+                    itself and avoiding conceptual stretching.
+                  </p>
+                </div>
+                <div class="dimension-side quant">
+                  <strong>INDICATORS AND MEASUREMENT</strong>
+                  <p>
+                    Emphasises indicators and measurement
+                    validity. Measurement error can be modelled,
+                    and researchers may seek improved indicators
+                    or statistical corrections.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="content-section" id="causation">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE MOST IMPORTANT DISTINCTION</p>
+              <h2>Two approaches to causation</h2>
+            </div>
+            <span class="section-index">03</span>
+          </div>
+
+          <div class="causal-panel">
+            <p>
+              The distinction between causes-of-effects and
+              effects-of-causes explains much of the disagreement
+              between the two traditions. They are not simply
+              asking the same question with different tools.
+              They begin from different explanatory objectives.
+            </p>
+
+            <div class="causal-models">
+              <div class="causal-model qual">
+                <span>QUALITATIVE / CASE-ORIENTED</span>
+                <h3>Causes-of-effects</h3>
+                <p>
+                  Start with an outcome that occurred. Investigate
+                  the particular conditions, combinations and
+                  mechanisms that brought it about.
+                </p>
+                <div class="causal-diagram">
+                  Known outcome Y<br>
+                  ↑<br>
+                  Which causes and conditions produced it?
+                </div>
+              </div>
+
+              <div class="causal-model quant">
+                <span>QUANTITATIVE / POPULATION-ORIENTED</span>
+                <h3>Effects-of-causes</h3>
+                <p>
+                  Start with a proposed cause. Estimate how
+                  variation in that cause affects the outcome
+                  across a population of observations.
+                </p>
+                <div class="causal-diagram">
+                  Variable X<br>
+                  ↓<br>
+                  What is its average effect on Y?
+                </div>
+              </div>
+            </div>
+
+            <div class="logic-explainer">
+              <h3>Why this distinction matters</h3>
+              <p>
+                A qualitative researcher may be dissatisfied
+                with a model that explains the average pattern
+                but fails to account for a major individual case.
+                A quantitative researcher may consider that
+                same model successful if it produces reliable
+                estimates for the population. The disagreement
+                is rooted in different research objectives.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="inus">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">QUALITATIVE CAUSAL LOGIC</p>
+              <h2>INUS causes and causal conjunctions</h2>
+            </div>
+            <span class="section-index">04</span>
+          </div>
+
+          <div class="overview-card">
+            <p>
+              Qualitative research often understands causation
+              through combinations of conditions rather than
+              isolated variables. Drawing on J. L. Mackie's
+              terminology, an INUS cause is an
+              <strong>insufficient but nonredundant part of an
+              unnecessary but sufficient condition</strong>.
+            </p>
+            <p>
+              A factor may be insufficient to produce an outcome
+              on its own, yet necessary within one particular
+              combination of conditions that is sufficient to
+              produce that outcome. Other combinations may
+              independently produce the same outcome.
+            </p>
+
+            <div class="inus-visual">
+              <div class="inus-box">
+                <strong>One condition</strong>
+                <small>
+                  Insufficient on its own, but a necessary
+                  component of a particular causal combination.
+                </small>
+              </div>
+              <div class="inus-arrow">→</div>
+              <div class="inus-box">
+                <strong>Sufficient combination</strong>
+                <small>
+                  The complete configuration is sufficient
+                  to produce the outcome, although other
+                  configurations may also do so.
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <div class="logic-explainer">
+            <h3>Breaking down the acronym</h3>
+            <p>
+              <strong>Insufficient:</strong> the factor cannot
+              produce the outcome by itself.<br><br>
+              <strong>Nonredundant:</strong> it cannot be removed
+              from that particular sufficient combination without
+              the combination losing its sufficiency.<br><br>
+              <strong>Unnecessary:</strong> the same outcome can
+              be produced by another causal combination.<br><br>
+              <strong>Sufficient:</strong> the complete combination
+              produces the outcome under the relevant conditions.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="equifinality">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">MULTIPLE ROUTES TO THE SAME OUTCOME</p>
+              <h2>Equifinality</h2>
+            </div>
+            <span class="section-index">05</span>
+          </div>
+
+          <div class="equifinality">
+            <p>
+              Equifinality refers to the possibility that different
+              causal paths or configurations can produce the same
+              outcome. It is central to qualitative explanations
+              because researchers seek to identify how particular
+              combinations of conditions operate in different cases.
+            </p>
+
+            <div class="path-diagram">
+              <div class="path-list">
+                <div class="path">Path A: X1 + X2 + X3</div>
+                <div class="path">Path B: X1 + X4 + X5</div>
+                <div class="path">Path C: X6 + X7</div>
+              </div>
+              <div class="path-arrows">↘<br>→<br>↗</div>
+              <div class="path-outcome">SAME<br>OUTCOME Y</div>
+            </div>
+
+            <p class="path-caption">
+              Schematic illustration: different configurations
+              can independently generate the same outcome.
+              The particular combination matters.
+            </p>
+
+            <div class="logic-explainer">
+              <h3>Why it matters for research design</h3>
+              <p>
+                If different cases reach the same outcome through
+                different combinations of conditions, assuming
+                one uniform causal effect may obscure important
+                variation. Researchers need to investigate the
+                configurations and scope conditions under which
+                particular causal paths operate.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="concepts">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CONCEPTUAL TOOLKIT</p>
+              <h2>Core concepts</h2>
+            </div>
+            <span class="section-index">06</span>
+          </div>
+
+          <div class="glossary">
+
+            <div class="glossary-card">
+              <h3>Causes-of-effects</h3>
+              <p>
+                An explanatory approach that begins with an
+                observed outcome and investigates the causes
+                that produced it in a particular case.
+              </p>
+            </div>
+
+            <div class="glossary-card">
+              <h3>Effects-of-causes</h3>
+              <p>
+                An explanatory approach that estimates the
+                average effect of an independent variable
+                across a population.
+              </p>
+            </div>
+
+            <div class="glossary-card">
+              <h3>Necessary condition</h3>
+              <p>
+                A condition that must be present for an
+                outcome to occur. Its presence alone does
+                not guarantee the outcome.
+              </p>
+            </div>
+
+            <div class="glossary-card">
+              <h3>Sufficient condition</h3>
+              <p>
+                A condition or combination of conditions
+                whose presence guarantees the outcome
+                within the relevant scope.
+              </p>
+            </div>
+
+            <div class="glossary-card">
+              <h3>INUS cause</h3>
+              <p>
+                An insufficient but nonredundant part of
+                an unnecessary but sufficient combination
+                of conditions.
+              </p>
+            </div>
+
+            <div class="glossary-card">
+              <h3>Equifinality</h3>
+              <p>
+                The existence of multiple, distinct causal
+                paths or configurations that can produce
+                the same outcome.
+              </p>
+            </div>
+
+            <div class="glossary-card">
+              <h3>Causal heterogeneity</h3>
+              <p>
+                The possibility that causal relationships
+                differ across cases, contexts or populations.
+                Broad generalisation may conceal these differences.
+              </p>
+            </div>
+
+            <div class="glossary-card">
+              <h3>Conceptual stretching</h3>
+              <p>
+                Applying a concept to cases for which it
+                is not appropriate, weakening its meaning
+                and analytical precision.
+              </p>
+            </div>
+
+            <div class="glossary-card wide">
+              <h3>Measurement error and conceptual validity</h3>
+              <p>
+                Qualitative researchers tend to focus on
+                whether the concept itself is clearly defined
+                and appropriate for the cases being studied.
+                Quantitative researchers tend to focus on
+                indicators and how measurement error can
+                be identified, modelled or reduced.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="pluralism-panel" id="pluralism">
+          <p class="section-kicker">THE AUTHORS' CONCLUSION</p>
+          <h2>Different goals, different standards. Neither tradition has a monopoly on inference.</h2>
+          <p>
+            Mahoney and Goertz do not present their comparison
+            as a prescription for choosing one tradition over
+            the other. Both seek valid descriptive and causal
+            inferences, but their research goals shape what
+            counts as appropriate evidence and good practice.
+            <strong>Methodological advice must therefore be
+            evaluated in relation to the question being asked.</strong>
+          </p>
+          <p style="margin-top:10px;">
+            The authors also caution against treating the labels
+            qualitative and quantitative as a simple distinction
+            between words and numbers. Their deeper contrast
+            is between case-oriented and population-oriented
+            research, or between outcome explanation and
+            effect estimation.
+          </p>
+        </section>
+
+        <footer class="source-footer">
+          <strong>Source</strong><br>
+          Mahoney, J. & Goertz, G. (2006). “A Tale of Two Cultures:
+          Contrasting Quantitative and Qualitative Research.”
+          <em>Political Analysis</em>, 14(3), 227–249.
+          <br><br>
+          <a href="../index.html">← Back to course readings</a>
+        </footer>
+
+      </article>
+    </div>
+  </main>
+</body>
+</html>
