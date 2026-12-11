@@ -1,0 +1,947 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process-Tracing Methods, Chapters 1–2 | My Notebook</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <style>
+    :root {
+      --ink:#303748;
+      --muted:#788092;
+      --border:#e7e9ed;
+      --green:#668b7d;
+      --green-bg:#edf4f0;
+      --blue:#7089ad;
+      --blue-bg:#eef2f8;
+      --gold:#b28a5d;
+      --gold-bg:#f8f2e9;
+      --purple:#8978a8;
+      --purple-bg:#f2eff7;
+    }
+    .reading-header { margin:42px 0 28px; }
+    .reading-kicker,.section-kicker {
+      color:var(--blue);font-size:10px;font-weight:800;
+      letter-spacing:1.4px;text-transform:uppercase;
+    }
+    .reading-header h1 {
+      font-size:clamp(32px,5vw,45px);letter-spacing:-1.6px;
+      line-height:1.08;margin:12px 0;
+    }
+    .reading-subtitle {
+      color:var(--muted);font-size:14px;line-height:1.7;max-width:740px;
+    }
+    .reading-meta { display:flex;flex-wrap:wrap;gap:8px;margin-top:18px; }
+    .meta-pill {
+      padding:6px 11px;border-radius:20px;background:var(--blue-bg);
+      color:#647d9f;font-size:10px;font-weight:700;
+    }
+    .reading-layout {
+      display:grid;grid-template-columns:190px minmax(0,1fr);
+      gap:27px;align-items:start;
+    }
+    .reading-sidebar {
+      position:sticky;top:20px;background:white;border:1px solid var(--border);
+      border-radius:18px;padding:17px;
+    }
+    .reading-sidebar p {
+      color:var(--muted);font-size:9px;font-weight:800;
+      letter-spacing:1px;margin-bottom:10px;
+    }
+    .reading-sidebar a {
+      display:block;padding:8px 9px;margin:2px 0;border-radius:9px;
+      color:#697386;font-size:11px;line-height:1.4;
+    }
+    .reading-sidebar a:hover { background:var(--blue-bg);color:var(--blue); }
+    .reading-content { min-width:0; }
+    .content-section { margin-bottom:33px;scroll-margin-top:24px; }
+    .section-heading {
+      display:flex;justify-content:space-between;align-items:end;
+      gap:12px;margin-bottom:14px;
+    }
+    .section-heading h2 {
+      color:var(--ink);font-size:22px;letter-spacing:-.5px;margin-top:5px;
+    }
+    .section-index { color:#a1a7b2;font-size:10px;font-weight:750; }
+    .card {
+      background:white;border:1px solid var(--border);
+      border-radius:19px;padding:22px 24px;
+    }
+    .card p {
+      color:#5f6878;font-size:13px;line-height:1.8;margin-bottom:11px;
+    }
+    .card p:last-child { margin-bottom:0; }
+    .dark-panel {
+      background:var(--ink);border-radius:20px;padding:24px;
+      color:white;margin:20px 0 28px;
+    }
+    .dark-panel .section-kicker { color:#b9c9df; }
+    .dark-panel h2 {
+      color:white;font-size:22px;line-height:1.4;margin:9px 0;
+    }
+    .dark-panel p { color:#d3d8e2;font-size:12px;line-height:1.75; }
+    .causal-model {
+      display:grid;grid-template-columns:1fr 1.4fr 1fr;
+      gap:8px;align-items:stretch;margin-top:20px;
+    }
+    .model-node {
+      border-radius:13px;padding:15px 12px;text-align:center;
+      background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .model-node span {
+      display:block;color:#bdcce0;font-size:9px;
+      font-weight:800;letter-spacing:1px;
+    }
+    .model-node strong {
+      display:block;color:white;font-size:15px;margin:8px 0 5px;
+    }
+    .model-node p { font-size:10px;line-height:1.55; }
+    .model-node.mechanism {
+      background:rgba(102,139,125,.22);
+      border-color:rgba(164,205,185,.35);
+    }
+    .model-arrow {
+      display:flex;align-items:center;justify-content:center;
+      color:#bdcce0;font-size:20px;
+    }
+    .model-note {
+      margin-top:12px;color:#cbd5e1;font-size:10px;
+      text-align:center;line-height:1.6;
+    }
+    .distinction-grid {
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    }
+    .distinction {
+      background:white;border:1px solid var(--border);
+      border-radius:15px;padding:17px;
+    }
+    .distinction .label {
+      color:var(--gold);font-size:9px;font-weight:800;
+      letter-spacing:.9px;
+    }
+    .distinction h3 { color:var(--ink);font-size:14px;margin:7px 0; }
+    .distinction p { color:#6b7584;font-size:11px;line-height:1.7; }
+    .distinction.good .label { color:var(--green); }
+    .mechanism-comparison {
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;
+    }
+    .mechanism-card {
+      background:white;border:1px solid var(--border);
+      border-radius:16px;padding:18px;
+    }
+    .mechanism-card.minimalist { border-top:4px solid var(--blue); }
+    .mechanism-card.systems { border-top:4px solid var(--green); }
+    .mechanism-card .tag {
+      font-size:9px;font-weight:800;letter-spacing:1px;
+      color:var(--blue);
+    }
+    .mechanism-card.systems .tag { color:var(--green); }
+    .mechanism-card h3 { color:var(--ink);font-size:16px;margin:8px 0; }
+    .mechanism-card p { color:#6b7584;font-size:11px;line-height:1.7; }
+    .mechanism-card ul {
+      padding-left:16px;margin:10px 0 0;color:#6b7584;
+      font-size:10px;line-height:1.8;
+    }
+    .mechanism-visual {
+      background:#f7f8f9;border:1px solid var(--border);
+      border-radius:12px;padding:12px;margin:13px 0;
+    }
+    .mini-flow {
+      display:flex;align-items:center;justify-content:center;
+      gap:5px;flex-wrap:wrap;
+    }
+    .mini-flow span {
+      padding:7px 9px;border-radius:8px;background:white;
+      border:1px solid var(--border);color:#667285;
+      font-size:9px;font-weight:750;
+    }
+    .mini-flow b { color:#9aa3b0;font-size:12px; }
+    .systems-flow {
+      display:grid;grid-template-columns:1fr 1fr;gap:6px;
+    }
+    .systems-flow span {
+      display:block;background:white;border:1px solid var(--border);
+      border-radius:8px;padding:8px;text-align:center;
+      color:#667285;font-size:9px;
+    }
+    .process-stages { display:grid;gap:12px; }
+    .stage {
+      display:grid;grid-template-columns:48px 1fr;gap:14px;
+      align-items:start;background:white;border:1px solid var(--border);
+      border-radius:16px;padding:18px;
+    }
+    .stage-number {
+      width:39px;height:39px;border-radius:12px;
+      background:var(--blue-bg);color:var(--blue);
+      display:flex;align-items:center;justify-content:center;
+      font-size:15px;font-weight:800;
+    }
+    .stage:nth-child(2) .stage-number {
+      background:var(--green-bg);color:var(--green);
+    }
+    .stage:nth-child(3) .stage-number {
+      background:var(--gold-bg);color:var(--gold);
+    }
+    .stage h3 { color:var(--ink);font-size:14px;margin-bottom:5px; }
+    .stage p { color:#687282;font-size:11px;line-height:1.7; }
+    .stage .stage-question {
+      color:var(--blue);font-size:10px;font-weight:750;margin-top:7px;
+    }
+    .logic-grid {
+      display:grid;grid-template-columns:1fr 1fr;gap:11px;
+    }
+    .logic-card {
+      background:#f7f8f9;border:1px solid var(--border);
+      border-radius:14px;padding:16px;
+    }
+    .logic-card h3 { color:var(--ink);font-size:12px;margin-bottom:6px; }
+    .logic-card p { color:#6d7786;font-size:10px;line-height:1.7; }
+    .logic-card .example {
+      display:block;margin-top:9px;padding-top:9px;
+      border-top:1px solid var(--border);color:var(--green);
+      font-size:10px;font-weight:700;line-height:1.6;
+    }
+    .types-grid {
+      display:grid;grid-template-columns:1fr 1fr;gap:11px;
+    }
+    .type-card {
+      background:white;border:1px solid var(--border);
+      border-radius:15px;padding:16px;
+    }
+    .type-card .type-label {
+      font-size:9px;font-weight:800;letter-spacing:.8px;color:var(--purple);
+    }
+    .type-card h3 { color:var(--ink);font-size:13px;margin:7px 0; }
+    .type-card p { color:#6d7786;font-size:10px;line-height:1.7; }
+    .type-card .purpose {
+      display:block;margin-top:9px;color:var(--green);
+      font-size:10px;font-weight:750;
+    }
+    .comparison-strip {
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;
+    }
+    .comparison-box {
+      border-radius:14px;padding:16px;background:var(--blue-bg);
+    }
+    .comparison-box:last-child { background:var(--green-bg); }
+    .comparison-box strong {
+      display:block;color:#5f789b;font-size:11px;margin-bottom:6px;
+    }
+    .comparison-box:last-child strong { color:#5c8372; }
+    .comparison-box p { color:#68778a;font-size:10px;line-height:1.7; }
+    .concept-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+    .concept {
+      background:white;border:1px solid var(--border);
+      border-radius:13px;padding:14px;
+    }
+    .concept h3 { color:var(--ink);font-size:11px;margin-bottom:5px; }
+    .concept p { color:#6c7685;font-size:10px;line-height:1.65; }
+    .takeaway {
+      background:var(--ink);border-radius:19px;padding:23px;margin:30px 0;
+    }
+    .takeaway .section-kicker { color:#b9c9df; }
+    .takeaway h2 { color:white;font-size:20px;margin:8px 0 10px; }
+    .takeaway p { color:#d3d8e2;font-size:12px;line-height:1.75; }
+    .source-footer {
+      border-top:1px solid var(--border);padding:17px 0 45px;
+      color:var(--muted);font-size:10px;line-height:1.7;
+    }
+    .source-footer a { color:var(--blue); }
+    @media(max-width:850px) {
+      .reading-layout { grid-template-columns:1fr; }
+      .reading-sidebar { position:static; }
+      .reading-sidebar nav { display:flex;flex-wrap:wrap;gap:3px; }
+      .reading-sidebar a { margin:0; }
+    }
+    @media(max-width:620px) {
+      .distinction-grid,.mechanism-comparison,.logic-grid,
+      .types-grid,.comparison-strip,.concept-grid {
+        grid-template-columns:1fr;
+      }
+      .causal-model { grid-template-columns:1fr; }
+      .model-arrow { transform:rotate(90deg); }
+      .stage { grid-template-columns:40px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-icon">✳</span>
+      <span>my notebook</span>
+    </a>
+    <nav class="navigation">
+      <a href="../../../index.html">Home</a>
+      <a class="active" href="../index.html">Course</a>
+      <a href="../cheat-sheet.html">Cheat Sheet</a>
+      <a href="../syllabus.html">Syllabus</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <header class="reading-header">
+      <p class="reading-kicker">WEEK 03 / WITHIN-CASE METHODS</p>
+      <h1>Process-Tracing Methods</h1>
+      <p class="reading-subtitle">
+        What exactly are we tracing when we investigate
+        causal mechanisms? Beach and Pedersen establish
+        the foundations of process-tracing by distinguishing
+        causal mechanisms from event sequences and
+        intervening variables, then examining how mechanisms
+        can be theorised and studied within cases.
+      </p>
+      <div class="reading-meta">
+        <span class="meta-pill">Derek Beach &amp; Rasmus Brun Pedersen</span>
+        <span class="meta-pill">2019</span>
+        <span class="meta-pill">Chapters 1 and 2</span>
+        <span class="meta-pill">University of Michigan Press</span>
+      </div>
+    </header>
+
+    <div class="reading-layout">
+      <aside class="reading-sidebar">
+        <p>ON THIS PAGE</p>
+        <nav>
+          <a href="#overview">Overview</a>
+          <a href="#mechanism">The causal mechanism</a>
+          <a href="#not-mechanism">What is not a mechanism?</a>
+          <a href="#understandings">Two understandings</a>
+          <a href="#architecture">Three components</a>
+          <a href="#variants">Process-tracing variants</a>
+          <a href="#causation">Causal assumptions</a>
+          <a href="#concepts">Core concepts</a>
+          <a href="#takeaway">Takeaway</a>
+        </nav>
+      </aside>
+
+      <article class="reading-content">
+        <section class="content-section" id="overview">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE ARGUMENT</p>
+              <h2>Overview</h2>
+            </div>
+            <span class="section-index">01</span>
+          </div>
+          <div class="card">
+            <p>
+              Beach and Pedersen define process-tracing as a
+              method for tracing causal mechanisms through
+              detailed, within-case empirical analysis. Its
+              distinctive contribution is to shift attention
+              away from the relationship between causes and
+              outcomes alone and towards the productive
+              processes that connect them.
+            </p>
+            <p>
+              Chapter 1 establishes three components of the
+              method: theorising causal mechanisms, identifying
+              their observable empirical manifestations, and
+              using comparative methods to select cases and
+              support generalisation. Chapter 2 clarifies
+              what causal mechanisms actually are. A mechanism
+              is not simply a chronology of events or an
+              intervening variable. It is a causal process
+              operating within a case.
+            </p>
+            <p>
+              The authors distinguish minimalist and systems
+              understandings of mechanisms. The appropriate
+              approach depends on the research situation:
+              a rough mechanism sketch can be useful for an
+              initial plausibility probe, while a fully
+              unpacked mechanism is needed for more rigorous
+              analysis of how the causal process operates.
+            </p>
+          </div>
+
+          <div class="dark-panel">
+            <p class="section-kicker">THE CORE LOGIC</p>
+            <h2>Process-tracing opens the black box between a cause and an outcome.</h2>
+            <p>
+              Instead of asking only whether X is associated
+              with Y, it asks what process was triggered,
+              how it operated, and what empirical traces
+              it left behind.
+            </p>
+            <div class="causal-model">
+              <div class="model-node">
+                <span>STARTING POINT</span>
+                <strong>Cause (X)</strong>
+                <p>A condition or set of conditions that triggers the process.</p>
+              </div>
+              <div class="model-arrow">→</div>
+              <div class="model-node mechanism">
+                <span>THE OBJECT OF INVESTIGATION</span>
+                <strong>Mechanism (M)</strong>
+                <p>Entities and activities that produce the causal connection.</p>
+              </div>
+            </div>
+            <div class="model-note">The mechanism produces the outcome (Y), which is the phenomenon to be explained.</div>
+            <div class="model-node" style="margin-top:12px;">
+              <span>RESULT</span>
+              <strong>Outcome (Y)</strong>
+              <p>The event or condition whose production the researcher seeks to explain.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="mechanism">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CHAPTER 2</p>
+              <h2>What is a causal mechanism?</h2>
+            </div>
+            <span class="section-index">02</span>
+          </div>
+          <div class="card">
+            <p>
+              A causal mechanism is a process triggered by
+              a cause, or a set of causes, that links it to
+              an outcome through a productive relationship.
+              The mechanism is not itself the cause. It is
+              what connects the cause to the outcome and
+              explains how the outcome was produced.
+            </p>
+            <p>
+              This changes the analytical focus. Rather than
+              treating causation as a relationship between
+              two variables, process-tracing investigates
+              the causal process in between. The researcher
+              seeks evidence of the mechanism's operation
+              within a real-world case.
+            </p>
+          </div>
+          <div class="distinction-grid" style="margin-top:13px;">
+            <div class="distinction">
+              <span class="label">VARIABLE-CENTRED QUESTION</span>
+              <h3>Does X affect Y?</h3>
+              <p>
+                Focuses on whether variation in a cause
+                is associated with variation in an outcome.
+              </p>
+            </div>
+            <div class="distinction good">
+              <span class="label">MECHANISM-CENTRED QUESTION</span>
+              <h3>How does X produce Y?</h3>
+              <p>
+                Focuses on the process through which a
+                cause generates an outcome in a particular case.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="not-mechanism">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">A NECESSARY DISTINCTION</p>
+              <h2>What a causal mechanism is not</h2>
+            </div>
+            <span class="section-index">03</span>
+          </div>
+          <div class="mechanism-comparison">
+            <div class="mechanism-card minimalist">
+              <span class="tag">NOT SUFFICIENT</span>
+              <h3>A sequence of events</h3>
+              <p>
+                A narrative can reconstruct what happened
+                and in what order without explaining how
+                the events were causally connected.
+              </p>
+              <div class="mechanism-visual">
+                <div class="mini-flow">
+                  <span>Actor A acts</span><b>→</b>
+                  <span>Actor B reacts</span><b>→</b>
+                  <span>Outcome</span>
+                </div>
+              </div>
+              <p>
+                This tells us who did what, but not why
+                the first event produced the next. A
+                chronology is not yet a causal explanation.
+              </p>
+            </div>
+            <div class="mechanism-card minimalist">
+              <span class="tag">NOT THE SAME THING</span>
+              <h3>An intervening variable</h3>
+              <p>
+                An intervening-variable approach treats
+                the mechanism as a variable situated
+                between X and Y, and studies whether
+                its variation makes a difference.
+              </p>
+              <div class="mechanism-visual">
+                <div class="mini-flow">
+                  <span>X</span><b>→</b>
+                  <span>M</span><b>→</b>
+                  <span>Y</span>
+                </div>
+              </div>
+              <p>
+                This can be useful for studying mediation
+                across cases, but it does not by itself
+                explain how the causal process operates
+                within a case.
+              </p>
+            </div>
+          </div>
+          <div class="card" style="margin-top:13px;">
+            <p>
+              The distinction is important because process-tracing
+              aims to study the operation of a mechanism,
+              not merely to identify a middle variable or
+              reconstruct a sequence. An event narrative
+              may provide material for causal analysis,
+              but the researcher must still explain the
+              productive links between events.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="understandings">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">TWO COMPATIBLE APPROACHES</p>
+              <h2>Minimalist and systems understandings</h2>
+            </div>
+            <span class="section-index">04</span>
+          </div>
+          <div class="card">
+            <p>
+              Beach and Pedersen identify two understandings
+              of causal mechanisms that are compatible with
+              case-based process-tracing. They are not simply
+              competing definitions. They represent different
+              levels of analytical ambition, appropriate
+              to different stages and situations in research.
+            </p>
+          </div>
+          <div class="mechanism-comparison">
+            <div class="mechanism-card minimalist">
+              <span class="tag">MINIMALIST UNDERSTANDING</span>
+              <h3>A mechanism sketch</h3>
+              <p>
+                The mechanism is theorised at a relatively
+                high level of abstraction. The causal process
+                linking X and Y is not unpacked in detail.
+                The focus is on finding evidence that a
+                proposed mechanism may have operated.
+              </p>
+              <div class="mechanism-visual">
+                <div class="mini-flow">
+                  <span>Cause</span><b>→</b>
+                  <span>Black box</span><b>→</b>
+                  <span>Outcome</span>
+                </div>
+              </div>
+              <ul>
+                <li>Useful when confidence in the causal
+                  relationship is initially low.</li>
+                <li>Can function as a plausibility probe.</li>
+                <li>Helps narrow down which mechanisms
+                  merit detailed investigation.</li>
+                <li>Does not provide the same depth of
+                  causal inference as a fully unpacked
+                  mechanism.</li>
+              </ul>
+            </div>
+            <div class="mechanism-card systems">
+              <span class="tag">SYSTEMS UNDERSTANDING</span>
+              <h3>An unpacked mechanism</h3>
+              <p>
+                The mechanism is understood as a system
+                composed of entities and activities whose
+                interactions produce the outcome. The
+                researcher specifies the parts and the
+                causal logic connecting them.
+              </p>
+              <div class="mechanism-visual">
+                <div class="systems-flow">
+                  <span>Entity 1</span>
+                  <span>Entity 2</span>
+                  <span>Activity 1</span>
+                  <span>Activity 2</span>
+                </div>
+              </div>
+              <ul>
+                <li>Useful when there is a strong theoretical
+                  reason to expect a particular mechanism.</li>
+                <li>Allows detailed theoretical and empirical
+                  scrutiny of each part.</li>
+                <li>Examines how entities and activities
+                  interact to produce the outcome.</li>
+                <li>Provides a more developed account of
+                  the causal process.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="comparison-strip">
+            <div class="comparison-box">
+              <strong>When uncertainty is high</strong>
+              <p>
+                Begin with a minimalist sketch. Search
+                for empirical traces that suggest whether
+                a causal mechanism might link X and Y.
+              </p>
+            </div>
+            <div class="comparison-box">
+              <strong>When the mechanism is plausible</strong>
+              <p>
+                Unpack the mechanism. Investigate its
+                entities, activities and interactions
+                in a more rigorous, step-by-step manner.
+              </p>
+            </div>
+          </div>
+          <div class="card" style="margin-top:13px;">
+            <p>
+              The authors' discussion of Tannenwald's
+              nuclear taboo research illustrates the
+              minimalist approach. The existence of norms
+              was proposed as a reason nuclear weapons
+              were not used, but the precise process through
+              which norms produced nonuse was not fully
+              unpacked. This can be a reasonable initial
+              strategy when the researcher is still
+              investigating whether the causal link exists.
+              A subsequent study could investigate the
+              mechanism's internal operation in greater detail.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="architecture">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CHAPTER 1</p>
+              <h2>The three components of process-tracing</h2>
+            </div>
+            <span class="section-index">05</span>
+          </div>
+          <p style="color:#687282;font-size:12px;line-height:1.7;margin-bottom:14px;">
+            Process-tracing is not a single act of collecting
+            documents or reconstructing events. It combines
+            three connected research tasks.
+          </p>
+          <div class="process-stages">
+            <div class="stage">
+              <div class="stage-number">01</div>
+              <div>
+                <h3>Theorise the causal mechanism</h3>
+                <p>
+                  Develop an account of the process that
+                  links a cause or set of causes to an
+                  outcome. Specify what mechanism is
+                  expected to operate and why.
+                </p>
+                <p class="stage-question">
+                  What process could plausibly connect X to Y?
+                </p>
+              </div>
+            </div>
+            <div class="stage">
+              <div class="stage-number">02</div>
+              <div>
+                <h3>Identify observable empirical manifestations</h3>
+                <p>
+                  Mechanisms leave empirical fingerprints
+                  when they operate. Researchers identify
+                  observable traces that should be present
+                  if the theorised mechanism is functioning,
+                  then assess the evidence within the case.
+                </p>
+                <p class="stage-question">
+                  What should we observe if this mechanism actually operated?
+                </p>
+              </div>
+            </div>
+            <div class="stage">
+              <div class="stage-number">03</div>
+              <div>
+                <h3>Select cases and consider generalisation</h3>
+                <p>
+                  Comparative methods help researchers
+                  select appropriate cases and assess
+                  whether findings from one case can
+                  illuminate other causally similar cases.
+                  Generalisation requires attention to
+                  contextual differences and the scope
+                  within which a mechanism operates.
+                </p>
+                <p class="stage-question">
+                  Which cases are relevant, and where might the mechanism also operate?
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:13px;">
+            <p>
+              The three components are interdependent.
+              Theoretical expectations guide what evidence
+              to look for; empirical findings can lead
+              researchers to revise the mechanism; and
+              comparisons help establish the contexts
+              in which the explanation may apply.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="variants">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">RESEARCH PURPOSE</p>
+              <h2>Four variants of process-tracing</h2>
+            </div>
+            <span class="section-index">06</span>
+          </div>
+          <div class="card">
+            <p>
+              The book distinguishes four variants according
+              to the purpose of the research. They differ
+              in whether the researcher begins with a
+              developed theory, seeks to develop one,
+              revises an existing explanation, or aims
+              to explain a particular historical outcome.
+            </p>
+          </div>
+          <div class="types-grid" style="margin-top:13px;">
+            <div class="type-card">
+              <span class="type-label">01 / TESTING</span>
+              <h3>Theory-testing process-tracing</h3>
+              <p>
+                Tests whether a theorised causal mechanism
+                operated as expected in a case. The
+                researcher begins with a specified
+                theoretical explanation and examines
+                its empirical implications.
+              </p>
+              <span class="purpose">Purpose: assess an existing theory.</span>
+            </div>
+            <div class="type-card">
+              <span class="type-label">02 / BUILDING</span>
+              <h3>Theory-building process-tracing</h3>
+              <p>
+                Develops a causal mechanism through
+                empirical investigation. The researcher
+                uses evidence from the case to formulate
+                an explanatory account.
+              </p>
+              <span class="purpose">Purpose: develop a theoretical mechanism.</span>
+            </div>
+            <div class="type-card">
+              <span class="type-label">03 / REVISION</span>
+              <h3>Theoretical-revision process-tracing</h3>
+              <p>
+                Revises an existing theoretical explanation
+                when empirical evidence reveals that
+                the proposed mechanism is incomplete,
+                inaccurate or needs modification.
+              </p>
+              <span class="purpose">Purpose: improve or modify an existing theory.</span>
+            </div>
+            <div class="type-card">
+              <span class="type-label">04 / EXPLAINING OUTCOMES</span>
+              <h3>Explaining-outcome process-tracing</h3>
+              <p>
+                Seeks to explain a particular historical
+                outcome in its own right. It is less
+                concerned with developing generalisable
+                theoretical claims across a population
+                of causally similar cases.
+              </p>
+              <span class="purpose">Purpose: explain a specific historical case.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="causation">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CAUSAL FOUNDATIONS</p>
+              <h2>What kind of causal claims can we make?</h2>
+            </div>
+            <span class="section-index">07</span>
+          </div>
+          <div class="logic-grid">
+            <div class="logic-card">
+              <h3>Ontological determinism</h3>
+              <p>
+                In a particular case, the mechanism either
+                operated or it did not. The underlying
+                causal process is treated as a real feature
+                of the world, not merely a probability
+                assigned by the researcher.
+              </p>
+            </div>
+            <div class="logic-card">
+              <h3>Epistemological uncertainty</h3>
+              <p>
+                Researchers may not know with certainty
+                whether the mechanism operated. Evidence
+                is incomplete, ambiguous or difficult to
+                observe, so conclusions remain uncertain.
+              </p>
+            </div>
+            <div class="logic-card">
+              <h3>Asymmetric causation</h3>
+              <p>
+                Finding evidence that a mechanism operated
+                in one case does not automatically show
+                what happens when it is absent, or that
+                it operates in other contexts.
+              </p>
+            </div>
+            <div class="logic-card">
+              <h3>Mechanistic heterogeneity</h3>
+              <p>
+                A similar outcome may be produced by
+                different mechanisms in different cases.
+                Context can shape how a causal process
+                operates, so generalisation requires
+                attention to causal similarity.
+              </p>
+            </div>
+          </div>
+          <div class="card" style="margin-top:13px;">
+            <p>
+              Mechanisms need not be independently necessary
+              or sufficient for an outcome. They can
+              contribute alongside other causes and
+              contextual conditions. Nor must every part
+              of a mechanism be directly observable:
+              researchers can infer the operation of
+              mechanisms from observable empirical
+              fingerprints and the theoretical expectations
+              associated with them.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="concepts">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CONCEPTUAL TOOLKIT</p>
+              <h2>Core concepts</h2>
+            </div>
+            <span class="section-index">08</span>
+          </div>
+          <div class="concept-grid">
+            <div class="concept">
+              <h3>Process-tracing</h3>
+              <p>
+                A method for tracing causal mechanisms
+                through detailed within-case empirical
+                analysis.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Causal mechanism</h3>
+              <p>
+                A productive causal process triggered
+                by a cause or set of causes that links
+                them to an outcome.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Empirical fingerprints</h3>
+              <p>
+                Observable traces left by the operation
+                of a theorised causal mechanism in a case.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Minimalist mechanism</h3>
+              <p>
+                A relatively abstract mechanism sketch
+                that does not unpack the causal process
+                in detail.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Systems understanding</h3>
+              <p>
+                A view of mechanisms as systems of
+                entities and activities whose interactions
+                produce outcomes.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Entities</h3>
+              <p>
+                The actors or objects that engage in
+                activities within a causal mechanism.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Activities</h3>
+              <p>
+                The actions or operations performed by
+                entities that contribute to producing
+                the outcome.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Plausibility probe</h3>
+              <p>
+                An initial investigation used to assess
+                whether a proposed causal mechanism may
+                have operated before undertaking more
+                detailed tracing.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Within-case analysis</h3>
+              <p>
+                Empirical investigation of causal processes
+                within a particular case rather than
+                relying only on cross-case relationships.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Causally homogeneous population</h3>
+              <p>
+                A population of cases within which the
+                relevant causal mechanisms are sufficiently
+                similar for findings to be generalised.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="takeaway" id="takeaway">
+          <p class="section-kicker">THE CENTRAL TAKEAWAY</p>
+          <h2>Do not confuse describing what happened with explaining how it happened.</h2>
+          <p>
+            Beach and Pedersen establish process-tracing
+            as a method for investigating the causal
+            mechanisms that connect causes and outcomes
+            within cases. Its analytical strength lies
+            in theorising mechanisms, identifying their
+            observable fingerprints and using comparison
+            to consider their scope. The distinction
+            between minimalist and systems understandings
+            is particularly important: researchers can
+            begin with a rough mechanism sketch, but
+            stronger causal explanations require unpacking
+            the entities, activities and interactions
+            through which the mechanism produces an outcome.
+          </p>
+        </section>
+
+        <footer class="source-footer">
+          <strong>Source</strong><br>
+          Beach, D. &amp; Pedersen, R.B. (2019).
+          <em>Process-Tracing Methods: Foundations and Guidelines</em>.
+          University of Michigan Press. Chapters 1 and 2.
+          <br><br>
+          <a href="../index.html">← Back to course readings</a>
+        </footer>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
