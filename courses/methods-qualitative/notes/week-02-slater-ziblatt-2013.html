@@ -1,0 +1,1031 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Enduring Indispensability of the Controlled Comparison | My Notebook</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <style>
+    :root {
+      --ink:#303748;
+      --muted:#788092;
+      --border:#e7e9ed;
+      --green:#668b7d;
+      --green-bg:#edf4f0;
+      --blue:#7089ad;
+      --blue-bg:#eef2f8;
+      --gold:#b28a5d;
+      --gold-bg:#f8f2e9;
+      --purple:#8978a8;
+      --purple-bg:#f2eff7;
+    }
+    .reading-header { margin:42px 0 28px; }
+    .reading-kicker,.section-kicker {
+      color:var(--blue);font-size:10px;font-weight:800;
+      letter-spacing:1.4px;text-transform:uppercase;
+    }
+    .reading-header h1 {
+      font-size:clamp(32px,5vw,45px);letter-spacing:-1.6px;
+      line-height:1.08;margin:12px 0;
+    }
+    .reading-subtitle {
+      color:var(--muted);font-size:14px;line-height:1.7;max-width:740px;
+    }
+    .reading-meta { display:flex;flex-wrap:wrap;gap:8px;margin-top:18px; }
+    .meta-pill {
+      padding:6px 11px;border-radius:20px;background:var(--blue-bg);
+      color:#647d9f;font-size:10px;font-weight:700;
+    }
+    .reading-layout {
+      display:grid;grid-template-columns:190px minmax(0,1fr);
+      gap:27px;align-items:start;
+    }
+    .reading-sidebar {
+      position:sticky;top:20px;background:white;border:1px solid var(--border);
+      border-radius:18px;padding:17px;
+    }
+    .reading-sidebar p {
+      color:var(--muted);font-size:9px;font-weight:800;
+      letter-spacing:1px;margin-bottom:10px;
+    }
+    .reading-sidebar a {
+      display:block;padding:8px 9px;margin:2px 0;border-radius:9px;
+      color:#697386;font-size:11px;line-height:1.4;
+    }
+    .reading-sidebar a:hover { background:var(--blue-bg);color:var(--blue); }
+    .reading-content { min-width:0; }
+    .content-section { margin-bottom:33px;scroll-margin-top:24px; }
+    .section-heading {
+      display:flex;justify-content:space-between;align-items:end;
+      gap:12px;margin-bottom:14px;
+    }
+    .section-heading h2 {
+      color:var(--ink);font-size:22px;letter-spacing:-.5px;margin-top:5px;
+    }
+    .section-index { color:#a1a7b2;font-size:10px;font-weight:750; }
+    .card {
+      background:white;border:1px solid var(--border);
+      border-radius:19px;padding:22px 24px;
+    }
+    .card p {
+      color:#5f6878;font-size:13px;line-height:1.8;margin-bottom:11px;
+    }
+    .card p:last-child { margin-bottom:0; }
+    .thesis-panel {
+      background:var(--ink);border-radius:20px;padding:24px;
+      color:white;margin:20px 0 28px;
+    }
+    .thesis-panel .section-kicker { color:#b9c9df; }
+    .thesis-panel h2 {
+      color:white;font-size:22px;line-height:1.4;margin:9px 0;
+    }
+    .thesis-panel p { color:#d3d8e2;font-size:12px;line-height:1.75; }
+    .validity-bridge {
+      display:grid;grid-template-columns:1fr 54px 1fr;gap:8px;
+      align-items:stretch;margin-top:19px;
+    }
+    .validity-side {
+      border-radius:14px;padding:16px;background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .validity-side span {
+      display:block;font-size:9px;font-weight:800;
+      letter-spacing:1px;color:#bdcce0;
+    }
+    .validity-side strong {
+      display:block;font-size:16px;color:white;margin:7px 0;
+    }
+    .validity-side p { font-size:10px;line-height:1.6;color:#d0d7e1; }
+    .bridge-arrow {
+      display:flex;align-items:center;justify-content:center;
+      color:#c2d1e4;font-size:22px;
+    }
+    .argument-grid {
+      display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:15px;
+    }
+    .argument-card {
+      background:#f7f8f9;border:1px solid var(--border);
+      border-radius:14px;padding:16px;
+    }
+    .argument-card strong {
+      display:block;color:var(--ink);font-size:12px;margin-bottom:6px;
+    }
+    .argument-card p { color:#758091;font-size:11px;line-height:1.7; }
+    .argument-card .tag {
+      display:inline-block;color:var(--blue);font-size:9px;
+      font-weight:800;letter-spacing:.7px;margin-bottom:8px;
+    }
+    .myth-grid {
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    }
+    .myth-card {
+      border:1px solid var(--border);border-radius:16px;
+      overflow:hidden;background:white;
+    }
+    .myth-head { padding:13px 15px;background:#f7f3ed; }
+    .myth-head span {
+      color:#a48763;font-size:9px;font-weight:800;letter-spacing:1px;
+    }
+    .myth-body { padding:15px; }
+    .myth-body h3 { color:var(--ink);font-size:14px;margin-bottom:7px; }
+    .myth-body p { color:#6b7584;font-size:11px;line-height:1.7; }
+    .myth-body .correction {
+      border-top:1px solid var(--border);padding-top:10px;margin-top:10px;
+      color:var(--green);font-weight:700;
+    }
+    .criteria-stack { display:grid;gap:12px; }
+    .criterion {
+      display:grid;grid-template-columns:55px 1fr;gap:14px;
+      background:white;border:1px solid var(--border);
+      border-radius:16px;padding:18px;
+    }
+    .criterion-number {
+      width:43px;height:43px;border-radius:13px;
+      display:flex;align-items:center;justify-content:center;
+      background:var(--green-bg);color:var(--green);
+      font-size:17px;font-weight:800;
+    }
+    .criterion:nth-child(2) .criterion-number {
+      background:var(--blue-bg);color:var(--blue);
+    }
+    .criterion:nth-child(3) .criterion-number {
+      background:var(--gold-bg);color:var(--gold);
+    }
+    .criterion h3 { color:var(--ink);font-size:15px;margin-bottom:6px; }
+    .criterion p { color:#687282;font-size:11px;line-height:1.75; }
+    .criterion .criterion-question {
+      color:var(--green);font-size:10px;font-weight:750;margin-top:8px;
+    }
+    .variation-visual {
+      background:#f7f8f9;border:1px solid var(--border);
+      border-radius:16px;padding:18px;margin-top:15px;
+    }
+    .variation-visual h3 { color:var(--ink);font-size:12px;margin-bottom:12px; }
+    .variation-range {
+      display:flex;gap:5px;align-items:center;margin:10px 0;
+    }
+    .variation-range span {
+      flex:1;text-align:center;padding:11px 3px;border-radius:9px;
+      background:#e9edf2;color:#69778a;font-size:9px;font-weight:750;
+    }
+    .variation-range span.selected { background:#dceae2;color:#4f806b; }
+    .variation-range span.selected-alt { background:#e5e0ef;color:#786894; }
+    .variation-caption {
+      color:#8992a0;font-size:9px;line-height:1.6;
+    }
+    .case-example {
+      background:#f7f8f9;border:1px solid var(--border);
+      border-radius:18px;padding:20px;margin-top:14px;
+    }
+    .case-example h3 { color:var(--ink);font-size:15px;margin-bottom:8px; }
+    .case-example p { color:#687282;font-size:11px;line-height:1.75; }
+    .country-row {
+      display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px;
+    }
+    .country {
+      background:white;border:1px solid var(--border);
+      border-radius:12px;padding:12px;
+    }
+    .country span {
+      display:block;color:#9aa2ad;font-size:8px;
+      font-weight:800;letter-spacing:.8px;
+    }
+    .country strong {
+      display:block;color:var(--ink);font-size:12px;margin:6px 0;
+    }
+    .country p { color:#758091;font-size:9px;line-height:1.55; }
+    .coalition-flow {
+      display:grid;grid-template-columns:1fr 35px 1fr 35px 1fr;
+      gap:5px;align-items:center;margin-top:15px;
+    }
+    .coalition-node {
+      text-align:center;background:white;border:1px solid var(--border);
+      border-radius:12px;padding:13px 8px;
+    }
+    .coalition-node strong {
+      display:block;color:var(--ink);font-size:10px;margin-bottom:5px;
+    }
+    .coalition-node span { color:#7a8492;font-size:9px;line-height:1.5; }
+    .coalition-arrow {
+      text-align:center;color:var(--gold);font-size:19px;
+    }
+    .case-comparison {
+      display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px;
+    }
+    .case-country {
+      background:white;border:1px solid var(--border);
+      border-radius:13px;padding:14px;
+    }
+    .case-country h4 { color:var(--ink);font-size:12px;margin-bottom:7px; }
+    .case-country p { color:#6e7887;font-size:10px;line-height:1.65; }
+    .case-country .outcome {
+      display:block;margin-top:9px;padding:6px 8px;border-radius:8px;
+      background:var(--green-bg);color:var(--green);
+      font-size:9px;font-weight:800;
+    }
+    .case-country .outcome.alt {
+      background:var(--gold-bg);color:#9c7c53;
+    }
+    .portability-line {
+      margin:18px 0 0;padding:16px;border-radius:13px;
+      background:var(--blue-bg);color:#617b9f;
+      font-size:11px;line-height:1.7;
+    }
+    .portability-line strong { color:#536e92; }
+    .limitations {
+      display:grid;grid-template-columns:1fr 1fr;gap:11px;
+    }
+    .limitation {
+      background:white;border:1px solid var(--border);
+      border-radius:14px;padding:16px;
+    }
+    .limitation h3 { color:var(--ink);font-size:12px;margin-bottom:6px; }
+    .limitation p { color:#6d7786;font-size:10px;line-height:1.7; }
+    .concept-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+    .concept {
+      background:white;border:1px solid var(--border);
+      border-radius:13px;padding:14px;
+    }
+    .concept h3 { color:var(--ink);font-size:11px;margin-bottom:5px; }
+    .concept p { color:#6c7685;font-size:10px;line-height:1.65; }
+    .takeaway {
+      background:var(--ink);border-radius:19px;padding:23px;margin:30px 0;
+    }
+    .takeaway .section-kicker { color:#b9c9df; }
+    .takeaway h2 { color:white;font-size:20px;margin:8px 0 10px; }
+    .takeaway p { color:#d3d8e2;font-size:12px;line-height:1.75; }
+    .source-footer {
+      border-top:1px solid var(--border);padding:17px 0 45px;
+      color:var(--muted);font-size:10px;line-height:1.7;
+    }
+    .source-footer a { color:var(--blue); }
+    @media(max-width:850px) {
+      .reading-layout { grid-template-columns:1fr; }
+      .reading-sidebar { position:static; }
+      .reading-sidebar nav { display:flex;flex-wrap:wrap;gap:3px; }
+      .reading-sidebar a { margin:0; }
+    }
+    @media(max-width:620px) {
+      .myth-grid,.argument-grid,.limitations,.concept-grid {
+        grid-template-columns:1fr;
+      }
+      .validity-bridge { grid-template-columns:1fr; }
+      .bridge-arrow { transform:rotate(90deg); }
+      .country-row,.case-comparison { grid-template-columns:1fr; }
+      .coalition-flow { grid-template-columns:1fr; }
+      .coalition-arrow { transform:rotate(90deg); }
+      .criterion { grid-template-columns:43px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-icon">✳</span>
+      <span>my notebook</span>
+    </a>
+    <nav class="navigation">
+      <a href="../../../index.html">Home</a>
+      <a class="active" href="../index.html">Course</a>
+      <a href="../cheat-sheet.html">Cheat Sheet</a>
+      <a href="../syllabus.html">Syllabus</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <header class="reading-header">
+      <p class="reading-kicker">WEEK 02 / CONTROLLED COMPARISON</p>
+      <h1>The Enduring Indispensability of the Controlled Comparison</h1>
+      <p class="reading-subtitle">
+        Why carefully designed qualitative comparisons can
+        generate both internally sound causal explanations
+        and externally portable theories. Slater and Ziblatt
+        challenge the assumption that generalisation belongs
+        primarily to large-N research.
+      </p>
+      <div class="reading-meta">
+        <span class="meta-pill">Dan Slater &amp; Daniel Ziblatt</span>
+        <span class="meta-pill">2013</span>
+        <span class="meta-pill">Comparative Political Studies · 46(10)</span>
+        <span class="meta-pill">pp. 1301–1327</span>
+      </div>
+    </header>
+
+    <div class="reading-layout">
+      <aside class="reading-sidebar">
+        <p>ON THIS PAGE</p>
+        <nav>
+          <a href="#overview">Overview</a>
+          <a href="#validity">The validity debate</a>
+          <a href="#myth">The multimethod critique</a>
+          <a href="#conditions">Three conditions</a>
+          <a href="#putnam">Putnam and Wilkinson</a>
+          <a href="#luebbert">Luebbert's comparison</a>
+          <a href="#transfer">Testing transferability</a>
+          <a href="#limits">Limits and qualifications</a>
+          <a href="#concepts">Core concepts</a>
+          <a href="#takeaway">Takeaway</a>
+        </nav>
+      </aside>
+
+      <article class="reading-content">
+        <section class="content-section" id="overview">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE ARGUMENT</p>
+              <h2>Overview</h2>
+            </div>
+            <span class="section-index">01</span>
+          </div>
+          <div class="card">
+            <p>
+              Slater and Ziblatt defend controlled comparison
+              against two criticisms. Quantitatively oriented
+              scholars have questioned whether small-N
+              comparisons can support generalisable causal
+              claims. Meanwhile, some qualitative methodologists
+              have increasingly treated within-case analysis
+              as the principal route to internal validity,
+              leaving external validity to large-N research.
+            </p>
+            <p>
+              The authors argue that this division of labour
+              is misleading. Controlled comparisons can generate
+              both internal and external validity when they
+              are designed around general variables or mechanisms,
+              representative variation and theoretical control
+              over rival explanations.
+            </p>
+            <p>
+              Their argument is not that small-N comparisons
+              can produce universal explanations or replace
+              statistical research. Rather, carefully selected
+              cases can establish the portability of causal
+              arguments beyond the cases from which they
+              were originally developed. Process tracing is
+              part of this comparative method, not an alternative
+              to it.
+            </p>
+          </div>
+
+          <div class="thesis-panel">
+            <p class="section-kicker">THE CENTRAL CLAIM</p>
+            <h2>Internal validity and external validity are goals of causal inference, not properties owned by particular methods.</h2>
+            <p>
+              The key question is not whether a researcher uses
+              qualitative or quantitative methods. It is whether
+              the research design produces a credible causal
+              explanation that travels beyond the cases studied.
+            </p>
+            <div class="validity-bridge">
+              <div class="validity-side">
+                <span>WITHIN THE SAMPLE</span>
+                <strong>Internal validity</strong>
+                <p>Does the causal argument correctly explain the cases actually studied?</p>
+              </div>
+              <div class="bridge-arrow">↔</div>
+              <div class="validity-side">
+                <span>BEYOND THE SAMPLE</span>
+                <strong>External validity</strong>
+                <p>Does the argument also explain relevant cases that were not used to generate it?</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="validity">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE METHODOLOGICAL PROBLEM</p>
+              <h2>Multiple validities, not simply multiple methods</h2>
+            </div>
+            <span class="section-index">02</span>
+          </div>
+          <div class="card">
+            <p>
+              Comparative researchers face a tension between
+              explaining particular cases accurately and
+              developing arguments that apply to a broader
+              population. Detailed explanations often require
+              many context-specific variables, while broader
+              claims require more abstract and parsimonious
+              concepts.
+            </p>
+            <p>
+              Slater and Ziblatt question the assumption that
+              these goals must be divided between qualitative
+              and quantitative methods. The type of analysis
+              does not automatically determine the type of
+              validity it can establish.
+            </p>
+            <div class="argument-grid">
+              <div class="argument-card">
+                <span class="tag">INTERNAL VALIDITY</span>
+                <strong>Correctness within studied cases</strong>
+                <p>
+                  The causal inference must adequately account
+                  for the evidence and alternative explanations
+                  in the cases included in the research.
+                </p>
+              </div>
+              <div class="argument-card">
+                <span class="tag">EXTERNAL VALIDITY</span>
+                <strong>Portability beyond studied cases</strong>
+                <p>
+                  The argument must illuminate cases outside
+                  the original sample, including cases that
+                  played no role in generating the hypothesis.
+                </p>
+              </div>
+            </div>
+            <p style="margin-top:15px;">
+              The authors use a specifically comparative
+              understanding of external validity: a hypothesis
+              should hold across more than one country, and
+              at least some of the additional cases should
+              be genuinely out of sample. Researchers therefore
+              need to be transparent about which cases generated
+              the argument and which subsequently tested it.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="myth">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CHALLENGING CONVENTIONAL WISDOM</p>
+              <h2>The limits of the multimethod formula</h2>
+            </div>
+            <span class="section-index">03</span>
+          </div>
+          <p style="color:#687282;font-size:12px;line-height:1.7;margin-bottom:14px;">
+            The authors challenge what they describe as an
+            assumed elective affinity between methods and
+            forms of validity.
+          </p>
+          <div class="myth-grid">
+            <div class="myth-card">
+              <div class="myth-head"><span>THE CONVENTIONAL ASSUMPTION</span></div>
+              <div class="myth-body">
+                <h3>Qualitative research provides internal validity</h3>
+                <p>
+                  Deep within-case analysis establishes the
+                  causal process in a particular country.
+                  Its findings remain tied to that context.
+                </p>
+                <p class="correction">
+                  The correction: qualitative controlled
+                  comparisons can also establish portability.
+                </p>
+              </div>
+            </div>
+            <div class="myth-card">
+              <div class="myth-head"><span>THE CONVENTIONAL ASSUMPTION</span></div>
+              <div class="myth-body">
+                <h3>Quantitative research provides external validity</h3>
+                <p>
+                  Large-N analysis establishes generalisable
+                  causal relationships across a broad population.
+                </p>
+                <p class="correction">
+                  The correction: quantitative analysis can
+                  establish internal validity when its data
+                  come from within a single country.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:13px;">
+            <p>
+              The multimethod turn is valuable, but the authors
+              reject the idea that combining methods is itself
+              the solution to the validity problem. What matters
+              is how each part of the research design contributes
+              to causal inference. A study may use quantitative
+              analysis to explain variation within one country
+              and qualitative controlled comparison to show
+              that its explanation travels beyond it.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="conditions">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE AUTHORS' FRAMEWORK</p>
+              <h2>Three conditions for portable comparisons</h2>
+            </div>
+            <span class="section-index">04</span>
+          </div>
+          <p style="color:#687282;font-size:12px;line-height:1.7;margin-bottom:14px;">
+            The authors identify three conditions that make
+            controlled comparisons more capable of generating
+            external validity. They work together rather than
+            operating as independent checklist items.
+          </p>
+          <div class="criteria-stack">
+            <div class="criterion">
+              <div class="criterion-number">01</div>
+              <div>
+                <h3>General variables and mechanisms</h3>
+                <p>
+                  Research questions and findings should be
+                  expressed through concepts that travel beyond
+                  the specific cases. Researchers should reduce
+                  proper names and context-specific descriptions
+                  without erasing the historical particularities
+                  that make the cases intelligible.
+                </p>
+                <p class="criterion-question">
+                  Can the explanation be stated without depending entirely on the name of a country?
+                </p>
+              </div>
+            </div>
+            <div class="criterion">
+              <div class="criterion-number">02</div>
+              <div>
+                <h3>Representative variation</h3>
+                <p>
+                  The selected cases should capture the relevant
+                  range of outcomes in a broader population.
+                  The authors call one approach to this
+                  <strong>typological representativeness</strong>:
+                  using established, exhaustive and mutually
+                  exclusive categories to identify the relevant
+                  range of outcomes.
+                </p>
+                <p class="criterion-question">
+                  Does the comparison capture the variation the theory is meant to explain?
+                </p>
+              </div>
+            </div>
+            <div class="criterion">
+              <div class="criterion-number">03</div>
+              <div>
+                <h3>Theoretical control over alternatives</h3>
+                <p>
+                  Cases should be selected with explicit
+                  attention to rival explanations. Researchers
+                  need not find perfectly matched cases or
+                  natural experiments. Instead, theoretical
+                  knowledge should guide selection toward
+                  cases whose variation challenges existing
+                  explanations.
+                </p>
+                <p class="criterion-question">
+                  Have plausible rival explanations been controlled or made less convincing?
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="variation-visual">
+            <h3>Representative variation is about covering the relevant outcome space</h3>
+            <div class="variation-range">
+              <span>Outcome A</span>
+              <span class="selected">Outcome B</span>
+              <span>Outcome C</span>
+              <span class="selected-alt">Outcome D</span>
+            </div>
+            <p class="variation-caption">
+              Schematic illustration: a comparison should be
+              designed around the full range of theoretically
+              relevant outcomes, rather than only the cases
+              that are easiest to access or most familiar.
+            </p>
+          </div>
+          <div class="card" style="margin-top:13px;">
+            <p>
+              Where established typologies are unavailable,
+              or outcomes are continuous, researchers can
+              use broader descriptive statistics to identify
+              the range of variation in the population.
+              The authors connect this to Lieberman's nested
+              research design. Once the relevant variation
+              and scope conditions are established, cases
+              can be selected to represent that variation.
+            </p>
+            <p>
+              Control is not achieved by mechanically matching
+              every possible variable. It comes from theoretical
+              engagement with rival explanations and choosing
+              cases in which those alternatives cannot easily
+              account for the observed variation.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="putnam">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">ILLUSTRATING THE ARGUMENT</p>
+              <h2>Putnam and Wilkinson</h2>
+            </div>
+            <span class="section-index">05</span>
+          </div>
+          <div class="case-example">
+            <h3>Putnam: Making Democracy Work</h3>
+            <p>
+              Putnam's research examines social capital and
+              government performance across Italian regions.
+              His quantitative analysis tests the relationship
+              within Italy, supporting the internal validity
+              of the argument. His controlled comparison of
+              northern and southern Italian regions provides
+              the representative variation that makes the
+              argument appear relevant beyond Italy.
+            </p>
+            <div class="country-row">
+              <div class="country">
+                <span>COMPARATIVE CASE</span>
+                <strong>Northern Italy</strong>
+                <p>High civic engagement and stronger institutional performance.</p>
+              </div>
+              <div class="country">
+                <span>COMPARATIVE CASE</span>
+                <strong>Southern Italy</strong>
+                <p>Weaker civic networks and poorer institutional performance.</p>
+              </div>
+              <div class="country">
+                <span>THEORETICAL CLAIM</span>
+                <strong>Social capital</strong>
+                <p>Helps explain variation in the performance of democratic institutions.</p>
+              </div>
+            </div>
+            <div class="portability-line">
+              <strong>Why it matters:</strong> The statistical
+              analysis establishes the relationship within
+              Italy. The controlled comparison captures a
+              wide range of institutional variation, helping
+              readers see why the explanation might apply
+              to other political settings.
+            </div>
+          </div>
+
+          <div class="case-example">
+            <h3>Wilkinson: Votes and Violence</h3>
+            <p>
+              Wilkinson argues that electoral incentives help
+              explain why some Indian states experience more
+              ethnic violence than others. His quantitative
+              analysis tests the argument within India.
+              Qualitative comparisons then examine cases
+              beyond India, including Romania, Malaysia and
+              Ireland, to assess whether the explanation
+              travels to other contexts.
+            </p>
+            <div class="portability-line">
+              <strong>Why it matters:</strong> The comparison
+              across countries is not simply another method
+              added to a quantitative study. It directly
+              tests whether the proposed causal explanation
+              can illuminate cases outside its original
+              empirical setting.
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="luebbert">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE CENTRAL ILLUSTRATION</p>
+              <h2>Luebbert: From interwar Europe to Southeast Asia</h2>
+            </div>
+            <span class="section-index">06</span>
+          </div>
+          <div class="card">
+            <p>
+              The authors' main demonstration of transferability
+              is Gregory Luebbert's <em>Liberalism, Fascism,
+              or Social Democracy</em> (1991). Luebbert explains
+              why interwar European democracies developed
+              into different regime types through a comparative
+              framework centred on class coalitions and
+              relations between urban elites and rural society.
+            </p>
+            <p>
+              His explanation uses general variables rather
+              than country-specific descriptions. It also
+              captures representative variation across
+              different regime outcomes, allowing the theory
+              to explain more than one historical pathway.
+            </p>
+            <h3 style="color:var(--ink);font-size:13px;margin:18px 0 5px;">
+              The proposed causal mechanism
+            </h3>
+            <div class="coalition-flow">
+              <div class="coalition-node">
+                <strong>Urban left mobilisation</strong>
+                <span>Attempts to organise workers and rural populations.</span>
+              </div>
+              <div class="coalition-arrow">→</div>
+              <div class="coalition-node">
+                <strong>Reactionary alliance</strong>
+                <span>Rural elites and conservative forces mobilise against the left.</span>
+              </div>
+              <div class="coalition-arrow">→</div>
+              <div class="coalition-node">
+                <strong>Fascist pathway</strong>
+                <span>Mass mobilisation contributes to violent authoritarian outcomes.</span>
+              </div>
+            </div>
+            <p style="margin-top:17px;">
+              Luebbert's framework distinguishes among liberal
+              democracy, social democracy, fascism and
+              traditional dictatorship. Slater and Ziblatt
+              argue that this typological range gives the
+              original comparison a strong basis for
+              generalisation.
+            </p>
+          </div>
+
+          <div class="case-example">
+            <h3>Testing the argument beyond its original setting</h3>
+            <p>
+              Slater and Ziblatt show how Luebbert's explanation
+              can illuminate political developments in Cold
+              War Southeast Asia. In particular, they examine
+              Indonesia and Thailand, where urban leftist
+              mobilisation into the countryside contributed
+              to reactionary rural mobilisation and violent
+              authoritarian outcomes.
+            </p>
+            <div class="case-comparison">
+              <div class="case-country">
+                <h4>Indonesia</h4>
+                <p>
+                  The PKI expanded its organisation and
+                  mobilisation among rural populations.
+                  This helped trigger a powerful anticommunist
+                  reaction involving military and rural forces.
+                </p>
+                <span class="outcome alt">Violent reactionary outcome</span>
+              </div>
+              <div class="case-country">
+                <h4>Thailand</h4>
+                <p>
+                  Student and urban leftist activism extended
+                  into the countryside. Reactionary groups,
+                  including the Village Scouts, became
+                  important in the violent backlash.
+                </p>
+                <span class="outcome alt">Violent reactionary outcome</span>
+              </div>
+              <div class="case-country">
+                <h4>Philippines</h4>
+                <p>
+                  Student activism did not develop into
+                  comparable rural mobilisation. Marcos's
+                  authoritarian takeover lacked the same
+                  mass rural violence.
+                </p>
+                <span class="outcome">Contrasting pathway</span>
+              </div>
+            </div>
+            <div class="portability-line">
+              <strong>The analytical achievement:</strong>
+              A framework developed to explain interwar
+              European regime outcomes is used to illuminate
+              variation in authoritarian breakdown in a
+              different region and historical period.
+              The argument travels because its mechanisms
+              are expressed in general terms, not because
+              the cases are historically identical.
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="transfer">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">WHAT GENERALISATION MEANS HERE</p>
+              <h2>Transferability is a matter of degree</h2>
+            </div>
+            <span class="section-index">07</span>
+          </div>
+          <div class="card">
+            <p>
+              Slater and Ziblatt do not claim that a controlled
+              comparison can prove that a theory applies
+              universally. Evidence from the original sample
+              cannot, by itself, confirm an out-of-sample
+              hypothesis. What it can provide is direct
+              evidence of limited transferability and a
+              theoretical foundation for wider transferability.
+            </p>
+            <p>
+              An explanation that holds in one additional
+              case has some external validity. An explanation
+              that illuminates many cases and successfully
+              identifies the relevant causal mechanisms
+              has stronger external validity. The degree
+              of transferability depends on how well the
+              argument travels and how convincingly it
+              explains the new evidence.
+            </p>
+            <div class="argument-grid">
+              <div class="argument-card">
+                <span class="tag">QUALITATIVE OUT-OF-SAMPLE TEST</span>
+                <strong>Demonstrates portability</strong>
+                <p>
+                  A carefully selected additional case can
+                  show that the argument explains a context
+                  beyond the original sample.
+                </p>
+              </div>
+              <div class="argument-card">
+                <span class="tag">LARGE-N TEST</span>
+                <strong>Can confirm wider reach</strong>
+                <p>
+                  Statistical testing across a broader
+                  population can provide additional evidence
+                  about how widely the argument applies.
+                </p>
+              </div>
+            </div>
+            <p style="margin-top:15px;">
+              The authors therefore challenge the idea that
+              a theory only becomes externally valid after
+              a large-N cross-national test. Such tests can
+              confirm external validity, but a well-designed
+              controlled comparison may already have
+              established it to some degree.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="limits">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">QUALIFICATIONS</p>
+              <h2>Limits and methodological cautions</h2>
+            </div>
+            <span class="section-index">08</span>
+          </div>
+          <div class="limitations">
+            <div class="limitation">
+              <h3>No inferential miracles</h3>
+              <p>
+                Within-sample evidence cannot conclusively
+                establish how a theory performs in every
+                unobserved case. Controlled comparisons
+                provide evidence and foundations for
+                transferability, not universal proof.
+              </p>
+            </div>
+            <div class="limitation">
+              <h3>Representativeness is difficult</h3>
+              <p>
+                Researchers must justify how their selected
+                cases reflect the relevant population.
+                Typologies can help, but they are themselves
+                open to scholarly revision.
+              </p>
+            </div>
+            <div class="limitation">
+              <h3>Perfect control is unrealistic</h3>
+              <p>
+                Cases rarely function as natural experiments.
+                Control depends on theoretically informed
+                selection and engagement with rival
+                explanations, not mechanical matching.
+              </p>
+            </div>
+            <div class="limitation">
+              <h3>Scope conditions matter</h3>
+              <p>
+                The researcher must identify the conditions
+                under which a causal argument is expected
+                to apply. Transferability is limited by
+                the scope of the theory and its mechanisms.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="concepts">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CONCEPTUAL TOOLKIT</p>
+              <h2>Core concepts</h2>
+            </div>
+            <span class="section-index">09</span>
+          </div>
+          <div class="concept-grid">
+            <div class="concept">
+              <h3>Controlled comparison</h3>
+              <p>
+                A comparative design that strategically selects
+                cases with contrasting outcomes despite shared
+                characteristics, or similar outcomes despite
+                contrasting characteristics.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Internal validity</h3>
+              <p>
+                The correctness of a causal hypothesis with
+                respect to the sample of cases actually
+                studied.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>External validity</h3>
+              <p>
+                The correctness of a causal hypothesis beyond
+                the original sample, in the broader population
+                of inference.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Transferability</h3>
+              <p>
+                The capacity of a causal argument developed
+                in particular cases to explain outcomes
+                in additional, out-of-sample cases.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Typological representativeness</h3>
+              <p>
+                Representing the relevant range of outcomes
+                through established categories that are
+                mutually exclusive and collectively exhaustive.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Representative variation</h3>
+              <p>
+                Selecting cases that capture the relevant
+                range of variation in a broader population,
+                rather than focusing on a narrow subset.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Scope conditions</h3>
+              <p>
+                The contextual and theoretical boundaries
+                specifying where a causal argument is expected
+                to apply.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Conjunctural causation</h3>
+              <p>
+                Causal outcomes produced through combinations
+                of conditions rather than the independent
+                effect of a single factor.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>General variables and mechanisms</h3>
+              <p>
+                Abstract explanatory concepts that can be
+                applied across different cases and contexts,
+                rather than descriptions tied to one country.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Out-of-sample test</h3>
+              <p>
+                An assessment of a hypothesis in cases that
+                did not contribute to its original development.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="takeaway" id="takeaway">
+          <p class="section-kicker">THE CENTRAL TAKEAWAY</p>
+          <h2>Generalisation is a problem of research design, not a monopoly of statistical methods.</h2>
+          <p>
+            Slater and Ziblatt revive controlled comparison
+            by showing how it can connect detailed causal
+            explanations to broader theoretical claims.
+            The method's strength lies in combining general
+            mechanisms, representative variation and
+            theoretical control over rival explanations.
+            Putnam's Italian regions and Luebbert's comparison
+            of interwar Europe with Cold War Southeast Asia
+            demonstrate how qualitative comparisons can
+            make causal arguments portable. The goal is
+            not simply to use multiple methods, but to
+            achieve multiple forms of validity.
+          </p>
+        </section>
+
+        <footer class="source-footer">
+          <strong>Source</strong><br>
+          Slater, D. &amp; Ziblatt, D. (2013).
+          “The Enduring Indispensability of the Controlled
+          Comparison.” <em>Comparative Political Studies</em>,
+          46(10), 1301–1327.
+          <br><br>
+          <a href="../index.html">← Back to course readings</a>
+        </footer>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
