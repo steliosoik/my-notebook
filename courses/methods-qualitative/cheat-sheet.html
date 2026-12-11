@@ -1,0 +1,2532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qualitative Methods | Exam Guide</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+
+  <style>
+    :root {
+      --ink: #25312b;
+      --muted: #748078;
+      --green: #668d79;
+      --green-dark: #41664f;
+      --green-soft: #edf4ef;
+      --blue: #edf3f9;
+      --blue-dark: #55718e;
+      --purple: #f2eff8;
+      --purple-dark: #75638e;
+      --sand: #f8f3e9;
+      --sand-dark: #8a7652;
+      --line: #e6ebe7;
+      --surface: #fff;
+      --page: #f5f7f5;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.68;
+    }
+
+    a {
+      color: var(--green-dark);
+      text-decoration: none;
+      border-bottom: 1px solid #c8d9cd;
+    }
+
+    a:hover {
+      color: #294d38;
+      border-color: #527b68;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: auto;
+      padding: 13px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 750;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      border: 0;
+    }
+
+    .top-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: .86rem;
+    }
+
+    .top-links a {
+      color: var(--muted);
+      border: 0;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 54px 28px 100px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .72rem;
+      font-weight: 750;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      margin: 0 0 14px;
+      max-width: 790px;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      background: #e9eeea;
+      color: #56665d;
+      border-radius: 30px;
+      padding: 5px 11px;
+      font-size: .76rem;
+      font-weight: 650;
+    }
+
+    .page-nav {
+      margin: 30px 0 26px;
+      padding: 13px 16px;
+      background: rgba(255,255,255,.85);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 17px;
+      font-size: .79rem;
+    }
+
+    .page-nav strong {
+      color: var(--muted);
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-right: 3px;
+    }
+
+    .page-nav a {
+      border: 0;
+      color: var(--green-dark);
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #eaf2ec, #edf2f7);
+      border: 1px solid #e1eae3;
+      border-radius: 24px;
+      padding: 27px 30px;
+      margin: 0 0 42px;
+    }
+
+    .hero h2 {
+      margin: 0 0 9px;
+      font-size: 1.15rem;
+      letter-spacing: -.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 850px;
+      color: #52635a;
+    }
+
+    .hero strong { color: #2f4d3c; }
+
+    section {
+      scroll-margin-top: 90px;
+      margin: 0 0 55px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 21px;
+    }
+
+    .number {
+      flex: 0 0 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: .9rem;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      line-height: 1.2;
+      letter-spacing: -.04em;
+      margin: 0 0 6px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin: 0;
+      font-size: .94rem;
+      max-width: 790px;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      letter-spacing: -.02em;
+      margin: 0 0 9px;
+    }
+
+    p { margin: 0 0 13px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      padding: 24px 26px;
+      margin-bottom: 15px;
+      box-shadow: 0 3px 12px rgba(32,42,39,.025);
+    }
+
+    .case-label {
+      display: inline-block;
+      font-size: .69rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .case-title {
+      font-size: 1.27rem;
+      letter-spacing: -.035em;
+      margin-bottom: 11px;
+    }
+
+    .case-context {
+      color: #59665f;
+      font-size: .95rem;
+    }
+
+    .case-question {
+      background: var(--sand);
+      border-radius: 13px;
+      padding: 15px 18px;
+      color: #655b48;
+      font-size: .93rem;
+      margin: 18px 0;
+    }
+
+    .case-question strong {
+      display: block;
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 5px;
+      color: var(--sand-dark);
+    }
+
+    .subheading {
+      margin: 23px 0 10px;
+      font-size: .98rem;
+      letter-spacing: -.015em;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 15px 0;
+    }
+
+    .decision {
+      background: #f7f9f7;
+      border-radius: 13px;
+      padding: 16px 17px;
+    }
+
+    .decision h4 {
+      font-size: .76rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: #718078;
+      margin: 0 0 8px;
+    }
+
+    .decision p {
+      font-size: .9rem;
+      margin: 0;
+    }
+
+    .concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 16px 0 9px;
+    }
+
+    .concepts a {
+      display: inline-block;
+      border: 1px solid #dce8df;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: .78rem;
+      font-weight: 650;
+    }
+
+    .concepts a.blue {
+      background: var(--blue);
+      border-color: #dce6f0;
+      color: var(--blue-dark);
+    }
+
+    .concepts a.purple {
+      background: var(--purple);
+      border-color: #e5def1;
+      color: var(--purple-dark);
+    }
+
+    .reasoning {
+      border-left: 3px solid #91b29d;
+      padding: 4px 0 4px 16px;
+      margin: 19px 0 0;
+      color: #4e5e55;
+      font-size: .92rem;
+    }
+
+    .reasoning strong { color: #344b3c; }
+
+    .warning {
+      background: #fbf5e9;
+      border: 1px solid #f0e7d4;
+      color: #716044;
+      border-radius: 13px;
+      padding: 15px 18px;
+      font-size: .89rem;
+      margin-top: 16px;
+    }
+
+    .blue-panel {
+      background: #f1f5fa;
+      border: 1px solid #e3eaf2;
+      border-radius: 17px;
+      padding: 21px 23px;
+      margin: 17px 0;
+    }
+
+    .blue-panel h3 { color: #4e6781; }
+
+    .purple-panel {
+      background: #f5f2fa;
+      border: 1px solid #e9e2f1;
+      border-radius: 17px;
+      padding: 21px 23px;
+      margin: 17px 0;
+    }
+
+    .purple-panel h3 { color: #6b5b89; }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      gap: 13px;
+      margin: 17px 0;
+    }
+
+    .step {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 31px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .step::before {
+      content: counter(step);
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    .step p {
+      margin: 1px 0 0;
+      font-size: .92rem;
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 15px 0;
+    }
+
+    .compare > div {
+      padding: 17px;
+      border-radius: 14px;
+      background: #f7f8f7;
+    }
+
+    .compare h4 {
+      margin: 0 0 8px;
+      font-size: .91rem;
+    }
+
+    .compare p {
+      font-size: .89rem;
+      margin: 0;
+      color: #59665f;
+    }
+
+    .flowline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin: 17px 0;
+    }
+
+    .flowline span {
+      background: #f0f4f1;
+      border: 1px solid #e0e8e2;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: .82rem;
+      font-weight: 650;
+      color: #496653;
+    }
+
+    .flowline i {
+      color: #9aa79e;
+      font-style: normal;
+    }
+
+    .exam-box {
+      background: #263b32;
+      color: #edf4ef;
+      border-radius: 22px;
+      padding: 27px 29px;
+      margin: 25px 0;
+    }
+
+    .exam-box h3 { color: #fff; font-size: 1.2rem; }
+    .exam-box p { color: #d3e0d7; }
+    .exam-box .step p { color: #d3e0d7; }
+    .exam-box .step::before {
+      background: #405c4c;
+      color: #e3eee6;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #f7f9f7;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: .89rem;
+    }
+
+    .check span {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      margin-top: 60px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 36px 17px 70px; }
+      .topbar-inner { padding: 12px 17px; }
+      .top-links { gap: 12px; }
+      .decision-grid, .compare, .checklist {
+        grid-template-columns: 1fr;
+      }
+      .card { padding: 19px; }
+      .hero { padding: 22px; }
+      .page-nav { gap: 8px 13px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html">My Notebook</a>
+      <nav class="top-links">
+        <a href="index.html">Course</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="cheat-sheet.html">Exam guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Methods in Political Science · Qualitative Track</div>
+    <h1>The qualitative methods exam guide</h1>
+    <p class="subtitle">
+      An applied guide to designing, conducting and defending qualitative
+      political research. Work through research problems, methodological
+      decisions and the reasoning that connects them.
+    </p>
+
+    <div class="meta">
+      <span class="pill">Leiden University</span>
+      <span class="pill">2026–2027</span>
+      <span class="pill">Cumulative exam</span>
+      <span class="pill">Application-focused</span>
+    </div>
+
+    <nav class="page-nav" aria-label="On this page">
+      <strong>On this page</strong>
+      <a href="#logic">Research logic</a>
+      <a href="#cases">Case selection</a>
+      <a href="#causation">Causation</a>
+      <a href="#fieldwork">Fieldwork</a>
+      <a href="#archives">Archives</a>
+      <a href="#language">Language</a>
+      <a href="#quality">Research quality</a>
+      <a href="#exam">Exam strategy</a>
+    </nav>
+
+    <div class="hero">
+      <h2>What this guide is designed to help you do</h2>
+      <p>
+        The exam is cumulative and application-based. You will not be asked
+        to reproduce summaries of individual readings. You will need to
+        demonstrate that you can translate a research problem into a
+        defensible methodological design. That means identifying what
+        you want to know, determining what evidence would help you know it,
+        selecting appropriate methods and explaining the limitations
+        of the resulting claims.
+        <strong>Think of this guide as a framework for methodological
+        reasoning, not a glossary of methods.</strong>
+      </p>
+    </div>
+
+    <!-- SECTION 1 -->
+    <section id="logic">
+      <div class="section-heading">
+        <div class="number">01</div>
+        <div>
+          <h2>Begin with the research problem</h2>
+          <p class="section-intro">
+            Research design should follow from the question. Before
+            selecting a method, establish what exactly needs to be
+            understood and what kind of answer the research seeks.
+          </p>
+        </div>
+      </div>
+
+      <article class="card">
+        <span class="case-label">Application case 1 · Research design</span>
+        <h3 class="case-title">A government unexpectedly abandons a major environmental policy</h3>
+
+        <p class="case-context">
+          A government has spent several years presenting an ambitious
+          climate programme as a central political commitment. Following
+          an election and a period of economic uncertainty, it reverses
+          several major components of the programme. The governing party
+          claims that the reversal was economically necessary. Opposition
+          parties argue that the government capitulated to industrial
+          lobbying. Former officials suggest that the decision was
+          actually driven by disagreements within the governing coalition.
+        </p>
+
+        <p>
+          You have access to parliamentary debates, policy documents,
+          government correspondence, newspaper coverage and a limited
+          number of interviews with former officials and policy experts.
+          You have to design a study that explains the reversal.
+        </p>
+
+        <div class="case-question">
+          <strong>Possible research question</strong>
+          How did electoral pressures, coalition disagreements and
+          organised economic interests shape the government's decision
+          to reverse its environmental policy?
+        </div>
+
+        <h3 class="subheading">1. Identify the puzzle before choosing a method</h3>
+        <p>
+          A research puzzle is not simply a topic that seems interesting.
+          It is an observation that creates a problem for an existing
+          expectation or explanation. Here, the puzzle might be that
+          a government which had invested considerable political capital
+          in an environmental programme subsequently abandoned it.
+          The reversal is surprising because it appears inconsistent
+          with its previous commitments.
+        </p>
+        <p>
+          You should distinguish the outcome to be explained from the
+          possible factors explaining it. The <strong>explanandum</strong>
+          is the policy reversal. Potential <strong>explanans</strong>
+          include electoral calculations, coalition conflict and
+          lobbying. These explanations are not interchangeable with
+          evidence. They are propositions that must be investigated.
+        </p>
+
+        <h3 class="subheading">2. Turn a broad topic into an answerable question</h3>
+        <p>
+          A question such as "Why do governments abandon environmental
+          policies?" is potentially too broad for a small qualitative
+          project. It raises questions about which governments, which
+          policies, which historical periods and what counts as
+          abandonment. Narrowing the question to one government and
+          one policy reversal establishes clearer scope conditions.
+        </p>
+        <p>
+          The question should also indicate the kind of explanation
+          sought. A descriptive question asks what happened. An
+          interpretive question asks how actors understood the decision.
+          A causal question asks how particular conditions or processes
+          contributed to the outcome. These questions may overlap,
+          but they do not demand identical evidence.
+        </p>
+
+        <h3 class="subheading">3. Work iteratively between theory and evidence</h3>
+        <p>
+          You might initially expect industrial lobbying to explain
+          the reversal. However, an interview with a former civil servant
+          reveals that the relevant ministry had opposed the policy
+          for years, while parliamentary correspondence suggests that
+          coalition partners had threatened to withdraw support.
+          These observations may require you to reconsider the original
+          explanation.
+        </p>
+        <p>
+          This is an example of <strong>abductive reasoning</strong>.
+          Rather than treating theory as fixed and evidence as something
+          to confirm or reject mechanically, the researcher moves
+          between prior expectations and empirical observations.
+          An unexpected finding can prompt a revised explanation,
+          a narrower question or a search for additional evidence.
+        </p>
+
+        <div class="concepts">
+          <a href="notes/week-01-curini-franzese-ch02.html">Research puzzle</a>
+          <a href="notes/week-01-curini-franzese-ch02.html">Explanandum and explanans</a>
+          <a href="notes/week-01-curini-franzese-ch02.html">Scope conditions</a>
+          <a href="notes/week-01-schwartz-shea-yanow-ch02.html">Abduction</a>
+          <a href="notes/week-01-schwartz-shea-yanow-ch02.html">Hermeneutic spiral</a>
+          <a href="notes/week-01-schwartz-shea-yanow-ch02.html">Situated knowledge</a>
+        </div>
+
+        <div class="reasoning">
+          <strong>How to justify this design:</strong>
+          The question is deliberately limited to a particular policy
+          reversal and its political context. This makes it possible
+          to investigate the decision-making process in depth. An
+          abductive approach is useful because the researcher has
+          several plausible explanations but should remain open to
+          revising them in response to unexpected evidence.
+        </div>
+      </article>
+
+      <div class="blue-panel">
+        <h3>Which logic of inquiry fits the task?</h3>
+        <p>
+          Deduction, induction and abduction describe different ways
+          of relating theoretical expectations to empirical observations.
+          They should not be treated as mutually exclusive boxes into
+          which every research project must fit.
+        </p>
+
+        <div class="compare">
+          <div>
+            <h4>Deduction</h4>
+            <p>
+              Begin with an existing theory and derive expectations
+              about what should be observable if that theory is correct.
+              The empirical investigation assesses those expectations.
+            </p>
+          </div>
+          <div>
+            <h4>Induction</h4>
+            <p>
+              Begin with empirical observations and identify recurring
+              patterns from which concepts or explanations can be
+              developed. The researcher develops theoretical insight
+              through engagement with the material.
+            </p>
+          </div>
+          <div>
+            <h4>Abduction</h4>
+            <p>
+              Begin with an observation that is surprising or poorly
+              explained. Move between possible explanations and
+              empirical material to develop the most plausible account.
+            </p>
+          </div>
+          <div>
+            <h4>Interpretive inquiry</h4>
+            <p>
+              Investigate how people understand and construct their
+              social and political worlds. Prior knowledge matters,
+              but concepts and interpretations may need to change
+              through empirical engagement.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          An interpretive researcher should not pretend to approach
+          the field as a blank slate. Prior concepts and experiences
+          shape what is noticed and how it is understood. The task
+          is to make these influences visible and remain open to
+          revising initial interpretations.
+        </p>
+        <div class="concepts">
+          <a href="notes/week-01-schwartz-shea-yanow-ch02.html">Deduction</a>
+          <a href="notes/week-01-schwartz-shea-yanow-ch02.html">Induction</a>
+          <a href="notes/week-01-schwartz-shea-yanow-ch02.html">Abduction</a>
+          <a href="notes/week-01-schwartz-shea-yanow-ch02.html">Prior knowledge</a>
+          <a href="notes/week-01-schwartz-shea-yanow-ch02.html">Reflexivity</a>
+        </div>
+      </div>
+
+      <article class="card">
+        <h3 class="case-title">A methodological choice is also a choice about what you can know</h3>
+        <p>
+          Consider the difference between asking whether lobbying
+          generally increases the probability of policy reversal and
+          asking how lobbying contributed to one particular reversal.
+          The first question is concerned with estimating an effect
+          across a population of observations. The second is concerned
+          with reconstructing the causal process in a particular case.
+        </p>
+        <p>
+          Qualitative research often focuses on <strong>causes of
+          effects</strong>: beginning with an outcome and investigating
+          the conditions and processes that produced it. This does
+          not mean that qualitative research cannot examine causal
+          relationships. It means that its explanatory logic often
+          gives particular attention to configurations, mechanisms
+          and the circumstances under which outcomes occur.
+        </p>
+        <div class="concepts">
+          <a href="notes/week-01-mahoney-goertz-2006.html">Causes of effects</a>
+          <a href="notes/week-01-mahoney-goertz-2006.html">Effects of causes</a>
+          <a href="notes/week-01-mahoney-goertz-2006.html">Equifinality</a>
+          <a href="notes/week-01-mahoney-goertz-2006.html">Necessary and sufficient causes</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="cases">
+      <div class="section-heading">
+        <div class="number">02</div>
+        <div>
+          <h2>Select cases and construct comparisons</h2>
+          <p class="section-intro">
+            Case selection is not merely a practical decision about
+            where to conduct research. It determines which theoretical
+            expectations can be examined and what kind of inference
+            the study can support.
+          </p>
+        </div>
+      </div>
+
+      <article class="card">
+        <span class="case-label">Application case 2 · Comparative design</span>
+        <h3 class="case-title">Why do some democracies resist democratic backsliding while others do not?</h3>
+
+        <p class="case-context">
+          You are studying democratic resilience in Central and
+          Eastern Europe. Several countries experienced similar
+          post-communist transitions and became members of European
+          institutions, yet their democratic trajectories diverged.
+          In one country, courts and independent media remained
+          relatively resilient. In another, governing elites
+          gradually weakened judicial independence and restricted
+          media pluralism.
+        </p>
+
+        <p>
+          You cannot investigate every country in the region. You
+          must select two or three cases and explain why those cases
+          provide a useful basis for examining democratic resilience.
+        </p>
+
+        <div class="case-question">
+          <strong>Possible research question</strong>
+          Under what conditions do political institutions and
+          organised opposition prevent elected governments from
+          consolidating executive power?
+        </div>
+
+        <h3 class="subheading">1. Decide what kind of variation matters</h3>
+        <p>
+          Before selecting cases, identify the explanatory relationship
+          you want to investigate. Are you interested in differences
+          in judicial independence, party-system organisation, civil
+          society mobilisation or the relationship between these
+          factors? A comparison is only theoretically useful when
+          the researcher understands which dimensions of similarity
+          and difference matter.
+        </p>
+        <p>
+          It is not enough to say that two countries are both
+          post-communist or both members of the European Union.
+          You need to explain why these shared characteristics are
+          relevant to the question and what differences remain
+          analytically important.
+        </p>
+
+        <h3 class="subheading">2. Select cases according to your purpose</h3>
+        <div class="decision-grid">
+          <div class="decision">
+            <h4>Typical case</h4>
+            <p>
+              A case that broadly follows an established relationship.
+              It can be useful for examining how an expected explanation
+              operates in a concrete setting. It is not necessarily
+              average on every characteristic.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Deviant case</h4>
+            <p>
+              A case that departs from an established relationship.
+              It can reveal omitted variables, overlooked conditions
+              or weaknesses in the original theory. The deviation
+              is theoretically informative.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Diverse cases</h4>
+            <p>
+              Cases selected to capture a broad range of variation
+              on theoretically relevant dimensions. This can be
+              useful for exploring different configurations or
+              assessing whether an explanation holds across them.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Extreme case</h4>
+            <p>
+              A case with an unusually high or low value on a
+              particular variable. It may make a phenomenon
+              especially visible, but unusual cases should not
+              automatically be treated as representative.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Influential case</h4>
+            <p>
+              A case that has a disproportionate effect on a
+              cross-case statistical relationship. It may be
+              important to understand why a result depends
+              heavily on that observation.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Most similar systems</h4>
+            <p>
+              Select cases that are similar on relevant background
+              conditions but differ on an explanatory factor or
+              outcome. The aim is to narrow the range of plausible
+              explanations by controlling for shared characteristics.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          A most-different systems design works in the opposite
+          direction. It begins with cases that differ across many
+          background characteristics but share an outcome or
+          relationship. If a common factor appears across otherwise
+          different cases, it may offer a promising explanation.
+          However, a shared outcome does not by itself prove that
+          the common factor caused it.
+        </p>
+
+        <div class="concepts">
+          <a href="notes/week-02-seawright-gerring-2008.html">Typical cases</a>
+          <a href="notes/week-02-seawright-gerring-2008.html">Deviant cases</a>
+          <a href="notes/week-02-seawright-gerring-2008.html">Diverse cases</a>
+          <a href="notes/week-02-seawright-gerring-2008.html">Extreme cases</a>
+          <a href="notes/week-02-seawright-gerring-2008.html">Influential cases</a>
+          <a href="notes/week-02-przeworski-teune-ch02.html">MSSD</a>
+          <a href="notes/week-02-przeworski-teune-ch02.html">MDSD</a>
+        </div>
+
+        <h3 class="subheading">3. Understand what the comparison can establish</h3>
+        <p>
+          Suppose you select two countries that share similar
+          post-communist institutional histories but differ in
+          the resilience of their courts. This may help you investigate
+          why institutional safeguards operate differently under
+          apparently similar conditions. Yet the comparison does
+          not automatically isolate one causal factor. The cases
+          may differ in other relevant ways, including party
+          organisation, political leadership or external pressures.
+        </p>
+        <p>
+          Case selection therefore requires theoretical reasoning.
+          You should explain which similarities are being treated
+          as controls, which differences are being investigated,
+          and which alternative explanations remain plausible.
+        </p>
+
+        <div class="reasoning">
+          <strong>How to justify this design:</strong>
+          A most-similar comparison is appropriate if the research
+          objective is to investigate why otherwise comparable
+          political systems experienced different democratic
+          trajectories. The shared characteristics narrow the
+          explanatory problem, while the remaining differences
+          provide a starting point for investigating possible
+          causal factors. The researcher must still examine
+          alternative explanations within each case.
+        </div>
+
+        <div class="warning">
+          <strong>Do not confuse case types.</strong> An extreme
+          case is unusual in its value on a variable. A deviant
+          case contradicts an expected relationship. A typical
+          case follows an established relationship. The selection
+          strategy should be justified by the research objective,
+          not simply by how unusual or interesting a case appears.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 class="case-title">Are you comparing outcomes or relationships?</h3>
+        <p>
+          Imagine that two countries have different levels of
+          political participation. That does not necessarily mean
+          that the relationship between education and participation
+          differs between them. The countries may have different
+          average levels of participation while education has a
+          similar relationship with participation in both.
+        </p>
+        <p>
+          This distinction matters because a comparison of national
+          averages is not the same as a comparison of relationships
+          among variables. Researchers should distinguish
+          <strong>intrasystemic variation</strong>, variation within
+          a system, from <strong>intersystemic variation</strong>,
+          variation between systems.
+        </p>
+        <p>
+          The level of analysis must also be clear. Are you explaining
+          individual political behaviour, party strategy, regional
+          differences or national institutional outcomes? Moving
+          between levels without justification can produce
+          misleading conclusions.
+        </p>
+        <div class="concepts">
+          <a href="notes/week-02-przeworski-teune-ch02.html">Intrasystemic variation</a>
+          <a href="notes/week-02-przeworski-teune-ch02.html">Intersystemic variation</a>
+          <a href="notes/week-02-przeworski-teune-ch02.html">Level of analysis</a>
+          <a href="notes/week-02-przeworski-teune-ch02.html">Concomitant variation</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="causation">
+      <div class="section-heading">
+        <div class="number">03</div>
+        <div>
+          <h2>Explain political outcomes and causal processes</h2>
+          <p class="section-intro">
+            Causal explanation requires more than identifying that
+            two events occurred together. You must explain how a
+            proposed cause contributed to the outcome and assess
+            whether the evidence supports that account.
+          </p>
+        </div>
+      </div>
+
+      <article class="card">
+        <span class="case-label">Application case 3 · Process tracing</span>
+        <h3 class="case-title">How did a protest movement contribute to constitutional reform?</h3>
+
+        <p class="case-context">
+          A country experiences a large protest movement following
+          allegations of electoral manipulation and corruption.
+          Demonstrations continue for several months. Members of
+          the governing coalition begin publicly disagreeing about
+          the government's response. International organisations
+          call for institutional reform, while opposition parties
+          demand constitutional guarantees. Eventually, the
+          government agrees to a package of constitutional changes.
+        </p>
+
+        <p>
+          A simple account might say that protests caused reform.
+          But this leaves open the important questions: through
+          what process did mobilisation affect the government?
+          Did protests change public opinion, divide governing
+          elites, create electoral pressure or alter international
+          calculations? Did the reforms actually reflect the
+          movement's demands?
+        </p>
+
+        <div class="case-question">
+          <strong>Possible research question</strong>
+          Through what causal process did protest mobilisation
+          contribute to constitutional reform, and how did
+          interactions among protesters, governing elites and
+          opposition actors shape the outcome?
+        </div>
+
+        <h3 class="subheading">1. Move from an association to a mechanism</h3>
+        <p>
+          The observation that protests preceded reform establishes
+          a sequence, not a causal explanation. A causal mechanism
+          identifies the entities involved and the activities
+          through which they interact to produce an outcome.
+        </p>
+        <p>
+          One possible mechanism might be:
+        </p>
+
+        <div class="flowline">
+          <span>Mass mobilisation</span>
+          <i>→</i>
+          <span>Rising political costs</span>
+          <i>→</i>
+          <span>Elite division</span>
+          <i>→</i>
+          <span>Negotiation</span>
+          <i>→</i>
+          <span>Reform</span>
+        </div>
+
+        <p>
+          This is a preliminary theoretical account. It is not
+          yet evidence that the mechanism actually operated.
+          The researcher must establish whether the relevant
+          actors performed the proposed activities and whether
+          those interactions contributed to the outcome.
+        </p>
+
+        <h3 class="subheading">2. Identify observable implications</h3>
+        <p>
+          Each part of the mechanism should generate observable
+          implications. If mobilisation increased the political
+          costs of inaction, you might expect to find evidence
+          that governing elites became concerned about public
+          support, electoral consequences or the stability of
+          the coalition. If elite division then enabled reform,
+          you might expect correspondence, meeting records or
+          interviews revealing disagreement about how to respond.
+        </p>
+        <p>
+          These observations become useful when they are connected
+          to theoretical expectations. A document mentioning a
+          protest is not automatically evidence that the protest
+          caused a policy decision. Its relevance depends on
+          what the document says, who produced it, when it was
+          produced and how it relates to the proposed mechanism.
+        </p>
+
+        <h3 class="subheading">3. Reconstruct the process within the case</h3>
+        <p>
+          Process tracing involves investigating the causal
+          process in detail. It requires attention to sequence,
+          context, actors and the relationship between events.
+          The researcher should first establish what happened
+          and develop an accurate description before making
+          causal claims.
+        </p>
+        <p>
+          This is why a chronological narrative alone is
+          insufficient. A narrative can show that protests
+          occurred, elites disagreed and reform followed.
+          Process tracing asks whether and how the first
+          developments generated the subsequent ones.
+        </p>
+
+        <h3 class="subheading">4. Consider rival explanations</h3>
+        <p>
+          The same outcome might have been produced by international
+          pressure, an economic crisis, strategic concessions by
+          the governing party or a pre-existing reform agenda.
+          These alternatives should be treated as genuine
+          explanations to investigate, not as straw men.
+        </p>
+        <p>
+          You should identify what evidence each explanation
+          would lead you to expect. Evidence that is highly
+          likely under one explanation but unlikely under
+          its rivals is particularly valuable.
+        </p>
+
+        <div class="concepts">
+          <a href="notes/week-03-beach-pedersen-ch01-02.html">Causal mechanisms</a>
+          <a href="notes/week-03-beach-pedersen-ch01-02.html">Entities and activities</a>
+          <a href="notes/week-03-beach-pedersen-ch01-02.html">Mechanistic evidence</a>
+          <a href="notes/week-03-collier-2011.html">Causal-process observations</a>
+          <a href="notes/week-03-collier-2011.html">Rival hypotheses</a>
+          <a href="notes/week-03-collier-2011.html">Counterfactuals</a>
+        </div>
+
+        <div class="reasoning">
+          <strong>How to justify this design:</strong>
+          Process tracing is appropriate because the research
+          question asks how mobilisation contributed to a specific
+          outcome. It allows the researcher to investigate the
+          operation of a proposed mechanism within the case.
+          It is especially useful when the causal process involves
+          multiple actors, institutional interactions and
+          sequential developments that cannot be adequately
+          explained by a simple association between variables.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 class="case-title">Evaluate the diagnostic value of evidence</h3>
+        <p>
+          Process-tracing tests help assess how strongly an
+          observation supports or undermines a hypothesis.
+          Their value depends on the relationship between the
+          evidence and the theoretical expectations being tested.
+        </p>
+
+        <div class="decision-grid">
+          <div class="decision">
+            <h4>Straw-in-the-wind</h4>
+            <p>
+              Suggestive evidence that changes the plausibility
+              of a hypothesis but is not decisive. Its presence
+              may provide some support, while its absence
+              usually does little to eliminate the hypothesis.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Hoop test</h4>
+            <p>
+              A necessary test. A hypothesis must pass it to
+              remain plausible. Failure eliminates the hypothesis,
+              but passing it does not establish that it is correct.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Smoking-gun test</h4>
+            <p>
+              Strongly confirming evidence. Finding it provides
+              substantial support for a hypothesis, but failing
+              to find it does not necessarily undermine the
+              hypothesis.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Doubly decisive test</h4>
+            <p>
+              Evidence that confirms one hypothesis while
+              eliminating its main rivals. It is both strongly
+              confirmatory and discriminating.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          For example, an internal government memorandum explicitly
+          stating that ministers changed their position because
+          of the protest movement could be smoking-gun evidence
+          for the mobilisation hypothesis, depending on its
+          reliability and context. A record showing that ministers
+          discussed the protests might only be straw-in-the-wind
+          evidence: awareness of protests does not establish
+          that they changed the decision.
+        </p>
+
+        <div class="concepts">
+          <a href="notes/week-03-collier-2011.html">Straw-in-the-wind</a>
+          <a href="notes/week-03-collier-2011.html">Hoop test</a>
+          <a href="notes/week-03-collier-2011.html">Smoking-gun test</a>
+          <a href="notes/week-03-collier-2011.html">Doubly decisive test</a>
+          <a href="notes/week-03-collier-2011.html">Diagnostic evidence</a>
+        </div>
+
+        <div class="warning">
+          The classification of evidence is not an intrinsic property
+          of a document or interview quotation. It depends on the
+          hypothesis, the assumptions being made and the extent to
+          which the observation would be expected if the hypothesis
+          were true or false.
+        </div>
+      </article>
+
+      <div class="blue-panel">
+        <h3>Three approaches that should not be conflated</h3>
+        <div class="compare">
+          <div>
+            <h4>Chronological narrative</h4>
+            <p>
+              Establishes what happened and in what order. It may
+              provide the descriptive foundation for an explanation,
+              but does not necessarily identify the causal process.
+            </p>
+          </div>
+          <div>
+            <h4>Intervening-variable explanation</h4>
+            <p>
+              Represents a relationship such as X → M → Y.
+              It identifies a variable through which an effect
+              may operate, but does not automatically establish
+              how the mechanism worked within a particular case.
+            </p>
+          </div>
+        </div>
+        <p>
+          <strong>Process tracing</strong> investigates the productive
+          causal process in detail. It asks whether and how the
+          entities and activities involved generated the outcome.
+          A variable-based representation can help formulate
+          expectations, but it does not substitute for evidence
+          of mechanism operation.
+        </p>
+        <div class="concepts">
+          <a href="notes/week-03-beach-pedersen-ch01-02.html">Mechanism operation</a>
+          <a href="notes/week-03-beach-pedersen-ch01-02.html">Intervening variables</a>
+          <a href="notes/week-03-collier-2011.html">Descriptive inference</a>
+          <a href="notes/week-03-collier-2011.html">Causal inference</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="fieldwork">
+      <div class="section-heading">
+        <div class="number">04</div>
+        <div>
+          <h2>Study people, practices and political meanings</h2>
+          <p class="section-intro">
+            Interviews and ethnography provide access to actors'
+            interpretations and practices. They also require
+            decisions about access, positionality, ethics,
+            interpretation and the status of participants' accounts.
+          </p>
+        </div>
+      </div>
+
+      <article class="card">
+        <span class="case-label">Application case 4 · Interviews and interpretation</span>
+        <h3 class="case-title">What does political distrust mean to citizens?</h3>
+
+        <p class="case-context">
+          Survey data indicate that public trust in parliament
+          has declined. Political commentators interpret this
+          as evidence of growing populism, while government
+          representatives argue that citizens have become
+          disengaged from democratic institutions. However,
+          preliminary conversations suggest that citizens
+          use the language of distrust in different ways.
+        </p>
+
+        <p>
+          Some participants associate distrust with corruption
+          and political dishonesty. Others distinguish between
+          trusting individual politicians and trusting the
+          political system. Some express distrust while continuing
+          to participate in elections, protests and civic
+          organisations.
+        </p>
+
+        <div class="case-question">
+          <strong>Possible research question</strong>
+          How do citizens construct and explain political distrust,
+          and how are these understandings shaped by their social
+          and political experiences?
+        </div>
+
+        <h3 class="subheading">1. Decide what interviews should reveal</h3>
+        <p>
+          Interviews are not simply a way of collecting opinions
+          that already exist independently of the research
+          situation. Participants interpret questions, draw on
+          experiences and communicate through socially situated
+          language. The researcher must therefore consider not
+          only what participants say, but how their accounts
+          are produced and what meanings they attach to their words.
+        </p>
+        <p>
+          If the objective is to understand how ordinary citizens
+          make sense of political distrust, open-ended interviews
+          may be more appropriate than asking participants to
+          choose from predetermined categories. A question such
+          as "What does it mean to you when you say that you
+          distrust parliament?" allows the participant to define
+          the concept rather than forcing them into the researcher's
+          definition.
+        </p>
+
+        <h3 class="subheading">2. Think carefully about who you interview</h3>
+        <p>
+          Participant selection should follow from the analytical
+          purpose. You might seek variation in age, political
+          engagement, occupational background or experience
+          with public institutions. This is not necessarily
+          an attempt to produce a statistically representative
+          sample. It is an attempt to understand how different
+          social positions and experiences shape interpretations.
+        </p>
+        <p>
+          If you are studying an inaccessible decision-making
+          process, the logic changes. You may need expert
+          interviewees who possess specialised knowledge of
+          institutional procedures. Their value depends on
+          relevant experience and access, not simply on their
+          seniority or public profile.
+        </p>
+
+        <h3 class="subheading">3. Treat the interview as an interaction</h3>
+        <p>
+          The researcher influences the research encounter.
+          Question wording, perceived authority, social identity
+          and the interview setting can affect what participants
+          feel comfortable sharing. This is not automatically
+          a flaw that can be eliminated. It is a condition
+          of knowledge production that should be recognised
+          and documented.
+        </p>
+        <p>
+          Existing conversations among people who know one
+          another may reveal how political opinions are
+          negotiated socially. This differs from a focus group
+          organised by the researcher, where the composition
+          and setting of the discussion are deliberately
+          constructed.
+        </p>
+
+        <h3 class="subheading">4. Analyse accounts rather than merely collecting quotations</h3>
+        <p>
+          A useful analysis compares participants' accounts,
+          identifies recurring interpretations and examines
+          disagreements. Contradictions should not simply be
+          discarded as unreliable. They may reveal that
+          participants occupy different institutional positions,
+          remember events differently or interpret the same
+          political experience through different frameworks.
+        </p>
+
+        <div class="concepts">
+          <a href="notes/week-05-cyr-goodman-ch17-18.html">Analytic listening</a>
+          <a href="notes/week-05-cyr-goodman-ch17-18.html">Context-dependent opinion</a>
+          <a href="notes/week-05-von-soest-2023.html">Expert interviews</a>
+          <a href="notes/week-05-von-soest-2023.html">Rashomon effect</a>
+          <a href="notes/week-04-wedeen-2010.html">Situated knowledge</a>
+        </div>
+
+        <div class="reasoning">
+          <strong>How to justify this design:</strong>
+          Open-ended interviews are appropriate because the
+          research objective is to understand how citizens
+          themselves interpret political distrust. The design
+          avoids assuming that distrust has one fixed meaning.
+          Comparing accounts across participants can reveal
+          how interpretations relate to social experiences
+          and political contexts. The researcher should
+          nevertheless acknowledge that interview accounts
+          are situated and shaped by the interaction.
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="case-label">Application case 5 · Ethnography</span>
+        <h3 class="case-title">How is authoritarian power reproduced in everyday social life?</h3>
+
+        <p class="case-context">
+          You are studying an authoritarian political environment
+          in which formal opposition is restricted. Public
+          demonstrations are rare, independent organisations
+          face pressure and political criticism can carry
+          personal risks. Yet citizens continue to interact
+          through workplaces, neighbourhood associations,
+          family gatherings, religious settings and informal
+          social networks.
+        </p>
+
+        <p>
+          You want to understand whether ordinary practices
+          reproduce political compliance, create opportunities
+          for resistance or sustain forms of social interaction
+          that are not easily captured by formal institutional
+          analysis.
+        </p>
+
+        <div class="case-question">
+          <strong>Possible research question</strong>
+          How do everyday social practices reproduce, negotiate
+          or challenge relations of political authority in an
+          authoritarian setting?
+        </div>
+
+        <h3 class="subheading">Why ethnography?</h3>
+        <p>
+          Ethnography is particularly useful when the research
+          concerns practices and meanings as they unfold in
+          context. Rather than relying exclusively on what
+          people report in an interview, the researcher can
+          examine interactions, routines, performances and
+          the social circumstances in which political meanings
+          are communicated.
+        </p>
+        <p>
+          Consider political humour. A joke about a leader
+          might appear to be an act of resistance, but its
+          meaning cannot be determined simply by its content.
+          It may express opposition, reproduce a shared
+          political identity, relieve tension or even
+          demonstrate conformity. Its interpretation depends
+          on who tells it, who hears it, where it is told
+          and what political risks surround the interaction.
+        </p>
+        <p>
+          This illustrates the difference between treating
+          participants' statements as transparent descriptions
+          of reality and investigating how meanings are
+          produced through situated social practices.
+        </p>
+
+        <h3 class="subheading">Preparing for and conducting fieldwork</h3>
+        <p>
+          Fieldwork requires more than arriving at a location
+          and observing. The researcher needs to understand
+          the physical environment, relevant institutions,
+          social relationships and personal conditions that
+          may shape access. Gatekeepers may facilitate access,
+          but their position can also influence which people
+          and perspectives become visible.
+        </p>
+        <p>
+          During fieldwork, the researcher should maintain
+          detailed notes close to the events being observed.
+          These notes should distinguish descriptions of
+          interactions from the researcher's interpretations
+          and reactions. They should also record how the
+          researcher's presence may have affected the
+          situation.
+        </p>
+
+        <h3 class="subheading">Reflexivity and interpretation</h3>
+        <p>
+          The researcher is not a neutral observer outside
+          the social world being studied. Their presence,
+          background and perceived position can influence
+          the research encounter. This is not necessarily
+          contamination. It is part of the conditions under
+          which knowledge is produced.
+        </p>
+        <p>
+          The analytical task is to interpret practices
+          in relation to wider political and social structures
+          without imposing abstract explanations that erase
+          participants' meanings. At the same time, ethnography
+          should not merely reproduce participants' accounts.
+          It requires theoretical interpretation and
+          empirically grounded claims.
+        </p>
+
+        <div class="concepts">
+          <a href="notes/week-04-wedeen-2010.html">Interpretivist ethnography</a>
+          <a href="notes/week-04-wedeen-2010.html">Intersubjectivity</a>
+          <a href="notes/week-04-cyr-goodman-ch10-20-27.html">Participant observation</a>
+          <a href="notes/week-04-cyr-goodman-ch10-20-27.html">Positionality</a>
+          <a href="notes/week-04-cyr-goodman-ch10-20-27.html">Fieldnotes</a>
+          <a href="notes/week-04-cyr-goodman-ch10-20-27.html">Reflexivity</a>
+        </div>
+
+        <div class="reasoning">
+          <strong>How to justify this design:</strong>
+          Ethnography is appropriate because the research
+          seeks to understand how political authority is
+          reproduced and negotiated through everyday practices.
+          Sustained engagement allows the researcher to
+          examine meanings in context rather than infer
+          them from formal statements alone. The design
+          requires reflexivity, careful fieldnote practices
+          and sensitivity to the political risks faced by
+          participants.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 class="case-title">Ethics is a continuing research decision</h3>
+        <p>
+          Suppose an interviewee agrees to discuss their
+          experiences of state repression. During the
+          interview, they begin naming officials and
+          describing activities that could expose them
+          to retaliation. They have signed a consent form,
+          but the situation has changed.
+        </p>
+        <p>
+          Ethical research cannot be reduced to obtaining
+          formal permission at the beginning. Consent,
+          confidentiality and risk need to be reconsidered
+          throughout the research process.
+        </p>
+
+        <div class="decision-grid">
+          <div class="decision">
+            <h4>Respect for persons</h4>
+            <p>
+              Respect autonomy and ensure that participants
+              understand the research, the information being
+              collected and the possible consequences of
+              taking part.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Beneficence</h4>
+            <p>
+              Assess potential harms and benefits. Minimise
+              foreseeable risks and justify any exposure
+              to harm that cannot be avoided.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Justice</h4>
+            <p>
+              Consider who bears the burdens of research,
+              who benefits from the knowledge produced and
+              whether participant selection is fair.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Ethics in practice</h4>
+            <p>
+              Reassess consent, safety and confidentiality
+              as circumstances change. Be prepared to
+              adapt, withhold information or stop research
+              activities where necessary.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          The distinction between procedural ethics and ethics
+          in practice is important. Formal ethical approval
+          establishes necessary safeguards, but it cannot
+          anticipate every ethically important moment in
+          fieldwork. Researchers must remain attentive to
+          changing relationships, risks and participants'
+          responses.
+        </p>
+
+        <div class="concepts">
+          <a href="notes/week-04-belmont-report-1979.html">Respect for persons</a>
+          <a href="notes/week-04-belmont-report-1979.html">Beneficence</a>
+          <a href="notes/week-04-belmont-report-1979.html">Justice</a>
+          <a href="notes/week-04-cyr-goodman-ch10-20-27.html">Procedural ethics</a>
+          <a href="notes/week-04-cyr-goodman-ch10-20-27.html">Ethics in practice</a>
+          <a href="notes/week-05-cyr-goodman-ch17-18.html">Vulnerability</a>
+          <a href="notes/week-05-cyr-goodman-ch17-18.html">Ongoing consent</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 class="case-title">Expert interviews: access to knowledge, not automatic access to truth</h3>
+        <p>
+          You are investigating a confidential policy negotiation.
+          Former ministers, civil servants, advisers and outside
+          specialists may have different forms of access to the
+          process. Some were directly involved in negotiations;
+          others observed them from outside.
+        </p>
+        <p>
+          Expert interviews can help reconstruct inaccessible
+          political processes, identify relevant actors and
+          institutions, explain administrative procedures and
+          assess competing interpretations. Their value lies
+          in the knowledge and access of the interviewee, not
+          in the assumption that an expert is automatically
+          accurate or impartial.
+        </p>
+        <p>
+          Compare insiders with outside experts, senior officials
+          with mid-level administrators, and participants from
+          different institutional positions. An account from
+          a senior minister may reveal political strategy,
+          while an administrator may understand how the
+          decision was implemented. These are different
+          forms of expertise.
+        </p>
+        <p>
+          Interviewees may misremember events, present themselves
+          favourably, deliberately misrepresent information
+          or interpret the same event differently. The
+          <strong>Rashomon effect</strong> describes the problem
+          of divergent accounts of the same event. Rather
+          than choosing one account automatically, investigate
+          why the accounts differ and compare them with
+          independent evidence.
+        </p>
+
+        <div class="concepts">
+          <a href="notes/week-05-von-soest-2023.html">Insider and outside experts</a>
+          <a href="notes/week-05-von-soest-2023.html">Expertise and access</a>
+          <a href="notes/week-05-von-soest-2023.html">Rashomon effect</a>
+          <a href="notes/week-05-von-soest-2023.html">Internal triangulation</a>
+          <a href="notes/week-05-von-soest-2023.html">External triangulation</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="archives">
+      <div class="section-heading">
+        <div class="number">05</div>
+        <div>
+          <h2>Investigate the historical record</h2>
+          <p class="section-intro">
+            Archival research requires a strategy for locating,
+            selecting and interpreting historical evidence.
+            Documents are products of institutional and social
+            processes, not transparent records of everything
+            that happened.
+          </p>
+        </div>
+      </div>
+
+      <article class="card">
+        <span class="case-label">Application case 6 · Archival research</span>
+        <h3 class="case-title">How did prosecutors handle a politically sensitive investigation?</h3>
+
+        <p class="case-context">
+          You are investigating how a federal prosecutorial office
+          handled a politically sensitive criminal investigation.
+          The investigation developed over several years and
+          involved multiple agencies, prosecutors, legal advisers
+          and negotiations with the defence. The eventual outcome
+          has generated controversy about institutional decision-making.
+        </p>
+
+        <p>
+          The available archive contains correspondence, internal
+          memoranda, draft indictments, prosecution summaries,
+          meeting records and communications with other
+          government bodies. Some documents are digitised,
+          others are accessible only through physical collections.
+          You have limited time and cannot inspect every document.
+        </p>
+
+        <div class="case-question">
+          <strong>Possible research question</strong>
+          How did institutional procedures, prosecutorial
+          decision-making and interactions between officials
+          shape the development and eventual handling of the
+          investigation?
+        </div>
+
+        <h3 class="subheading">1. Start with the question, not the archive</h3>
+        <p>
+          An archive may contain thousands of documents, but
+          not all of them are relevant to the research question.
+          Before searching, identify the stages of the process
+          that need to be reconstructed. For example, you might
+          distinguish the initial investigation, the preparation
+          of a prosecution strategy, consultation with victims,
+          internal review and negotiations with the defence.
+        </p>
+        <p>
+          Each stage raises different evidentiary needs. Internal
+          memoranda may reveal how prosecutors framed the case.
+          Draft documents may show how legal strategy developed.
+          Correspondence may reveal disagreements or institutional
+          coordination. Meeting records may identify which actors
+          participated in important decisions.
+        </p>
+
+        <h3 class="subheading">2. Understand how the archive was produced</h3>
+        <p>
+          An archive is not a neutral container into which
+          the past has been deposited. Documents were created
+          for particular purposes by particular actors.
+          They were then organised, transferred, selected,
+          preserved and made accessible through institutional
+          decisions.
+        </p>
+        <p>
+          A prosecutorial memorandum, for example, may have
+          been written to justify a decision internally,
+          communicate with another office or establish a
+          formal record. It should be interpreted in relation
+          to that purpose. A document's official status does
+          not make it a complete or impartial account of events.
+        </p>
+
+        <h3 class="subheading">3. Construct a sampling frame</h3>
+        <p>
+          If you select only documents that appear relevant
+          after searching for terms associated with your
+          preferred explanation, you risk reinforcing your
+          initial expectations. A more systematic approach
+          establishes a sampling frame before detailed
+          interpretation begins.
+        </p>
+        <p>
+          For example, you might define the frame as all
+          correspondence produced by a particular prosecutorial
+          office during a specified period, or all documents
+          relating to a defined procedural stage. The frame
+          should be based on the archive's structure and
+          the research objective, not simply on the documents
+          that appear most interesting.
+        </p>
+        <p>
+          A sampling frame does not eliminate bias. The
+          archive itself may be incomplete, and the decision
+          to define a particular office or period as relevant
+          is also a research decision. Its purpose is to
+          make selection systematic and transparent.
+        </p>
+
+        <h3 class="subheading">4. Maintain an inventory and research log</h3>
+        <p>
+          Record the documents consulted, their provenance,
+          location, date, author, intended audience, relevance
+          and any exclusions. Also record what you searched
+          for, which collections you examined and which
+          parts of the archive were inaccessible.
+        </p>
+        <p>
+          An inventory helps prevent the researcher from
+          remembering only the documents that support the
+          emerging argument. It also makes the research
+          process more transparent and allows the researcher
+          to identify gaps in the material.
+        </p>
+
+        <h3 class="subheading">5. Critically evaluate the documents</h3>
+        <p>
+          For each document, ask:
+        </p>
+        <div class="decision-grid">
+          <div class="decision">
+            <h4>Production</h4>
+            <p>
+              Who created the document, when and for what
+              institutional or practical purpose?
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Position</h4>
+            <p>
+              What did the author know, what were their
+              responsibilities and what interests might
+              have shaped the account?
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Preservation</h4>
+            <p>
+              Why might this document have survived and
+              entered the archive while other records did not?
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Silences</h4>
+            <p>
+              Which actors, perspectives or events are absent,
+              and what can or cannot be inferred from that absence?
+            </p>
+          </div>
+        </div>
+
+        <h3 class="subheading">6. Combine sources to reconstruct the process</h3>
+        <p>
+          A draft indictment can show how prosecutors framed
+          a case at a particular point in time. A later
+          memorandum may reveal a change in strategy.
+          Interview accounts may explain disagreements
+          or informal practices that were never recorded
+          in official documents. Court records may provide
+          an independent account of procedural developments.
+        </p>
+        <p>
+          Combining these materials can help reconstruct
+          the development of the investigation. However,
+          triangulation should not be treated as a simple
+          vote in which the source with the most supporting
+          accounts wins. Sources may have different purposes,
+          limitations and relationships to the events.
+        </p>
+
+        <div class="concepts">
+          <a href="notes/week-06-cyr-goodman-ch22.html">Source criticism</a>
+          <a href="notes/week-06-schrag-2021-ch05-09-10.html">Provenance</a>
+          <a href="notes/week-06-lee-2022.html">Sampling frame</a>
+          <a href="notes/week-06-lee-2022.html">Selection bias</a>
+          <a href="notes/week-06-cyr-goodman-ch22.html">Archival silences</a>
+          <a href="notes/week-06-lee-2022.html">Survival bias</a>
+          <a href="notes/week-06-cyr-goodman-ch22.html">Transfer bias</a>
+          <a href="notes/week-05-von-soest-2023.html">Triangulation</a>
+        </div>
+
+        <div class="reasoning">
+          <strong>How to justify this design:</strong>
+          Archival research is appropriate because the research
+          concerns historical institutional processes and
+          decisions that can be reconstructed through records
+          produced during the investigation. A defined sampling
+          frame and research log reduce the risk of selecting
+          only confirmatory material. Source criticism is
+          necessary because documents reflect the purposes
+          and institutional positions of their creators.
+          Interviews and independent records can supplement
+          the archive, but cannot automatically eliminate
+          archival bias.
+        </div>
+      </article>
+
+      <div class="blue-panel">
+        <h3>Five sources of archival bias</h3>
+        <p>
+          These biases can overlap. They describe different
+          points at which the historical record becomes
+          selective.
+        </p>
+
+        <div class="decision-grid">
+          <div class="decision">
+            <h4>Source bias</h4>
+            <p>
+              The records created reflect the interests,
+              capacities and priorities of the people or
+              institutions producing them. Some actors
+              may have had no opportunity or incentive
+              to record their perspectives.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Survival bias</h4>
+            <p>
+              Some records survive while others are destroyed,
+              lost, discarded or never preserved. The
+              surviving collection is therefore not
+              necessarily representative of the original
+              documentary record.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Transfer bias</h4>
+            <p>
+              Decisions about which records are transferred
+              to an archive shape what researchers can
+              access. Institutional transfers may favour
+              particular departments, periods or categories
+              of documentation.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Reinforcement bias</h4>
+            <p>
+              Researchers may search for and select documents
+              that confirm their prior expectations. This
+              can produce a distorted account even when
+              the underlying archive contains contradictory
+              evidence.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Digitisation bias</h4>
+            <p>
+              Digitised records may be easier to locate
+              and analyse, but digitisation is selective.
+              Searchable documents may become disproportionately
+              visible, while their original collection
+              context is overlooked.
+            </p>
+          </div>
+        </div>
+
+        <div class="concepts">
+          <a href="notes/week-06-cyr-goodman-ch22.html">Archival bias</a>
+          <a href="notes/week-06-lee-2022.html">Confirmation bias</a>
+          <a href="notes/week-06-schrag-2021-ch05-09-10.html">Primary and secondary sources</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="language">
+      <div class="section-heading">
+        <div class="number">06</div>
+        <div>
+          <h2>Analyse political language and meaning</h2>
+          <p class="section-intro">
+            Political language does more than describe the world.
+            It can construct categories, establish identities,
+            legitimise authority and shape which political
+            responses appear possible.
+          </p>
+        </div>
+      </div>
+
+      <article class="card">
+        <span class="case-label">Application case 7 · Discourse analysis</span>
+        <h3 class="case-title">How is migration constructed as a political problem?</h3>
+
+        <p class="case-context">
+          Over a decade, political debate about migration in
+          a European country has shifted. Government ministers
+          increasingly describe migration through the language
+          of border security and national capacity. Opposition
+          parties use humanitarian language, while some
+          media outlets connect migration to economic pressure
+          and cultural change.
+        </p>
+
+        <p>
+          You have parliamentary speeches, policy documents,
+          newspaper articles and interviews with political
+          actors. You want to investigate how these different
+          representations construct migration as a political
+          issue and what their consequences may be.
+        </p>
+
+        <div class="case-question">
+          <strong>Possible research question</strong>
+          How do political actors construct migration as a
+          security, economic or humanitarian issue, and how
+          do these representations shape the boundaries of
+          legitimate political debate?
+        </div>
+
+        <h3 class="subheading">1. Identify what is being constructed</h3>
+        <p>
+          A discourse-analytical approach begins from the
+          premise that language does not merely reflect
+          an already established reality. Political actors
+          use language to categorise people, define problems,
+          establish relationships and make particular
+          responses appear reasonable or necessary.
+        </p>
+        <p>
+          Describing migration as a security threat, for
+          example, does more than communicate concern about
+          borders. It can position migrants as potential
+          risks, the state as a protector and restrictive
+          policies as legitimate responses. Describing
+          migration as a humanitarian issue may instead
+          position migrants as people in need of protection
+          and place obligations on the state.
+        </p>
+
+        <h3 class="subheading">2. Choose the analytical approach</h3>
+        <div class="compare">
+          <div>
+            <h4>Foucauldian discourse analysis</h4>
+            <p>
+              Investigates historically specific systems
+              of knowledge and power that establish what
+              can be said, thought and accepted as true.
+              Power is productive: it creates categories,
+              identities, norms and forms of expertise.
+            </p>
+          </div>
+          <div>
+            <h4>Critical discourse analysis</h4>
+            <p>
+              Examines how language reproduces or challenges
+              social inequality, ideology and domination.
+              It often focuses on the relationship between
+              linguistic choices and broader structures
+              of power.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="subheading">3. Analyse the material in context</h3>
+        <p>
+          You should identify the actors producing the
+          discourse, the institutions through which it
+          circulates and the audiences to which it is
+          directed. You can examine recurring labels,
+          metaphors, narratives, contrasts and assumptions.
+          You should also examine what is omitted, denied
+          or treated as self-evident.
+        </p>
+        <p>
+          A government speech cannot be interpreted in
+          isolation from the political setting in which
+          it was delivered. Its meaning may depend on
+          previous debates, the speaker's institutional
+          authority, the audience and the wider history
+          of the issue. Media representations may repeat,
+          modify or challenge official categories.
+        </p>
+
+        <h3 class="subheading">4. Investigate power and political consequences</h3>
+        <p>
+          Ask which groups are represented as legitimate
+          political subjects, which are marginalised and
+          which policy options become imaginable. A
+          discourse may help establish a problem definition
+          that makes some responses appear necessary
+          while excluding alternatives from serious
+          consideration.
+        </p>
+        <p>
+          However, do not assume that political actors
+          automatically control how their messages are
+          received. Public audiences may reinterpret,
+          reject or redeploy official representations.
+          The relationship between discourse and political
+          power is reciprocal and context-dependent.
+        </p>
+
+        <div class="concepts">
+          <a href="notes/week-07-cyr-goodman-ch35.html">Discourse</a>
+          <a href="notes/week-07-cyr-goodman-ch35.html">Power/knowledge</a>
+          <a href="notes/week-07-cyr-goodman-ch35.html">Discursive formation</a>
+          <a href="notes/week-07-cyr-goodman-ch35.html">Intertextuality</a>
+          <a href="notes/week-07-gee-handford-2012.html">Situated meaning</a>
+          <a href="notes/week-07-gee-handford-2012.html">Form and function</a>
+          <a href="notes/week-07-gee-handford-2012.html">Frame problem</a>
+        </div>
+
+        <div class="reasoning">
+          <strong>How to justify this design:</strong>
+          Discourse analysis is appropriate because the research
+          concerns how political actors construct the meaning
+          of migration and establish the boundaries of legitimate
+          debate. It allows the researcher to examine not
+          only what is said, but how representations relate
+          to institutional power, political identities and
+          available policy choices. The analysis must remain
+          grounded in observable language and practices,
+          rather than claiming direct access to private
+          intentions or thoughts.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 class="case-title">Meaning depends on context: the frame problem</h3>
+        <p>
+          Consider a political statement such as "The government
+          has restored order." Its meaning cannot be determined
+          from the sentence alone. It might refer to the end
+          of violent protests, the suppression of opposition,
+          the restoration of administrative routines or
+          the government's own attempt to legitimise its
+          actions.
+        </p>
+        <p>
+          Discourse analysis therefore requires attention
+          to situated meaning. The researcher should widen
+          the analytical frame to consider the speaker,
+          audience, institutional setting, historical
+          circumstances and surrounding communication.
+        </p>
+        <p>
+          The same principle applies to grammatical and
+          rhetorical form. Word choice, sentence structure,
+          metaphor, emphasis, omission and narrative
+          organisation can shape what is presented as
+          important or taken for granted.
+        </p>
+        <div class="concepts">
+          <a href="notes/week-07-gee-handford-2012.html">Utterance type and token</a>
+          <a href="notes/week-07-gee-handford-2012.html">Frame problem</a>
+          <a href="notes/week-07-gee-handford-2012.html">Form and function</a>
+          <a href="notes/week-07-cyr-goodman-ch35.html">Rhetorical strategies</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="case-label">A related but distinct approach</span>
+        <h3 class="case-title">Qualitative content analysis: systematically describing meaning</h3>
+
+        <p class="case-context">
+          Suppose you want to examine how political parties
+          discuss welfare in their election manifestos.
+          You have a collection of documents from several
+          election cycles. Your objective is to identify
+          how parties frame welfare, which themes recur
+          and how their arguments differ.
+        </p>
+
+        <p>
+          Qualitative content analysis may be appropriate
+          when you want to systematically describe the
+          meanings present in a body of material by assigning
+          relevant segments to a carefully constructed
+          coding frame.
+        </p>
+
+        <h3 class="subheading">Constructing the coding frame</h3>
+        <p>
+          A coding frame organises the material into categories
+          and subcategories. Categories may be concept-driven,
+          developed from existing theory or prior knowledge,
+          or data-driven, developed through engagement with
+          the material. In practice, researchers may combine
+          both approaches.
+        </p>
+        <p>
+          A category such as "welfare as social investment"
+          might capture arguments that welfare spending
+          improves education, employment and long-term
+          economic productivity. Another category might
+          capture arguments that welfare creates dependency.
+          The definitions must be sufficiently clear that
+          the researcher can consistently determine which
+          material belongs in each category.
+        </p>
+
+        <h3 class="subheading">From preparation to analysis</h3>
+        <div class="steps">
+          <div class="step">
+            <p><strong>Define the question and material.</strong>
+            Establish which documents and units of analysis
+            are relevant to the research objective.</p>
+          </div>
+          <div class="step">
+            <p><strong>Construct the coding frame.</strong>
+            Develop categories and subcategories with clear
+            definitions. Ensure that the frame is sufficiently
+            exhaustive and that categories are mutually exclusive
+            where the design requires it.</p>
+          </div>
+          <div class="step">
+            <p><strong>Segment and pilot-code.</strong>
+            Divide the material into relevant units and apply
+            the frame to a portion of the data. Identify
+            ambiguities and inconsistencies.</p>
+          </div>
+          <div class="step">
+            <p><strong>Evaluate and revise.</strong>
+            Modify unclear categories, test whether the
+            frame captures relevant material and establish
+            a stable procedure for the main analysis.</p>
+          </div>
+          <div class="step">
+            <p><strong>Conduct and interpret the analysis.</strong>
+            Apply the coding frame systematically, then
+            interpret the patterns in relation to the
+            research question and wider context.</p>
+          </div>
+        </div>
+
+        <div class="concepts">
+          <a href="notes/week-07-schreier-2013.html">Coding frame</a>
+          <a href="notes/week-07-schreier-2013.html">Concept-driven categories</a>
+          <a href="notes/week-07-schreier-2013.html">Data-driven categories</a>
+          <a href="notes/week-07-schreier-2013.html">Segmentation</a>
+          <a href="notes/week-07-schreier-2013.html">Pilot coding</a>
+          <a href="notes/week-07-schreier-2013.html">Progressive summarising</a>
+        </div>
+
+        <div class="warning">
+          <strong>Do not treat the approaches as interchangeable.</strong>
+          Content analysis and discourse analysis can both examine
+          political texts, but they do not necessarily ask the same
+          questions. Content analysis may systematically categorise
+          meanings in a corpus. Discourse analysis may investigate
+          how meanings, categories and relations of power are
+          produced and negotiated.
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="quality">
+      <div class="section-heading">
+        <div class="number">07</div>
+        <div>
+          <h2>Defend the quality and limits of your research</h2>
+          <p class="section-intro">
+            A defensible research design does not promise perfect
+            evidence. It recognises how evidence is produced,
+            evaluates its limitations and makes claims that
+            are proportionate to what the research can establish.
+          </p>
+        </div>
+      </div>
+
+      <article class="card">
+        <h3 class="case-title">Triangulation is more than collecting multiple sources</h3>
+        <p>
+          Imagine that interviews with former officials suggest
+          that a policy decision was driven by electoral
+          calculations, while internal documents point towards
+          bureaucratic resistance. A newspaper investigation
+          instead emphasises lobbying by private interests.
+        </p>
+        <p>
+          These accounts do not necessarily mean that one
+          source is wrong. They may reflect different positions,
+          knowledge, incentives and interpretations. The
+          task is to investigate why the accounts differ
+          and what each source can reliably establish.
+        </p>
+        <div class="decision-grid">
+          <div class="decision">
+            <h4>Internal triangulation</h4>
+            <p>
+              Compare evidence within the same method or
+              source type. For example, compare accounts
+              from different interviewees, institutional
+              levels or participant groups.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>External triangulation</h4>
+            <p>
+              Compare evidence across different methods
+              or source types. For example, compare interviews
+              with archival documents, court records or
+              independent reporting.
+            </p>
+          </div>
+        </div>
+        <p>
+          Triangulation does not require every source to
+          produce the same account. Contradictions may
+          themselves reveal something about the process
+          being studied. The researcher should explain
+          how sources differ and why particular evidence
+          is more or less useful for a specific claim.
+        </p>
+        <div class="concepts">
+          <a href="notes/week-05-von-soest-2023.html">Internal triangulation</a>
+          <a href="notes/week-05-von-soest-2023.html">External triangulation</a>
+          <a href="notes/week-04-cyr-goodman-ch10-20-27.html">Reflexivity</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 class="case-title">What can you reasonably claim from a qualitative study?</h3>
+        <p>
+          A study of one country may provide detailed evidence
+          about how a particular causal mechanism operated
+          in that context. This does not automatically establish
+          that the same mechanism operates in every country.
+          The researcher must consider the theoretical and
+          contextual conditions under which the explanation
+          might travel.
+        </p>
+
+        <div class="compare">
+          <div>
+            <h4>Analytical generalisation</h4>
+            <p>
+              Uses evidence from a case to develop, refine
+              or assess a theoretical explanation. The
+              argument concerns the relevance of a mechanism
+              or theory, not statistical representativeness.
+            </p>
+          </div>
+          <div>
+            <h4>Statistical generalisation</h4>
+            <p>
+              Uses evidence from a sample to infer
+              characteristics of a wider population.
+              This requires a sampling logic and evidentiary
+              basis appropriate to population-level inference.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          Qualitative researchers should specify the scope
+          of their claims. A mechanism may operate only
+          under certain institutional, historical or social
+          conditions. Differences in context can change
+          how the mechanism works, or whether it operates
+          at all.
+        </p>
+        <div class="concepts">
+          <a href="notes/week-02-seawright-gerring-2008.html">Representativeness</a>
+          <a href="notes/week-02-przeworski-teune-ch02.html">Scope conditions</a>
+          <a href="notes/week-03-beach-pedersen-ch01-02.html">Mechanistic heterogeneity</a>
+          <a href="notes/week-01-mahoney-goertz-2006.html">Equifinality</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 class="case-title">A limitation should lead to a methodological response</h3>
+        <p>
+          Simply stating that a method has limitations is not
+          enough. A stronger answer identifies the problem,
+          explains why it matters for the research question
+          and proposes a realistic way to address it.
+        </p>
+
+        <div class="decision-grid">
+          <div class="decision">
+            <h4>Problem: interviewee self-presentation</h4>
+            <p>
+              Participants may present themselves favourably
+              or retrospectively justify decisions. Compare
+              accounts across institutional positions and
+              examine independent documentary evidence.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Problem: archival incompleteness</h4>
+            <p>
+              Records may be missing or selectively preserved.
+              Investigate collection history, document gaps
+              and make the sampling process transparent.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Problem: interpretive subjectivity</h4>
+            <p>
+              Different researchers may interpret the same
+              material differently. Make analytical decisions
+              explicit, ground interpretations in evidence
+              and reflect on the researcher's position.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Problem: narrow case selection</h4>
+            <p>
+              Findings may not travel to other contexts.
+              Define scope conditions and explain the
+              theoretical basis for any wider inference.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Problem: sensitive fieldwork</h4>
+            <p>
+              Participation may expose people to harm.
+              Reassess consent, confidentiality and risk
+              throughout the research process.
+            </p>
+          </div>
+          <div class="decision">
+            <h4>Problem: coding ambiguity</h4>
+            <p>
+              Categories may overlap or be inconsistently
+              applied. Clarify definitions, pilot the frame
+              and revise it before the main analysis.
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section id="exam">
+      <div class="section-heading">
+        <div class="number">08</div>
+        <div>
+          <h2>Turn methodological knowledge into an exam answer</h2>
+          <p class="section-intro">
+            The exam asks you to apply and justify methodological
+            choices. A strong answer therefore needs more than
+            a list of concepts or a description of a method.
+          </p>
+        </div>
+      </div>
+
+      <div class="exam-box">
+        <h3>A structure for a several-hundred-word answer</h3>
+        <div class="steps">
+          <div class="step">
+            <p>
+              <strong>1. Define the research objective.</strong>
+              Identify exactly what the question asks you to
+              understand, explain or investigate. Clarify
+              the outcome, phenomenon or meaning at stake.
+            </p>
+          </div>
+          <div class="step">
+            <p>
+              <strong>2. Identify the methodological problem.</strong>
+              Is the main challenge case selection, causal
+              explanation, access to participants, interpretation,
+              archival sampling, ethics or something else?
+              Some questions will involve several problems.
+            </p>
+          </div>
+          <div class="step">
+            <p>
+              <strong>3. Propose a research design.</strong>
+              Specify the cases, participants, sources,
+              sampling strategy, data collection procedures
+              and analytical approach that you would use.
+            </p>
+          </div>
+          <div class="step">
+            <p>
+              <strong>4. Explain why the design fits.</strong>
+              Connect the method to the kind of knowledge
+              the research seeks to produce. Explain what
+              evidence it can provide and how that evidence
+              helps answer the question.
+            </p>
+          </div>
+          <div class="step">
+            <p>
+              <strong>5. Address limitations and alternatives.</strong>
+              Identify likely biases, ethical problems and
+              weaknesses. Explain how you would mitigate
+              them, and why an alternative design might
+              be less appropriate.
+            </p>
+          </div>
+          <div class="step">
+            <p>
+              <strong>6. Define the scope of the conclusion.</strong>
+              Explain what the proposed research could
+              establish and what it could not establish.
+              Avoid claims that exceed the evidence.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <article class="card">
+        <h3 class="case-title">The difference between naming, applying and justifying a method</h3>
+        <div class="compare">
+          <div>
+            <h4>Simply naming</h4>
+            <p>
+              "I would use process tracing because I want
+              to understand the causes of the reform."
+            </p>
+          </div>
+          <div>
+            <h4>Applying</h4>
+            <p>
+              "I would reconstruct the sequence of events,
+              identify the actors and activities involved
+              and collect evidence about the proposed
+              mechanism."
+            </p>
+          </div>
+        </div>
+        <div class="purple-panel">
+          <h3>Justifying</h3>
+          <p>
+            "Process tracing is appropriate because the
+            research question concerns how a particular
+            causal process operated within a case. By
+            identifying observable implications of the
+            proposed mechanism and evaluating evidence
+            against rival explanations, the researcher
+            can move beyond establishing a chronological
+            sequence and develop a more defensible causal
+            account. However, the findings should be
+            interpreted in relation to the case's context
+            and should not automatically be generalised
+            to other political settings."
+          </p>
+        </div>
+        <p>
+          The third answer is stronger because it connects
+          the research objective, the practical procedure,
+          the type of evidence and the limits of the
+          resulting inference.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3 class="case-title">Final checks before submitting</h3>
+        <div class="checklist">
+          <div class="check"><span>✓</span> Have I answered the actual research problem?</div>
+          <div class="check"><span>✓</span> Have I identified the relevant methodological challenge?</div>
+          <div class="check"><span>✓</span> Have I explained why this method fits?</div>
+          <div class="check"><span>✓</span> Have I specified how I would apply it?</div>
+          <div class="check"><span>✓</span> Have I explained what counts as relevant evidence?</div>
+          <div class="check"><span>✓</span> Have I considered alternative explanations?</div>
+          <div class="check"><span>✓</span> Have I addressed bias and limitations?</div>
+          <div class="check"><span>✓</span> Have I considered ethical implications?</div>
+          <div class="check"><span>✓</span> Have I justified my case and source selection?</div>
+          <div class="check"><span>✓</span> Have I kept my conclusions within the scope of the evidence?</div>
+        </div>
+      </article>
+
+      <div class="hero">
+        <h2>The principle to remember</h2>
+        <p>
+          <strong>Methodological choices must follow from the
+          research problem.</strong> Do not select a method because
+          it is familiar or because you remember a reading associated
+          with it. Select it because it provides the kind of evidence
+          needed to answer the question. Then demonstrate that you
+          understand how to use it, why it is appropriate, what
+          could go wrong and what conclusions it can reasonably support.
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Methods in Political Science · Qualitative Track · Leiden University
+      <br>
+      Exam preparation guide. Use the linked reading notes for
+      fuller explanations of concepts and methodological debates.
+    </footer>
+  </main>
+</body>
+</html>
