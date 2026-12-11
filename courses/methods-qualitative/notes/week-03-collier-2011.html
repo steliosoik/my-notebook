@@ -1,0 +1,967 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Understanding Process Tracing | My Notebook</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <style>
+    :root {
+      --ink:#303748;
+      --muted:#788092;
+      --border:#e7e9ed;
+      --blue:#7089ad;
+      --blue-bg:#eef2f8;
+      --green:#668b7d;
+      --green-bg:#edf4f0;
+      --gold:#b28a5d;
+      --gold-bg:#f8f2e9;
+      --red:#b87575;
+      --red-bg:#f8eeee;
+      --purple:#8978a8;
+      --purple-bg:#f2eff7;
+    }
+    .reading-header { margin:42px 0 28px; }
+    .reading-kicker,.section-kicker {
+      color:var(--blue);font-size:10px;font-weight:800;
+      letter-spacing:1.4px;text-transform:uppercase;
+    }
+    .reading-header h1 {
+      font-size:clamp(32px,5vw,45px);letter-spacing:-1.6px;
+      line-height:1.08;margin:12px 0;
+    }
+    .reading-subtitle {
+      color:var(--muted);font-size:14px;line-height:1.7;max-width:740px;
+    }
+    .reading-meta { display:flex;flex-wrap:wrap;gap:8px;margin-top:18px; }
+    .meta-pill {
+      padding:6px 11px;border-radius:20px;background:var(--blue-bg);
+      color:#647d9f;font-size:10px;font-weight:700;
+    }
+    .reading-layout {
+      display:grid;grid-template-columns:190px minmax(0,1fr);
+      gap:27px;align-items:start;
+    }
+    .reading-sidebar {
+      position:sticky;top:20px;background:white;border:1px solid var(--border);
+      border-radius:18px;padding:17px;
+    }
+    .reading-sidebar p {
+      color:var(--muted);font-size:9px;font-weight:800;
+      letter-spacing:1px;margin-bottom:10px;
+    }
+    .reading-sidebar a {
+      display:block;padding:8px 9px;margin:2px 0;border-radius:9px;
+      color:#697386;font-size:11px;line-height:1.4;
+    }
+    .reading-sidebar a:hover { background:var(--blue-bg);color:var(--blue); }
+    .reading-content { min-width:0; }
+    .content-section { margin-bottom:33px;scroll-margin-top:24px; }
+    .section-heading {
+      display:flex;justify-content:space-between;align-items:end;
+      gap:12px;margin-bottom:14px;
+    }
+    .section-heading h2 {
+      color:var(--ink);font-size:22px;letter-spacing:-.5px;margin-top:5px;
+    }
+    .section-index { color:#a1a7b2;font-size:10px;font-weight:750; }
+    .card {
+      background:white;border:1px solid var(--border);
+      border-radius:19px;padding:22px 24px;
+    }
+    .card p {
+      color:#5f6878;font-size:13px;line-height:1.8;margin-bottom:11px;
+    }
+    .card p:last-child { margin-bottom:0; }
+    .dark-panel {
+      background:var(--ink);border-radius:20px;padding:24px;
+      color:white;margin:20px 0 28px;
+    }
+    .dark-panel .section-kicker { color:#b9c9df; }
+    .dark-panel h2 {
+      color:white;font-size:22px;line-height:1.4;margin:9px 0;
+    }
+    .dark-panel p { color:#d3d8e2;font-size:12px;line-height:1.75; }
+    .evidence-flow {
+      display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;
+      gap:5px;align-items:center;margin-top:20px;
+    }
+    .flow-node {
+      min-height:100px;border-radius:13px;padding:14px 10px;
+      background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.14);text-align:center;
+    }
+    .flow-node span {
+      display:block;color:#bdcce0;font-size:9px;
+      font-weight:800;letter-spacing:1px;
+    }
+    .flow-node strong {
+      display:block;color:white;font-size:13px;margin:8px 0 5px;
+    }
+    .flow-node p { font-size:10px;line-height:1.5; }
+    .flow-arrow { color:#bdcce0;text-align:center;font-size:18px; }
+    .flow-caption {
+      margin-top:12px;color:#cbd5e1;font-size:10px;
+      text-align:center;line-height:1.6;
+    }
+    .contrast-grid {
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px;
+    }
+    .contrast {
+      border:1px solid var(--border);border-radius:15px;
+      padding:17px;background:white;
+    }
+    .contrast .tag {
+      color:var(--blue);font-size:9px;font-weight:800;letter-spacing:1px;
+    }
+    .contrast h3 { color:var(--ink);font-size:14px;margin:7px 0; }
+    .contrast p { color:#6b7584;font-size:11px;line-height:1.7; }
+    .contrast:last-child .tag { color:var(--green); }
+    .prior-grid {
+      display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px;
+    }
+    .prior-card {
+      background:white;border:1px solid var(--border);
+      border-radius:15px;padding:17px;
+    }
+    .prior-card .number {
+      display:inline-flex;align-items:center;justify-content:center;
+      width:25px;height:25px;border-radius:8px;
+      background:var(--blue-bg);color:var(--blue);
+      font-size:10px;font-weight:800;margin-bottom:9px;
+    }
+    .prior-card h3 { color:var(--ink);font-size:13px;margin-bottom:6px; }
+    .prior-card p { color:#6b7584;font-size:10px;line-height:1.7; }
+    .prior-card .role {
+      display:block;color:var(--green);font-size:10px;
+      font-weight:750;margin-top:9px;
+    }
+    .tests-intro {
+      background:var(--blue-bg);border-radius:15px;
+      padding:17px 19px;margin-bottom:14px;
+    }
+    .tests-intro p { color:#62748e;font-size:11px;line-height:1.7; }
+    .tests-intro strong { color:#506b91; }
+    .test-grid { display:grid;gap:12px; }
+    .test-card {
+      background:white;border:1px solid var(--border);
+      border-radius:17px;padding:19px;overflow:hidden;
+    }
+    .test-top {
+      display:flex;justify-content:space-between;align-items:center;
+      gap:12px;margin-bottom:10px;
+    }
+    .test-top h3 { color:var(--ink);font-size:15px; }
+    .test-type {
+      padding:5px 9px;border-radius:20px;
+      font-size:9px;font-weight:800;white-space:nowrap;
+    }
+    .straw .test-type { color:#98764b;background:var(--gold-bg); }
+    .hoop .test-type { color:#647d9f;background:var(--blue-bg); }
+    .smoking .test-type { color:#5b8371;background:var(--green-bg); }
+    .double .test-type { color:#8a6eaa;background:var(--purple-bg); }
+    .test-card > p {
+      color:#687282;font-size:11px;line-height:1.7;margin-bottom:12px;
+    }
+    .test-outcomes {
+      display:grid;grid-template-columns:1fr 1fr;gap:8px;
+    }
+    .test-result {
+      border-radius:11px;padding:11px 12px;background:#f7f8f9;
+    }
+    .test-result strong {
+      display:block;color:var(--ink);font-size:10px;margin-bottom:4px;
+    }
+    .test-result span {
+      display:block;color:#6c7685;font-size:10px;line-height:1.6;
+    }
+    .test-result.pass { background:var(--green-bg); }
+    .test-result.fail { background:var(--red-bg); }
+    .test-result.pass strong { color:#5b8371; }
+    .test-result.fail strong { color:#a66b6b; }
+    .test-logic {
+      margin-top:12px;padding-top:10px;border-top:1px solid var(--border);
+      color:#7a8492;font-size:10px;line-height:1.6;
+    }
+    .matrix-wrap {
+      background:white;border:1px solid var(--border);
+      border-radius:17px;padding:18px;overflow:hidden;
+    }
+    .matrix-wrap h3 { color:var(--ink);font-size:13px;margin-bottom:5px; }
+    .matrix-wrap > p {
+      color:#778191;font-size:10px;line-height:1.6;margin-bottom:12px;
+    }
+    .matrix {
+      display:grid;grid-template-columns:1fr 1fr;gap:7px;
+    }
+    .matrix-cell {
+      border-radius:12px;padding:13px;background:#f7f8f9;
+    }
+    .matrix-cell strong {
+      display:block;color:var(--ink);font-size:11px;margin-bottom:5px;
+    }
+    .matrix-cell span {
+      color:#6b7584;font-size:10px;line-height:1.6;
+    }
+    .matrix-cell.necessary { background:var(--blue-bg); }
+    .matrix-cell.sufficient { background:var(--green-bg); }
+    .matrix-cell.both { background:var(--purple-bg); }
+    .matrix-cell.neither { background:var(--gold-bg); }
+    .sequence {
+      display:grid;grid-template-columns:repeat(4,1fr);
+      gap:8px;margin-top:13px;
+    }
+    .sequence-step {
+      border-radius:12px;background:#f7f8f9;padding:12px;
+      border-top:3px solid var(--blue);
+    }
+    .sequence-step:nth-child(2) { border-color:var(--green); }
+    .sequence-step:nth-child(3) { border-color:var(--gold); }
+    .sequence-step:nth-child(4) { border-color:var(--purple); }
+    .sequence-step span {
+      display:block;color:#929aa7;font-size:9px;font-weight:800;
+    }
+    .sequence-step strong {
+      display:block;color:var(--ink);font-size:10px;margin:7px 0 4px;
+    }
+    .sequence-step p { color:#6d7786;font-size:9px;line-height:1.6; }
+    .concept-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+    .concept {
+      background:white;border:1px solid var(--border);
+      border-radius:13px;padding:14px;
+    }
+    .concept h3 { color:var(--ink);font-size:11px;margin-bottom:5px; }
+    .concept p { color:#6c7685;font-size:10px;line-height:1.65; }
+    .takeaway {
+      background:var(--ink);border-radius:19px;padding:23px;margin:30px 0;
+    }
+    .takeaway .section-kicker { color:#b9c9df; }
+    .takeaway h2 { color:white;font-size:20px;margin:8px 0 10px; }
+    .takeaway p { color:#d3d8e2;font-size:12px;line-height:1.75; }
+    .source-footer {
+      border-top:1px solid var(--border);padding:17px 0 45px;
+      color:var(--muted);font-size:10px;line-height:1.7;
+    }
+    .source-footer a { color:var(--blue); }
+    @media(max-width:850px) {
+      .reading-layout { grid-template-columns:1fr; }
+      .reading-sidebar { position:static; }
+      .reading-sidebar nav { display:flex;flex-wrap:wrap;gap:3px; }
+      .reading-sidebar a { margin:0; }
+    }
+    @media(max-width:620px) {
+      .contrast-grid,.prior-grid,.concept-grid { grid-template-columns:1fr; }
+      .evidence-flow { grid-template-columns:1fr; }
+      .flow-arrow { transform:rotate(90deg); }
+      .sequence { grid-template-columns:1fr 1fr; }
+      .test-outcomes { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-icon">✳</span>
+      <span>my notebook</span>
+    </a>
+    <nav class="navigation">
+      <a href="../../../index.html">Home</a>
+      <a class="active" href="../index.html">Course</a>
+      <a href="../cheat-sheet.html">Cheat Sheet</a>
+      <a href="../syllabus.html">Syllabus</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <header class="reading-header">
+      <p class="reading-kicker">WEEK 03 / WITHIN-CASE METHODS</p>
+      <h1>Understanding Process Tracing</h1>
+      <p class="reading-subtitle">
+        How can individual observations support causal
+        inferences? Collier develops a framework for
+        evaluating diagnostic evidence, emphasising the
+        foundations of description, the importance of
+        prior knowledge and the different inferential
+        weight that evidence can carry.
+      </p>
+      <div class="reading-meta">
+        <span class="meta-pill">David Collier</span>
+        <span class="meta-pill">2011</span>
+        <span class="meta-pill">Political Science and Politics</span>
+        <span class="meta-pill">Vol. 44, No. 4</span>
+      </div>
+    </header>
+
+    <div class="reading-layout">
+      <aside class="reading-sidebar">
+        <p>ON THIS PAGE</p>
+        <nav>
+          <a href="#overview">Overview</a>
+          <a href="#evidence">What counts as evidence?</a>
+          <a href="#description">Description and sequence</a>
+          <a href="#prior">Prior knowledge</a>
+          <a href="#tests">Four diagnostic tests</a>
+          <a href="#matrix">Necessary and sufficient</a>
+          <a href="#inference">From evidence to inference</a>
+          <a href="#concepts">Core concepts</a>
+          <a href="#takeaway">Takeaway</a>
+        </nav>
+      </aside>
+
+      <article class="reading-content">
+        <section class="content-section" id="overview">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE ARGUMENT</p>
+              <h2>Overview</h2>
+            </div>
+            <span class="section-index">01</span>
+          </div>
+          <div class="card">
+            <p>
+              Collier defines process-tracing as the
+              systematic examination of diagnostic evidence
+              selected and analysed in light of research
+              questions and hypotheses. Although widely
+              used in qualitative political science, the
+              method is often invoked without sufficient
+              methodological precision. His article offers
+              a more systematic framework for applying it.
+            </p>
+            <p>
+              The framework brings together causal-process
+              observations, careful description and the
+              reconstruction of causal sequences. Process-tracing
+              contributes both to describing political
+              phenomena and to evaluating causal claims.
+              It can also help investigate problems such
+              as reciprocal causation, spuriousness and
+              selection bias.
+            </p>
+            <p>
+              The most influential part of the article
+              is its presentation of four diagnostic tests:
+              straw-in-the-wind, hoop, smoking-gun and
+              doubly decisive. These tests help researchers
+              assess how strongly an observation supports
+              or weakens a hypothesis, and what conclusions
+              can legitimately follow from passing or
+              failing a test.
+            </p>
+          </div>
+
+          <div class="dark-panel">
+            <p class="section-kicker">THE CENTRAL QUESTION</p>
+            <h2>Not all evidence tells us the same thing.</h2>
+            <p>
+              A document, interview or event does not
+              automatically confirm a causal explanation.
+              Its inferential value depends on what the
+              researcher expected to observe, how diagnostic
+              the observation is, and what alternative
+              explanations remain plausible.
+            </p>
+            <div class="evidence-flow">
+              <div class="flow-node">
+                <span>OBSERVATION</span>
+                <strong>Evidence</strong>
+                <p>A document, statement, event or trace.</p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">
+                <span>ASSESSMENT</span>
+                <strong>Diagnostic value</strong>
+                <p>How expected is this evidence under a hypothesis?</p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">
+                <span>INFERENCE</span>
+                <strong>Conclusion</strong>
+                <p>How far does the evidence support or weaken a claim?</p>
+              </div>
+            </div>
+            <div class="flow-caption">
+              The inferential strength of evidence is not inherent in the observation itself.
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="evidence">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">EMPIRICAL FOUNDATIONS</p>
+              <h2>What counts as evidence?</h2>
+            </div>
+            <span class="section-index">02</span>
+          </div>
+          <div class="card">
+            <p>
+              Collier connects process-tracing to causal-process
+              observations (CPOs). These are individual
+              pieces of empirical information that provide
+              evidence about processes within a case.
+              They may be situated within a temporal
+              sequence and help researchers reconstruct
+              how a phenomenon developed.
+            </p>
+            <p>
+              CPOs differ from data-set observations (DSOs),
+              which are structured observations organised
+              in the data matrices commonly analysed in
+              quantitative research. The distinction is
+              not simply qualitative versus quantitative
+              data. It concerns the different kinds of
+              empirical information and inferential tasks
+              involved.
+            </p>
+          </div>
+          <div class="contrast-grid">
+            <div class="contrast">
+              <span class="tag">QUALITATIVE INFERENCE</span>
+              <h3>Causal-process observations</h3>
+              <p>
+                Fine-grained pieces of evidence about
+                events, actions and processes within
+                a case. They help reconstruct causal
+                trajectories and evaluate mechanisms.
+              </p>
+            </div>
+            <div class="contrast">
+              <span class="tag">QUANTITATIVE INFERENCE</span>
+              <h3>Data-set observations</h3>
+              <p>
+                Structured observations organised
+                across cases or units, typically
+                analysed through statistical models
+                and data matrices.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="description">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE FIRST ANALYTICAL TASK</p>
+              <h2>Description before causal inference</h2>
+            </div>
+            <span class="section-index">03</span>
+          </div>
+          <div class="card">
+            <p>
+              Careful description is not a preliminary
+              administrative task. It is a fundamental
+              part of process-tracing. Researchers must
+              establish what happened at different points
+              in a trajectory before they can credibly
+              explain how change occurred.
+            </p>
+            <p>
+              Collier calls attention to the relationship
+              between description and sequence. A causal
+              process unfolds over time, involving
+              independent, dependent and intervening
+              variables. If the phenomena observed at
+              each stage are poorly described, the
+              researcher cannot adequately reconstruct
+              the trajectory or establish causal claims.
+            </p>
+            <p>
+              His examples include Tannenwald's research
+              on the nuclear taboo and Lerner's study
+              of modernisation in a Turkish village.
+              In the former, the researcher must establish
+              the existence and development of public
+              horror following nuclear use before tracing
+              how it became a normative constraint on
+              policymakers. In the latter, changes in
+              infrastructure, demographic characteristics,
+              social interaction and commercial activity
+              provide the descriptive basis for analysing
+              social change.
+            </p>
+          </div>
+          <div class="sequence">
+            <div class="sequence-step">
+              <span>STEP 01</span>
+              <strong>Establish the phenomenon</strong>
+              <p>What exactly happened?</p>
+            </div>
+            <div class="sequence-step">
+              <span>STEP 02</span>
+              <strong>Reconstruct change</strong>
+              <p>What changed over time?</p>
+            </div>
+            <div class="sequence-step">
+              <span>STEP 03</span>
+              <strong>Identify the sequence</strong>
+              <p>What preceded and followed what?</p>
+            </div>
+            <div class="sequence-step">
+              <span>STEP 04</span>
+              <strong>Evaluate causation</strong>
+              <p>What explains the trajectory?</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="prior">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THEORETICAL EXPECTATIONS</p>
+              <h2>Why prior knowledge matters</h2>
+            </div>
+            <span class="section-index">04</span>
+          </div>
+          <div class="card">
+            <p>
+              Evidence is not inherently diagnostic.
+              Its significance depends on the researcher's
+              prior knowledge and theoretical expectations.
+              The same observation can have different
+              implications depending on the hypothesis
+              being evaluated and the assumptions that
+              underpin it.
+            </p>
+            <p>
+              Collier identifies four forms of prior
+              knowledge that frame process-tracing.
+              Together, they establish the conceptual
+              and explanatory background against which
+              individual observations can be assessed.
+            </p>
+          </div>
+          <div class="prior-grid">
+            <div class="prior-card">
+              <span class="number">01</span>
+              <h3>Conceptual frameworks</h3>
+              <p>
+                Interrelated concepts and their
+                operationalisation. They establish
+                which phenomena deserve analytical
+                attention and how they are understood.
+              </p>
+              <span class="role">Role: define what is being studied.</span>
+            </div>
+            <div class="prior-card">
+              <span class="number">02</span>
+              <h3>Recurring empirical regularities</h3>
+              <p>
+                Repeated patterns of relationships
+                between phenomena. They provide
+                empirical starting points for
+                explanatory investigation.
+              </p>
+              <span class="role">Role: identify patterns requiring explanation.</span>
+            </div>
+            <div class="prior-card">
+              <span class="number">03</span>
+              <h3>Theory-I</h3>
+              <p>
+                A collection of interconnected
+                hypotheses about a particular
+                behaviour or phenomenon.
+              </p>
+              <span class="role">Role: formulate connected expectations.</span>
+            </div>
+            <div class="prior-card">
+              <span class="number">04</span>
+              <h3>Theory-II</h3>
+              <p>
+                A more developed explanatory model
+                that combines empirical regularities
+                with statements explaining why
+                these regularities occur.
+              </p>
+              <span class="role">Role: explain why patterns occur.</span>
+            </div>
+          </div>
+          <div class="card" style="margin-top:13px;">
+            <p>
+              Collier warns that researchers may present
+              their findings as more coherent with prior
+              knowledge than they originally were.
+              Reconstructing the theoretical starting
+              point can therefore require careful scrutiny
+              of the research process itself. The
+              expectations that shaped the investigation
+              matter when evaluating whether evidence
+              is genuinely diagnostic.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="tests">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE FOUR TESTS</p>
+              <h2>How diagnostic is the evidence?</h2>
+            </div>
+            <span class="section-index">05</span>
+          </div>
+          <div class="tests-intro">
+            <p>
+              The tests assess two questions: whether
+              evidence is <strong>necessary</strong> for
+              affirming a hypothesis, and whether it is
+              <strong>sufficient</strong> to affirm it.
+              Passing and failing therefore have different
+              implications for each test. A test is not
+              simply a score of how much evidence exists.
+            </p>
+          </div>
+          <div class="test-grid">
+            <div class="test-card straw">
+              <div class="test-top">
+                <h3>01. Straw-in-the-wind</h3>
+                <span class="test-type">NEITHER NECESSARY NOR SUFFICIENT</span>
+              </div>
+              <p>
+                A weak but potentially useful indicator.
+                Evidence may make a hypothesis somewhat
+                more or less plausible, but it cannot
+                establish the explanation or eliminate
+                it on its own.
+              </p>
+              <div class="test-outcomes">
+                <div class="test-result pass">
+                  <strong>PASS</strong>
+                  <span>Provides some support and modestly increases plausibility.</span>
+                </div>
+                <div class="test-result fail">
+                  <strong>FAIL</strong>
+                  <span>Slightly weakens the hypothesis, but does not eliminate it.</span>
+                </div>
+              </div>
+              <div class="test-logic">
+                Inferential role: incremental evidence. Useful for building or adjusting confidence, but never decisive by itself.
+              </div>
+            </div>
+
+            <div class="test-card hoop">
+              <div class="test-top">
+                <h3>02. Hoop test</h3>
+                <span class="test-type">NECESSARY, NOT SUFFICIENT</span>
+              </div>
+              <p>
+                A hypothesis must pass a hoop test
+                to remain viable. Passing does not
+                confirm it, because rival explanations
+                may also satisfy the same condition.
+              </p>
+              <div class="test-outcomes">
+                <div class="test-result pass">
+                  <strong>PASS</strong>
+                  <span>The hypothesis survives a necessary test, but is not confirmed.</span>
+                </div>
+                <div class="test-result fail">
+                  <strong>FAIL</strong>
+                  <span>The hypothesis is eliminated because a necessary condition is absent.</span>
+                </div>
+              </div>
+              <div class="test-logic">
+                Inferential role: exclusion. Especially useful for ruling out explanations that cannot satisfy essential conditions.
+              </div>
+            </div>
+
+            <div class="test-card smoking">
+              <div class="test-top">
+                <h3>03. Smoking-gun test</h3>
+                <span class="test-type">SUFFICIENT, NOT NECESSARY</span>
+              </div>
+              <p>
+                Finding the expected evidence strongly
+                confirms a hypothesis. However, the
+                absence of that evidence does not
+                eliminate the explanation, since the
+                relevant trace may not have survived
+                or may not be observable.
+              </p>
+              <div class="test-outcomes">
+                <div class="test-result pass">
+                  <strong>PASS</strong>
+                  <span>Strongly confirms the hypothesis and weakens rivals.</span>
+                </div>
+                <div class="test-result fail">
+                  <strong>FAIL</strong>
+                  <span>Does not eliminate the hypothesis; the expected evidence may be absent.</span>
+                </div>
+              </div>
+              <div class="test-logic">
+                Inferential role: strong confirmation. A positive finding carries substantial weight, but absence is inconclusive.
+              </div>
+            </div>
+
+            <div class="test-card double">
+              <div class="test-top">
+                <h3>04. Doubly decisive test</h3>
+                <span class="test-type">BOTH NECESSARY AND SUFFICIENT</span>
+              </div>
+              <p>
+                The strongest test. Passing provides
+                strong support for one hypothesis while
+                simultaneously eliminating its rivals.
+                Failing eliminates the hypothesis and
+                strengthens the alternatives.
+              </p>
+              <div class="test-outcomes">
+                <div class="test-result pass">
+                  <strong>PASS</strong>
+                  <span>Confirms the hypothesis and rules out competing explanations.</span>
+                </div>
+                <div class="test-result fail">
+                  <strong>FAIL</strong>
+                  <span>Eliminates the hypothesis and supports alternative explanations.</span>
+                </div>
+              </div>
+              <div class="test-logic">
+                Inferential role: decisive inference. It is powerful but difficult to achieve in empirical research.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="matrix">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE LOGIC BEHIND THE TESTS</p>
+              <h2>Necessary versus sufficient evidence</h2>
+            </div>
+            <span class="section-index">06</span>
+          </div>
+          <div class="matrix-wrap">
+            <h3>Two dimensions produce four inferential possibilities</h3>
+            <p>
+              Necessity asks whether a hypothesis must
+              pass the test. Sufficiency asks whether
+              passing is enough to affirm the hypothesis.
+            </p>
+            <div class="matrix">
+              <div class="matrix-cell neither">
+                <strong>Neither</strong>
+                <span>Straw-in-the-wind: evidence is suggestive, but neither required nor decisive.</span>
+              </div>
+              <div class="matrix-cell necessary">
+                <strong>Necessary only</strong>
+                <span>Hoop: passing keeps the hypothesis alive; failing eliminates it.</span>
+              </div>
+              <div class="matrix-cell sufficient">
+                <strong>Sufficient only</strong>
+                <span>Smoking-gun: passing strongly confirms; failing does not eliminate.</span>
+              </div>
+              <div class="matrix-cell both">
+                <strong>Both</strong>
+                <span>Doubly decisive: passing confirms the hypothesis and rules out rivals.</span>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:13px;">
+            <p>
+              The key distinction is between the meaning
+              of a positive finding and the meaning of
+              a missing finding. A smoking-gun test can
+              be highly persuasive when passed, but
+              the absence of the expected evidence is
+              not decisive. A hoop test works in the
+              opposite direction: passing is relatively
+              weak, but failure can be fatal to the
+              hypothesis. Researchers must therefore
+              explain not just what they found, but
+              what the test permits them to conclude.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="inference">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">APPLYING THE FRAMEWORK</p>
+              <h2>From observations to causal inference</h2>
+            </div>
+            <span class="section-index">07</span>
+          </div>
+          <div class="card">
+            <p>
+              Process-tracing is not a matter of collecting
+              interesting quotations or documents and
+              selecting those that appear to support
+              an argument. Evidence must be evaluated
+              against explicit hypotheses and alternative
+              explanations. Its diagnostic value depends
+              on how likely the observation would be
+              under the competing accounts.
+            </p>
+            <p>
+              The same observation can have different
+              implications for different hypotheses.
+              A piece of evidence that strongly supports
+              one explanation may be entirely compatible
+              with another. Researchers must therefore
+              make their theoretical expectations and
+              inferential reasoning transparent.
+            </p>
+            <p>
+              Collier also emphasises the complementary
+              relationship between qualitative and
+              quantitative methods. Process-tracing can
+              provide leverage when statistical analysis
+              struggles with reciprocal causation,
+              spuriousness or selection bias. Detailed
+              within-case evidence can illuminate the
+              processes underlying patterns identified
+              through broader analysis.
+            </p>
+          </div>
+          <div class="contrast-grid">
+            <div class="contrast">
+              <span class="tag">WEAK PRACTICE</span>
+              <h3>Evidence as illustration</h3>
+              <p>
+                Select a quotation or document because
+                it appears to support the argument,
+                without specifying what it establishes
+                or whether rival explanations predict
+                the same observation.
+              </p>
+            </div>
+            <div class="contrast">
+              <span class="tag">STRONGER PRACTICE</span>
+              <h3>Evidence as a diagnostic test</h3>
+              <p>
+                Specify the hypothesis, identify the
+                expected observation, assess its
+                diagnostic value and explain what
+                passing or failing permits you to infer.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="concepts">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CONCEPTUAL TOOLKIT</p>
+              <h2>Core concepts</h2>
+            </div>
+            <span class="section-index">08</span>
+          </div>
+          <div class="concept-grid">
+            <div class="concept">
+              <h3>Process-tracing</h3>
+              <p>
+                Systematic examination of diagnostic
+                evidence selected and analysed in
+                light of research questions and hypotheses.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Causal-process observation (CPO)</h3>
+              <p>
+                An individual piece of empirical
+                information providing evidence about
+                a process within a case.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Data-set observation (DSO)</h3>
+              <p>
+                A structured observation organised
+                within the data matrices commonly
+                used in quantitative research.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Diagnostic evidence</h3>
+              <p>
+                Evidence whose significance is assessed
+                in relation to a hypothesis and its
+                theoretical expectations.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Descriptive inference</h3>
+              <p>
+                An inference about what happened or
+                how a phenomenon developed, based
+                on empirical observations.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Causal inference</h3>
+              <p>
+                An inference about the causes or
+                processes that produced an observed
+                outcome.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Necessary condition</h3>
+              <p>
+                A condition that must be present
+                for a particular hypothesis or
+                explanation to hold.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Sufficient condition</h3>
+              <p>
+                A condition whose presence is
+                enough to affirm a particular
+                hypothesis under the test's logic.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Theory-I</h3>
+              <p>
+                Interconnected hypotheses about
+                a particular behaviour or phenomenon.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Theory-II</h3>
+              <p>
+                An explanatory model accounting
+                for why recurring empirical
+                regularities occur.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="takeaway" id="takeaway">
+          <p class="section-kicker">THE CENTRAL TAKEAWAY</p>
+          <h2>Evidence does not speak for itself. Its diagnostic value must be demonstrated.</h2>
+          <p>
+            Collier's framework makes process-tracing
+            more systematic by connecting careful
+            description, prior theoretical knowledge
+            and the evaluation of diagnostic evidence.
+            The four tests clarify what researchers
+            can infer from particular observations.
+            A hoop-test failure can eliminate a
+            hypothesis, while a smoking-gun finding
+            can strongly confirm one. Neither should
+            be confused with the other. The strength
+            of process-tracing lies not in the volume
+            of evidence collected, but in the
+            transparency and rigour with which
+            observations are used to evaluate
+            competing causal explanations.
+          </p>
+        </section>
+
+        <footer class="source-footer">
+          <strong>Source</strong><br>
+          Collier, D. (2011). Understanding Process Tracing.
+          <em>PS: Political Science &amp; Politics</em>, 44(4),
+          823–830.
+          <br><br>
+          <a href="../index.html">← Back to course readings</a>
+        </footer>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
