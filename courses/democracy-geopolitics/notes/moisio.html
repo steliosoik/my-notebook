@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moisio (2022) | My Notes</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+
+  <style>
+    .reading-page { max-width:1120px; margin:0 auto; padding:38px 0 70px; }
+    .back-link { display:inline-block; color:var(--muted); font-size:13px; margin-bottom:28px; }
+    .reading-header { margin-bottom:30px; }
+    .eyebrow { color:#718a79; font-size:10px; font-weight:700; letter-spacing:1.3px; margin-bottom:12px; }
+    .reading-header h1 { font-size:clamp(29px,5vw,43px); line-height:1.15; max-width:850px; }
+    .subtitle { color:var(--muted); margin-top:12px; font-size:15px; max-width:800px; }
+    .author-line { color:var(--muted); font-size:12px; margin-top:15px; }
+    .reading-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:17px; }
+    .reading-tags span { background:#edf3ef; color:#587562; padding:6px 10px; border-radius:20px; font-size:10px; }
+    .central-argument { background:#edf3ef; border:1px solid #dce8df; border-radius:22px; padding:25px 28px; margin:28px 0 36px; }
+    .central-argument .eyebrow { margin-bottom:9px; }
+    .central-argument p:last-child { color:#405b49; font-size:16px; line-height:1.75; max-width:950px; }
+    .section { margin:42px 0; }
+    .section-heading { font-size:22px; margin-bottom:10px; }
+    .section-intro { color:var(--muted); font-size:13px; line-height:1.7; max-width:850px; margin-bottom:20px; }
+
+    .concept-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .concept-card { background:white; border:1px solid var(--border); border-radius:17px; padding:19px; }
+    .concept-card h3 { font-size:14px; margin:7px 0; }
+    .concept-card p { color:var(--muted); font-size:12px; line-height:1.7; }
+    .concept-tag { color:#78917e; font-size:9px; font-weight:800; letter-spacing:.9px; }
+
+    .duality-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .duality-card { border-radius:20px; padding:24px; min-height:235px; }
+    .duality-card.liberal { background:#eaf0fa; border:1px solid #dce5f5; }
+    .duality-card.realist { background:#f5eee5; border:1px solid #eee2d2; }
+    .duality-card .frame-label { font-size:10px; font-weight:800; letter-spacing:1px; opacity:.7; }
+    .duality-card h3 { font-size:21px; margin:12px 0; }
+    .duality-card p { color:#596778; font-size:13px; line-height:1.7; }
+    .duality-card ul { margin:13px 0 0 17px; color:#596778; font-size:12px; line-height:1.8; }
+    .duality-card .frame-bottom { margin-top:17px; padding-top:13px; border-top:1px solid rgba(100,110,125,.18); font-size:12px; font-weight:700; }
+
+    .shared-assumption { background:#f4f5f6; border:1px solid var(--border); border-radius:20px; padding:25px; margin-top:14px; text-align:center; }
+    .shared-assumption .small-label { color:var(--muted); font-size:9px; font-weight:800; letter-spacing:1px; }
+    .shared-assumption h3 { font-size:19px; margin:9px 0; }
+    .shared-assumption p { color:var(--muted); font-size:13px; line-height:1.7; max-width:760px; margin:auto; }
+    .converge { text-align:center; color:#84918b; font-size:23px; margin:8px 0; }
+
+    .argument-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    .argument-card { background:white; border:1px solid var(--border); border-radius:18px; padding:22px; }
+    .argument-card .number { color:#82918a; font-size:10px; font-weight:800; letter-spacing:1px; }
+    .argument-card h3 { font-size:16px; margin:9px 0; }
+    .argument-card p { color:var(--muted); font-size:12px; line-height:1.75; }
+
+    .westsplaining { background:#f5eee8; border:1px solid #eee2d6; border-radius:20px; padding:24px 26px; }
+    .westsplaining h3 { font-size:18px; margin-bottom:9px; }
+    .westsplaining p { color:#6d6258; font-size:13px; line-height:1.75; }
+
+    .agency-layout { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .agency-card { border-radius:19px; padding:23px; }
+    .agency-card.object { background:#f5eae7; }
+    .agency-card.subject { background:#e8f0e9; }
+    .agency-card h3 { font-size:17px; margin-bottom:9px; }
+    .agency-card p { color:#657083; font-size:12px; line-height:1.7; }
+    .agency-card .big-word { font-size:27px; font-weight:800; margin-bottom:10px; }
+    .agency-conclusion { margin-top:13px; background:#f1f3f7; border-radius:16px; padding:19px 21px; }
+    .agency-conclusion p { color:#596778; font-size:13px; line-height:1.7; }
+
+    .takeaway { background:#e9eff9; border-radius:21px; padding:25px 27px; margin-top:38px; }
+    .takeaway .eyebrow { color:#647b9b; }
+    .takeaway h2 { font-size:20px; margin-bottom:9px; }
+    .takeaway p { color:#52647d; font-size:14px; line-height:1.75; }
+
+    .reading-footer { display:flex; justify-content:space-between; gap:15px; border-top:1px solid var(--border); padding-top:20px; margin-top:35px; }
+    .reading-footer a { color:#64816e; font-size:12px; }
+
+    @media(max-width:750px) {
+      .concept-grid { grid-template-columns:1fr 1fr; }
+      .duality-grid,.argument-grid,.agency-layout { grid-template-columns:1fr; }
+    }
+    @media(max-width:560px) {
+      .concept-grid { grid-template-columns:1fr; }
+      .reading-page { padding-top:25px; }
+      .central-argument { padding:21px; }
+      .reading-footer { flex-direction:column; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-icon">✳</span>
+      <span>my notebook</span>
+    </a>
+    <nav class="navigation">
+      <a href="../../../index.html">Home</a>
+      <a href="../index.html">Course</a>
+      <a class="active" href="../notes.html">Notes</a>
+      <a href="../syllabus.html">Syllabus</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <article class="reading-page">
+
+      <a class="back-link" href="../notes.html">← Back to reading library</a>
+
+      <header class="reading-header">
+        <p class="eyebrow">DEMOCRACY & GEOPOLITICS / UKRAINE</p>
+        <h1>Geopolitics of Explaining Russia’s Invasion of Ukraine and the Challenge of Small States</h1>
+        <p class="subtitle">How dominant geopolitical explanations can reproduce the objectification of smaller states.</p>
+        <p class="author-line">Sami Moisio (2022) · <em>Political Geography</em>, 97, 102683</p>
+        <div class="reading-tags">
+          <span>Critical geopolitics</span>
+          <span>Small-state agency</span>
+          <span>Territorial sovereignty</span>
+          <span>Geopolitical explanations</span>
+        </div>
+      </header>
+
+      <section class="central-argument">
+        <p class="eyebrow">CENTRAL ARGUMENT</p>
+        <p>Moisio argues that liberal and realist explanations of Russia’s invasion appear to disagree about international politics, yet share a fundamental assumption: powerful states maintain and enforce geopolitical order. Both risk treating smaller states as objects of great-power competition rather than political actors entitled to determine their own future.</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">Core concepts</h2>
+        <p class="section-intro">The article connects competing explanations of the invasion to a wider argument about the organisation of geopolitical power and the position of smaller states.</p>
+
+        <div class="concept-grid">
+          <div class="concept-card">
+            <p class="concept-tag">GEOPOLITICAL CONDITION</p>
+            <h3>Duality of the contemporary geopolitical condition</h3>
+            <p>The coexistence of territorial power and sovereignty with economic connectivity, networks and global flows.</p>
+          </div>
+          <div class="concept-card">
+            <p class="concept-tag">GLOBAL CONNECTIVITY</p>
+            <h3>Connectography</h3>
+            <p>An understanding of global power organised around economic connections, infrastructure, networks and flows rather than territory alone.</p>
+          </div>
+          <div class="concept-card">
+            <p class="concept-tag">ECONOMIC POWER</p>
+            <h3>Geopolitics of containment</h3>
+            <p>Using economic and financial restrictions to reposition another state at a disadvantage within global networks.</p>
+          </div>
+          <div class="concept-card">
+            <p class="concept-tag">CRITICAL GEOPOLITICS</p>
+            <h3>Objectification</h3>
+            <p>Treating smaller states as objects or instruments of great-power competition rather than subjects of history.</p>
+          </div>
+          <div class="concept-card">
+            <p class="concept-tag">DISCURSIVE PRACTICE</p>
+            <h3>Westsplaining</h3>
+            <p>Western commentators imposing analytical frameworks and political prescriptions onto Eastern Europe while disregarding regional voices.</p>
+          </div>
+          <div class="concept-card">
+            <p class="concept-tag">STATE AGENCY</p>
+            <h3>Territorial sovereignty</h3>
+            <p>The right of states and their populations to determine their political and geographical position without external imposition.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">The contemporary geopolitical condition</h2>
+        <p class="section-intro">Moisio rejects the idea that economic globalisation has simply replaced territorial geopolitics. The two logics coexist and can reinforce one another.</p>
+
+        <div class="duality-grid">
+          <div class="duality-card liberal">
+            <p class="frame-label">LOGIC 01</p>
+            <h3>Connectivity and flows</h3>
+            <p>The post-Cold War liberal vision emphasised economic integration, global value chains, market access and transnational networks.</p>
+            <ul>
+              <li>Economic interdependence</li>
+              <li>Global markets and finance</li>
+              <li>Governance and liberal norms</li>
+              <li>Territorial conquest seemingly less central</li>
+            </ul>
+            <p class="frame-bottom">Power through economic integration.</p>
+          </div>
+          <div class="duality-card realist">
+            <p class="frame-label">LOGIC 02</p>
+            <h3>Territory and sovereignty</h3>
+            <p>Classical geopolitics remains concerned with territorial control, borders, military power and strategic resources.</p>
+            <ul>
+              <li>Territorial competition</li>
+              <li>Military and security power</li>
+              <li>Control over borders and resources</li>
+              <li>Great-power rivalry</li>
+            </ul>
+            <p class="frame-bottom">Power through territorial control.</p>
+          </div>
+        </div>
+
+        <div class="shared-assumption">
+          <p class="small-label">MOISIO'S POINT</p>
+          <h3>These are not mutually exclusive worlds.</h3>
+          <p>Sanctions demonstrate how economic networks become instruments of geopolitical containment. Territorial rivalry persists within an interconnected global economy; connectivity itself can be weaponised.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">Two explanations of the invasion</h2>
+        <p class="section-intro">Moisio examines how liberal and realist frameworks explain the invasion and how each can reproduce problematic assumptions about international order.</p>
+
+        <div class="duality-grid">
+          <div class="duality-card liberal">
+            <p class="frame-label">EXPLANATION A</p>
+            <h3>Liberal geopolitical framing</h3>
+            <p>Russia's invasion is understood as an attack on the liberal international order, economic integration and the spread of democratic values.</p>
+            <ul>
+              <li>Russia challenges the liberal order.</li>
+              <li>Sanctions seek to impose economic costs.</li>
+              <li>Western support defends Ukraine and the wider order.</li>
+            </ul>
+            <p class="frame-bottom">Problem: smaller states can become instruments of the liberal project.</p>
+          </div>
+          <div class="duality-card realist">
+            <p class="frame-label">EXPLANATION B</p>
+            <h3>Realist geopolitical framing</h3>
+            <p>Russia's invasion is explained through great-power competition, NATO expansion and perceived threats to Russian security.</p>
+            <ul>
+              <li>States anticipate threats from rivals.</li>
+              <li>Great powers seek influence in their neighbourhood.</li>
+              <li>Ukraine is framed as a strategic buffer or bridge.</li>
+            </ul>
+            <p class="frame-bottom">Problem: Russian aggression risks being presented as inevitable or provoked.</p>
+          </div>
+        </div>
+
+        <div class="converge">↓</div>
+        <div class="shared-assumption">
+          <p class="small-label">THE UNDERLYING SIMILARITY</p>
+          <h3>Great powers are treated as the principal authors of geopolitical order.</h3>
+          <p>Both frameworks can subordinate the political preferences of smaller states to the presumed requirements of a wider international system. Ukraine's own choices become secondary to the calculations of powerful actors.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">The problem of geopolitical essentialism</h2>
+        <p class="section-intro">Moisio identifies two ways in which explanations of the invasion can oversimplify Russia and the international system.</p>
+
+        <div class="argument-grid">
+          <div class="argument-card">
+            <p class="number">01 / ESSENTIALISING RUSSIA</p>
+            <h3>Russia as historically predetermined</h3>
+            <p>Explanations that attribute Russian aggression to supposedly fixed characteristics of Russian political culture, authoritarianism, territorial ambition or a permanent obsession with domination. These accounts can obscure political choices, historical contingency and internal differences within the Russian state.</p>
+          </div>
+          <div class="argument-card">
+            <p class="number">02 / ESSENTIALISING THE SYSTEM</p>
+            <h3>War as a structural inevitability</h3>
+            <p>Explanations that treat Russia's invasion as a rational and inevitable reaction to the international system, particularly NATO expansion. This can reproduce the Kremlin's own justification and diminish the significance of Ukrainian sovereignty and Russian agency in choosing aggression.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">Westsplaining and the politics of representation</h2>
+        <div class="westsplaining">
+          <h3>Who gets to explain Eastern Europe?</h3>
+          <p>Moisio draws on criticism from Eastern European scholars who object to Western commentators explaining the region while disregarding the voices and preferences of those who live there. This is not simply a disagreement over interpretation: it reproduces a hierarchy in which external actors claim authority to define the region's interests and political future.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">From geopolitical objects to political subjects</h2>
+        <p class="section-intro">The central normative challenge is to recognise smaller states as actors with their own preferences, rather than as buffers, bridges or pawns.</p>
+
+        <div class="agency-layout">
+          <div class="agency-card object">
+            <p class="big-word">OBJECT</p>
+            <h3>Geopolitics imposed from outside</h3>
+            <p>A state is assigned a role by powerful neighbours. Its alignment, neutrality or territorial status is treated as something to be negotiated by others.</p>
+          </div>
+          <div class="agency-card subject">
+            <p class="big-word">SUBJECT</p>
+            <h3>Geopolitics shaped through agency</h3>
+            <p>A state is recognised as possessing its own political preferences and the right to determine its international orientation and territorial future.</p>
+          </div>
+        </div>
+
+        <div class="agency-conclusion">
+          <p><strong>Ukraine's significance:</strong> The question is not simply where Ukraine is located or how its position affects Russia and the West. It is also what Ukrainians want, how they understand their own security, and their right to determine their political future.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">Limitations and concluding qualification</h2>
+        <div class="argument-card">
+          <p class="number">A CRITICAL GEOPOLITICAL PERSPECTIVE</p>
+          <h3>Agency is necessary, but not an easy solution.</h3>
+          <p>Moisio acknowledges that taking small-state perspectives seriously does not resolve the problem entirely. War produces a militarised public sphere in which critical perspectives can be dismissed as naïve or unrealistic. The dominance of military-security thinking makes it difficult for critical geopolitical scholarship to influence policymaking.</p>
+        </div>
+      </section>
+
+      <section class="takeaway">
+        <p class="eyebrow">EXAM TAKEAWAY</p>
+        <h2>The problem is not only how Russia's invasion is explained, but whose agency those explanations recognise.</h2>
+        <p>Liberalism and realism differ in their accounts of international order, yet both can reproduce great-power hierarchies. Moisio's critical geopolitical intervention is to insist that smaller states are subjects of history, entitled to determine their own political and geographical position.</p>
+      </section>
+
+      <div class="reading-footer">
+        <a href="../notes.html">← Back to reading library</a>
+        <a href="kapitonenko.html">Next: Kapitonenko (2025) →</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
