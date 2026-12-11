@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedeen | Reflections on Ethnographic Work in Political Science</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" href="../../../favicon.svg">
+  <style>
+    :root {
+      --page: #f4f5f2;
+      --card: #ffffff;
+      --ink: #252b29;
+      --muted: #737c77;
+      --line: #e6eae5;
+      --green: #668c78;
+      --green-soft: #edf4ef;
+      --blue: #718ba9;
+      --blue-soft: #eef3f8;
+      --purple: #927ca8;
+      --purple-soft: #f3eff7;
+      --amber: #b28a52;
+      --amber-soft: #f8f2e8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+
+    .nav {
+      display: flex;
+      gap: 19px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav a:hover { color: var(--green); }
+
+    main {
+      max-width: 900px;
+      margin: 42px auto 80px;
+      padding: 0 24px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      margin: 0 0 12px;
+      max-width: 760px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 23px 0 30px;
+    }
+
+    .pill {
+      background: #e9ede8;
+      color: #5d6961;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #eaf2ec, #f1f3f8 65%, #f5f0f7);
+      border-radius: 24px;
+      padding: 29px;
+      margin-bottom: 23px;
+      border: 1px solid #e6ebe6;
+    }
+
+    .hero-label {
+      color: #66806f;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .hero h2 {
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      margin: 0 0 10px;
+      max-width: 680px;
+    }
+
+    .hero p {
+      color: #59645d;
+      margin: 0;
+      max-width: 720px;
+      font-size: 14px;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin: 18px 0;
+      box-shadow: 0 5px 18px rgba(31, 45, 35, .025);
+    }
+
+    .section h2 {
+      font-size: 19px;
+      letter-spacing: -.025em;
+      margin: 0 0 13px;
+    }
+
+    .section h3 {
+      font-size: 14px;
+      margin: 19px 0 6px;
+      letter-spacing: -.01em;
+    }
+
+    p {
+      font-size: 14px;
+      color: #4e5852;
+      margin: 0 0 12px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    .small-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 8px;
+    }
+
+    .contrast {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-top: 17px;
+    }
+
+    .approach {
+      border-radius: 16px;
+      padding: 19px;
+      min-width: 0;
+    }
+
+    .approach.positivist {
+      background: var(--blue-soft);
+      border: 1px solid #e1e9f1;
+    }
+
+    .approach.interpretive {
+      background: var(--purple-soft);
+      border: 1px solid #eae2f0;
+    }
+
+    .approach h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .approach p {
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .approach .tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      color: #59636b;
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr 30px 1fr 30px 1fr;
+      align-items: stretch;
+      gap: 7px;
+      margin: 20px 0 13px;
+    }
+
+    .flow-card {
+      background: #f7f8f6;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 12px;
+      text-align: center;
+    }
+
+    .flow-card strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .flow-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .flow-arrow {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #8c9a90;
+      font-size: 19px;
+    }
+
+    .insight {
+      background: var(--green-soft);
+      border-left: 3px solid var(--green);
+      border-radius: 0 12px 12px 0;
+      padding: 13px 16px;
+      color: #4c6154;
+      font-size: 13px;
+      margin-top: 16px;
+    }
+
+    .example {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+
+    .example-head {
+      padding: 13px 17px;
+      background: #f7f8f6;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .example-head strong {
+      font-size: 13px;
+    }
+
+    .example-head span {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    .example-body { padding: 17px; }
+
+    .example-body p {
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .example-question {
+      color: #526b5b;
+      background: #f0f5f1;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12px;
+      margin-top: 13px;
+    }
+
+    .observation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .observation {
+      background: #f8f9f7;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 14px;
+    }
+
+    .observation strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .observation p {
+      font-size: 11px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .principle {
+      border-radius: 14px;
+      padding: 15px;
+      background: #f7f8f6;
+      border: 1px solid var(--line);
+    }
+
+    .principle strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .principle p {
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .concept-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 22px;
+      margin-top: 9px;
+    }
+
+    .concept {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .concept strong {
+      display: block;
+      color: #3e5948;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    .concept span {
+      display: block;
+      color: #69736d;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .takeaway {
+      background: #293a31;
+      color: #f3f6f2;
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin-top: 20px;
+    }
+
+    .takeaway .small-label { color: #a9c5b3; }
+
+    .takeaway p {
+      color: #e2eae4;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .source {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .source a {
+      color: #64836f;
+      text-decoration: none;
+    }
+
+    @media (max-width: 650px) {
+      main { margin-top: 28px; padding: 0 15px; }
+      .topbar-inner { padding: 12px 15px; align-items: flex-start; }
+      .nav { gap: 10px; }
+      .nav a { font-size: 11px; }
+      .section { padding: 20px; }
+      .hero { padding: 23px; }
+      .contrast, .principles, .concept-list { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .flow-arrow { transform: rotate(90deg); height: 15px; }
+      .observation-grid { grid-template-columns: 1fr; }
+      .example-head { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../index.html">My Notebook</a>
+      <nav class="nav">
+        <a href="../index.html">Course</a>
+        <a href="../cheat-sheet.html">Cheat Sheet</a>
+        <a href="../syllabus.html">Syllabus</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Methods in Political Science · Week 04</div>
+    <h1>Reflections on Ethnographic Work in Political Science</h1>
+    <p class="subtitle">Lisa Wedeen · 2010 · Annual Review of Political Science</p>
+
+    <div class="meta">
+      <span class="pill">Ethnography</span>
+      <span class="pill">Interpretivism</span>
+      <span class="pill">Participant observation</span>
+      <span class="pill">Political meaning</span>
+    </div>
+
+    <section class="hero">
+      <div class="hero-label">The central argument</div>
+      <h2>Ethnography connects the details of everyday life to the larger political processes that make those details meaningful.</h2>
+      <p>Wedeen challenges the idea that ethnography is too messy, subjective or particularistic to contribute to political science. Its attention to ordinary interactions can uncover how power operates, how political meanings are produced and how collective practices are sustained. Ethnography can also support causal explanations and generalisations, provided that its interpretations remain theoretically disciplined and empirically grounded.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">01 · The methodological debate</div>
+      <h2>Two approaches to ethnography</h2>
+      <p>Wedeen distinguishes positivist and interpretivist ethnographies. Both involve close engagement with social life, but they differ in what they treat as the object of investigation and how they understand the relationship between observation and knowledge.</p>
+
+      <div class="contrast">
+        <div class="approach positivist">
+          <h3>Positivist ethnography</h3>
+          <p>Uses immersion and observation to gather empirical information about a social world understood as existing independently of the researcher's account. It may identify patterns, rules and deviations, then use these observations to develop or test explanations.</p>
+          <span class="tag">What happens, and what pattern explains it?</span>
+        </div>
+        <div class="approach interpretive">
+          <h3>Interpretivist ethnography</h3>
+          <p>Investigates how people produce, negotiate and understand the meanings through which social life becomes intelligible. Rules and practices are not simply recorded as facts. Their political significance must be interpreted in context.</p>
+          <span class="tag">What does this practice mean, and how?</span>
+        </div>
+      </div>
+
+      <div class="insight">
+        The distinction is not between rigorous and unrigorous research. Wedeen's concern is that observation alone does not explain the meanings or power relations that make a practice politically significant.
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">02 · The interpretive move</div>
+      <h2>From observation to political meaning</h2>
+      <p>An ethnographer is both an actor and a spectator. The researcher participates in social settings while observing them, and must interpret what happens rather than treating events as self-explanatory data.</p>
+
+      <div class="flow">
+        <div class="flow-card">
+          <strong>Observe</strong>
+          <span>Interactions, speech, routines, silences and unexpected events</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-card">
+          <strong>Interpret</strong>
+          <span>Meanings, assumptions, performances and relationships of power</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-card">
+          <strong>Theorise</strong>
+          <span>Connect situated practices to broader political processes</span>
+        </div>
+      </div>
+
+      <p>This process also changes what counts as evidence. An interview that goes badly, a participant who evades a question, a meeting that becomes an argument or an unexpected disruption can all reveal something about the setting. What might appear to be an obstacle to conventional research can become analytically valuable.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">03 · What ethnography reveals</div>
+      <h2>Everyday practices have political consequences</h2>
+      <p>Wedeen shows how ethnographic attention can expose political dynamics that are difficult to identify through formal institutions, public statements or aggregate data alone.</p>
+
+      <div class="example">
+        <div class="example-head">
+          <strong>Everyday resistance</strong>
+          <span>James C. Scott</span>
+        </div>
+        <div class="example-body">
+          <p>Foot-dragging among peasants illustrates how apparently minor everyday practices can constitute forms of resistance. Political action does not always take the form of organised protest or explicit opposition. Ethnography can reveal how power is negotiated through ordinary conduct.</p>
+          <div class="example-question">Analytical question: What political significance does an ordinary practice acquire within a particular relationship of domination?</div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-head">
+          <strong>Social gatherings under authoritarianism</strong>
+          <span>Wedeen</span>
+        </div>
+        <div class="example-body">
+          <p>Wedeen's research shows how quotidian social gatherings in authoritarian circumstances can constitute forms of democratic practice even in the absence of a democratic regime. Such interactions reveal political possibilities that institutional measures of democracy may overlook.</p>
+          <div class="example-question">Analytical question: Where and how can democratic practices exist when formal democratic institutions are absent?</div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-head">
+          <strong>Public obedience and private disbelief</strong>
+          <span>Preference falsification</span>
+        </div>
+        <div class="example-body">
+          <p>Ethnography can investigate the gap between official demonstrations of obedience and people's ordinary experiences of unbelief. It helps uncover hidden transcripts and the social conditions under which public conformity coexists with private disagreement.</p>
+          <div class="example-question">Analytical question: What lies beneath the public performance of political loyalty?</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">04 · The challenge of generalisation</div>
+      <h2>Particular observations can support broader explanations</h2>
+      <p>Wedeen rejects the assumption that interpretive research must choose between detailed contextual understanding and general theoretical claims. Ethnographic work can ground abstractions by showing how broader processes operate through situated practices.</p>
+
+      <div class="observation-grid">
+        <div class="observation">
+          <strong>Microfoundations</strong>
+          <p>Close observation reveals how collective political outcomes are sustained through everyday interactions and individual practices.</p>
+        </div>
+        <div class="observation">
+          <strong>Mechanisms</strong>
+          <p>Ethnography can expose the processes linking social meanings, political behaviour and institutional outcomes.</p>
+        </div>
+        <div class="observation">
+          <strong>Conceptual refinement</strong>
+          <p>Fieldwork can challenge abstract categories by showing how participants understand and enact political concepts.</p>
+        </div>
+      </div>
+
+      <div class="insight">
+        Generalisation does not require stripping away context. The point is to develop abstractions that are grounded in the practices and meanings through which political life is actually organised.
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">05 · Standards of interpretation</div>
+      <h2>Interpretive research still requires discipline</h2>
+      <p>Wedeen does not argue that ethnographers should abandon standards of evidence or accept every interpretation as equally plausible. Interpretive claims must remain open to scrutiny, grounded in observations and attentive to the conditions under which they were produced.</p>
+
+      <div class="principles">
+        <div class="principle">
+          <strong>Empirical grounding</strong>
+          <p>Interpretations must be supported by observations, interactions and contextual evidence, rather than speculation about what participants privately think.</p>
+        </div>
+        <div class="principle">
+          <strong>Reflexivity</strong>
+          <p>Researchers must consider how their presence, position and interactions shape the evidence they encounter.</p>
+        </div>
+        <div class="principle">
+          <strong>Falsifiability</strong>
+          <p>Interpretive claims should be vulnerable to challenge by evidence that contradicts or complicates the proposed account.</p>
+        </div>
+        <div class="principle">
+          <strong>Theoretical discipline</strong>
+          <p>Rich description must be connected to an analytical argument. Detail is not an explanation in itself.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">Core concepts</div>
+      <h2>Key terminology</h2>
+      <div class="concept-list">
+        <div class="concept">
+          <strong>Ethnography</strong>
+          <span>Research based on sustained engagement with social settings and the observation and interpretation of everyday practices.</span>
+        </div>
+        <div class="concept">
+          <strong>Participant observation</strong>
+          <span>The dual activity of participating in a social world while observing and documenting it.</span>
+        </div>
+        <div class="concept">
+          <strong>Positivist ethnography</strong>
+          <span>An approach that treats observation as a means of gathering empirical information about social patterns and regularities.</span>
+        </div>
+        <div class="concept">
+          <strong>Interpretivist ethnography</strong>
+          <span>An approach concerned with how meanings, categories and practices are socially produced and politically consequential.</span>
+        </div>
+        <div class="concept">
+          <strong>Preference falsification</strong>
+          <span>The misrepresentation of one's preferences in public, potentially concealing private disagreement or dissent.</span>
+        </div>
+        <div class="concept">
+          <strong>Hidden transcripts</strong>
+          <span>Forms of speech and expression that take place outside dominant public performances of power and conformity.</span>
+        </div>
+        <div class="concept">
+          <strong>Falsifiability</strong>
+          <span>The requirement that an explanation remain open to challenge by evidence that could show it to be wrong.</span>
+        </div>
+        <div class="concept">
+          <strong>Microfoundations of collective action</strong>
+          <span>The everyday practices and interactions through which larger patterns of collective political behaviour are produced.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <div class="small-label">The takeaway</div>
+      <p>Wedeen's central contribution is to defend ethnography as a method capable of producing theoretically meaningful political knowledge. Its strength lies in taking everyday life seriously: ordinary interactions can reveal how power is reproduced, contested and experienced. Interpretive ethnography does not abandon explanation or generalisation. It grounds them in the meanings and practices through which political worlds are made.</p>
+    </section>
+
+    <div class="source">
+      Source: Lisa Wedeen (2010), “Reflections on Ethnographic Work in Political Science,”
+      <em>Annual Review of Political Science</em>, 13, 255–272.
+      <br>
+      DOI: <a href="https://doi.org/10.1146/annurev.polisci.11.052706.123951" target="_blank" rel="noopener">10.1146/annurev.polisci.11.052706.123951</a>
+    </div>
+  </main>
+</body>
+</html>
