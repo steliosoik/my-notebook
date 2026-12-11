@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyr & Goodman | Listening and Vulnerability</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" href="../../../favicon.svg">
+  <style>
+    :root {
+      --page: #f4f5f2;
+      --card: #fff;
+      --ink: #252b29;
+      --muted: #737c77;
+      --line: #e6eae5;
+      --green: #668c78;
+      --green-soft: #edf4ef;
+      --blue: #718ba9;
+      --blue-soft: #eef3f8;
+      --purple: #927ca8;
+      --purple-soft: #f3eff7;
+      --amber: #b28a52;
+      --amber-soft: #f8f2e8;
+      --red: #b87570;
+      --red-soft: #f8eeee;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+
+    .nav { display: flex; gap: 19px; flex-wrap: wrap; }
+
+    .nav a {
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav a:hover { color: var(--green); }
+
+    main {
+      max-width: 900px;
+      margin: 42px auto 80px;
+      padding: 0 24px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 45px);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      margin: 0 0 12px;
+    }
+
+    .subtitle { color: var(--muted); font-size: 15px; margin: 0; }
+
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 22px 0 29px;
+    }
+
+    .pill {
+      background: #e9ede8;
+      color: #5d6961;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #edf4ef, #eef3f8 65%, #f5f0f7);
+      border: 1px solid #e6ebe6;
+      border-radius: 24px;
+      padding: 29px;
+      margin-bottom: 22px;
+    }
+
+    .hero-label, .small-label {
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .11em;
+      margin-bottom: 9px;
+    }
+
+    .hero h2 {
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      margin: 0 0 10px;
+      max-width: 720px;
+    }
+
+    .hero p { color: #59645d; font-size: 14px; margin: 0; }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin: 18px 0;
+      box-shadow: 0 5px 18px rgba(31,45,35,.025);
+    }
+
+    .section h2 {
+      font-size: 19px;
+      letter-spacing: -.025em;
+      margin: 0 0 12px;
+    }
+
+    .section h3 { font-size: 14px; margin: 18px 0 7px; }
+
+    p { font-size: 13.5px; color: #4e5852; margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    .chapter-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      padding: 5px 9px;
+      margin-bottom: 9px;
+    }
+
+    .tag-blue { background: var(--blue-soft); color: #627e9d; }
+    .tag-purple { background: var(--purple-soft); color: #826c99; }
+
+    .contrast {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .contrast-card {
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .contrast-card.blue { background: var(--blue-soft); border: 1px solid #e0e9f1; }
+    .contrast-card.purple { background: var(--purple-soft); border: 1px solid #e9e1ef; }
+
+    .contrast-card h3 { margin: 0 0 7px; font-size: 14px; }
+    .contrast-card p { font-size: 12px; margin: 0; }
+
+    .sequence {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin: 17px 0;
+    }
+
+    .sequence-item {
+      background: #f8f9f7;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .sequence-item strong { display: block; font-size: 12px; margin-bottom: 5px; }
+    .sequence-item span { display: block; font-size: 10px; color: var(--muted); line-height: 1.45; }
+
+    .listening-loop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 17px 0;
+    }
+
+    .loop-node {
+      background: var(--blue-soft);
+      border: 1px solid #e0e9f1;
+      color: #536d89;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .loop-arrow { color: #9aa59e; font-size: 15px; }
+
+    .insight {
+      background: #f6f8f5;
+      border-left: 3px solid var(--green);
+      border-radius: 0 12px 12px 0;
+      padding: 13px 15px;
+      color: #536158;
+      font-size: 12px;
+      margin-top: 14px;
+    }
+
+    .vulnerability-spectrum {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin: 17px 0;
+    }
+
+    .spectrum-card {
+      background: #faf8f4;
+      border: 1px solid #eee8dc;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .spectrum-card strong { display: block; font-size: 12px; margin-bottom: 5px; color: #846c4d; }
+    .spectrum-card span { font-size: 11px; color: #6d675d; line-height: 1.5; display: block; }
+
+    .care-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .care {
+      background: #f8f9f7;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .care strong { display: block; font-size: 12px; margin-bottom: 5px; }
+    .care p { font-size: 11px; margin: 0; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 17px;
+    }
+
+    .time-card {
+      border-radius: 15px;
+      padding: 16px;
+      background: var(--purple-soft);
+      border: 1px solid #e9e1ef;
+    }
+
+    .time-card .number {
+      color: var(--purple);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      margin-bottom: 7px;
+    }
+
+    .time-card h3 { margin: 0 0 7px; font-size: 13px; }
+    .time-card p { font-size: 11px; margin: 0; }
+
+    .paired {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .paired-card {
+      border-radius: 15px;
+      padding: 17px;
+      background: #f8f9f7;
+      border: 1px solid var(--line);
+    }
+
+    .paired-card h3 { margin: 0 0 7px; font-size: 13px; }
+    .paired-card p { font-size: 12px; margin: 0; }
+
+    .concept-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 22px;
+    }
+
+    .concept {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .concept strong { display: block; color: #3e5948; font-size: 12px; margin-bottom: 3px; }
+    .concept span { display: block; color: #69736d; font-size: 11px; line-height: 1.5; }
+
+    .takeaway {
+      background: #293a31;
+      color: #f3f6f2;
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin-top: 20px;
+    }
+
+    .takeaway .small-label { color: #a9c5b3; }
+    .takeaway p { color: #e2eae4; font-size: 14px; line-height: 1.65; }
+
+    .source {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .source a { color: #64836f; text-decoration: none; }
+
+    @media (max-width: 650px) {
+      main { margin-top: 28px; padding: 0 15px; }
+      .topbar-inner { padding: 12px 15px; align-items: flex-start; }
+      .nav { gap: 10px; }
+      .nav a { font-size: 11px; }
+      .section { padding: 20px; }
+      .hero { padding: 23px; }
+      .contrast, .care-grid, .paired, .concept-list { grid-template-columns: 1fr; }
+      .sequence, .vulnerability-spectrum, .timeline { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../index.html">My Notebook</a>
+      <nav class="nav">
+        <a href="../index.html">Course</a>
+        <a href="../cheat-sheet.html">Cheat Sheet</a>
+        <a href="../syllabus.html">Syllabus</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Methods in Political Science · Week 05</div>
+    <h1>Listening, Meaning and Vulnerability</h1>
+    <p class="subtitle">Katherine J. Cramer, ch.17 · Wendy Pearlman, ch.18 · <em>Doing Good Qualitative Research</em> (2024)</p>
+
+    <div class="meta">
+      <span class="pill">Analytic listening</span>
+      <span class="pill">Public opinion</span>
+      <span class="pill">Interviewing</span>
+      <span class="pill">Research ethics</span>
+    </div>
+
+    <section class="hero">
+      <div class="hero-label">The shared problem</div>
+      <h2>How can researchers understand people's political worlds while respecting the conditions under which people are willing and able to speak?</h2>
+      <p>Cramer develops analytic listening as a way to understand how ordinary people interpret public affairs through everyday social interaction. Pearlman examines the ethical responsibilities involved in interviewing people whose circumstances may make them susceptible to coercion, exploitation or harm. Together, the chapters connect the quality of qualitative knowledge to the quality of the research relationship.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">01 · Cramer, chapter 17</div>
+      <span class="chapter-tag tag-blue">Understanding ordinary people</span>
+      <h2>Analytic listening: studying how people make sense of politics</h2>
+      <p>Cramer uses the term <strong>analytic listening</strong> for methods that involve listening to how people talk about public affairs, ideally in the places they normally inhabit and with the people with whom they normally spend time. The objective is not simply to collect opinions. It is to understand the identities, relationships, values and interpretive resources through which people make sense of political life.</p>
+
+      <div class="insight">Listening methods can uncover things researchers did not know they ought to look for. This distinguishes them from approaches that begin with a fixed set of categories and ask participants to select among them.</div>
+
+      <h3>Public opinion is context-dependent</h3>
+      <p>Cramer challenges the assumption that individuals possess one stable, fully formed opinion on every political issue. What people say can vary across contexts, audiences and conversations. A survey response and a different statement in an interview may both reflect genuine aspects of a person's underlying distribution of opinions.</p>
+      <p>The researcher's task is not to decide which statement reveals the one true opinion. It is to examine how context shapes expression and to provide enough detail for readers to assess that variation.</p>
+
+      <h3>From individual interviews to group conversations</h3>
+      <div class="contrast">
+        <div class="contrast-card blue">
+          <h3>One-to-one listening</h3>
+          <p>Allows the researcher to explore an individual's interpretations, experiences and reasoning through an extended conversation.</p>
+        </div>
+        <div class="contrast-card purple">
+          <h3>Listening in existing groups</h3>
+          <p>Shows how people express, negotiate and contest views in interactions with others they already know.</p>
+        </div>
+      </div>
+      <p style="margin-top:14px;">Cramer encourages researchers to consider entering conversations that already take place in participants' everyday settings. This differs from a conventional focus group: participants are on their own turf, retain their own agenda and interact through relationships that existed before the researcher arrived.</p>
+
+      <h3>Sampling for variation, not statistical representation</h3>
+      <p>Listening methods are generally not designed to produce a probability sample from which researchers can calculate population-level estimates. Instead, researchers should select participants who provide variation on characteristics expected to shape how people understand public affairs. A clear research plan should identify these relevant characteristics before recruitment begins.</p>
+
+      <h3>The researcher's disposition</h3>
+      <p>Analytic listening requires humility, curiosity and the ability to remain attentive when participants express views the researcher dislikes. Respect does not require admiration or agreement. It requires treating participants as people whose experiences and interpretations deserve serious attention.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">02 · Cramer's analytical approach</div>
+      <h2>Listening as an interpretive process</h2>
+      <p>The value of analytic listening comes from comparing how people make sense of their world across different interactions and settings. The process is iterative rather than a simple sequence of questions and answers.</p>
+
+      <div class="listening-loop">
+        <div class="loop-node">Listen in context</div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-node">Notice meanings</div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-node">Compare accounts</div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-node">Identify patterns</div>
+      </div>
+
+      <p>Researchers examine the resources people draw upon when constructing their understandings, including identities, relationships, experiences and shared ways of speaking. Comparing conversations helps reveal both recurring patterns and meaningful differences.</p>
+
+      <div class="insight">Analytic listening is not simply being a sympathetic interviewer. It is a research practice that turns situated conversations into evidence about how people interpret political and social life.</div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">03 · Pearlman, chapter 18</div>
+      <span class="chapter-tag tag-purple">Ethical interviewing</span>
+      <h2>Vulnerability is a research relationship, not just a participant category</h2>
+      <p>Pearlman examines the ethical challenges of interviewing people whose life circumstances may diminish their autonomy or increase their susceptibility to coercion, mistreatment or exploitation. She recognises the value of qualitative research for hearing from people whose experiences are often silenced, while insisting that researchers must take the risks of participation seriously.</p>
+
+      <p>The category of vulnerable populations is contested. Some definitions emphasise individual characteristics or diminished capacity; others focus on structural conditions such as unequal power, lack of rights and restricted freedom to refuse participation.</p>
+
+      <div class="vulnerability-spectrum">
+        <div class="spectrum-card">
+          <strong>Individual circumstances</strong>
+          <span>Capacity, dependency or personal conditions that may affect a person's ability to make autonomous choices.</span>
+        </div>
+        <div class="spectrum-card">
+          <strong>Structural conditions</strong>
+          <span>Unequal power, insecure rights, restricted resources or circumstances that constrain meaningful consent.</span>
+        </div>
+        <div class="spectrum-card">
+          <strong>Research-created risks</strong>
+          <span>The possibility that the research process itself increases exposure to harm, exploitation or discrimination.</span>
+        </div>
+      </div>
+
+      <p>Pearlman's central emphasis is contextual. Researchers need deep knowledge of the communities they study to recognise situational nuances, understand spoken and unspoken cues, assess whether consent is genuinely voluntary and identify circumstances in which participation may become harmful.</p>
+
+      <h3>Why the category is complicated</h3>
+      <p>Labelling a group as vulnerable can draw attention to unequal power and the need for protection. But it can also imply that vulnerability is an inherent characteristic of certain people, rather than a condition produced or intensified by circumstances. Pearlman therefore encourages researchers to consider how their own projects may create or reduce vulnerability.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">04 · Consent and ethical practice</div>
+      <h2>Beyond formal consent</h2>
+      <p>The Belmont principles apply to all human-subject research, but Pearlman argues that work involving vulnerable populations requires particular attention to how those principles operate in practice.</p>
+
+      <div class="care-grid">
+        <div class="care">
+          <strong>Respect for persons</strong>
+          <p>Recognise autonomy and ensure consent is informed and voluntary. Pay attention to dependency, coercion and undue influence.</p>
+        </div>
+        <div class="care">
+          <strong>Beneficence</strong>
+          <p>Evaluate risks and benefits carefully. Research should not increase participants' vulnerability or expose them to unjustified harm.</p>
+        </div>
+        <div class="care">
+          <strong>Justice</strong>
+          <p>Distribute research burdens and benefits fairly. Do not recruit people simply because they are readily available or easy to manipulate.</p>
+        </div>
+        <div class="care">
+          <strong>Reciprocity and giving back</strong>
+          <p>Consider whether and how research can provide something meaningful to the communities involved, as they themselves understand it.</p>
+        </div>
+      </div>
+
+      <h3>Consent as an ongoing process</h3>
+      <p>Formal consent at the beginning of a project is not enough. Researchers should remain attentive to changing circumstances, participants' comfort and the possibility that someone may wish to stop. Consent should be renewed during research when appropriate, especially where sensitive experiences or potential trauma are involved.</p>
+
+      <h3>Interviewing with care</h3>
+      <p>Pearlman discusses the importance of active listening, nonjudgmental attention and situational judgement. Researchers should consider whether sensitive topics should be raised directly or allowed to emerge according to participants' comfort. There is no universal rule: the decision depends on the participant, the research context and the dynamics of the interview.</p>
+      <p>Researchers must also attend to spoken and unspoken cues. Their meaning is culturally and socially embedded, which makes contextual knowledge essential. An interviewer should not assume that silence, hesitation or emotional expression means the same thing in every setting.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">05 · The research life cycle</div>
+      <h2>Ethical judgement before, during and after the interview</h2>
+      <p>Pearlman organises ethical practice across the life of a research project. Ethical responsibility does not begin and end with the consent form.</p>
+
+      <div class="timeline">
+        <div class="time-card">
+          <div class="number">01 · BEFORE</div>
+          <h3>Design and justification</h3>
+          <p>Ask whether interviewing this population is necessary and appropriate. Anticipate possible harms, consider how findings may affect the community and plan meaningful forms of reciprocity.</p>
+        </div>
+        <div class="time-card">
+          <div class="number">02 · DURING</div>
+          <h3>Interaction and judgement</h3>
+          <p>Build contextual knowledge, practise active listening, monitor signs of distress and remain attentive to whether participants still wish to continue.</p>
+        </div>
+        <div class="time-card">
+          <div class="number">03 · AFTER</div>
+          <h3>Analysis and dissemination</h3>
+          <p>Consider how publication may affect participants and communities. Avoid reinforcing stereotypes or exposing people to additional risks through the presentation of findings.</p>
+        </div>
+      </div>
+
+      <h3>Trauma and retraumatization</h3>
+      <p>Research participation may cause trauma or reactivate feelings associated with past trauma. Pearlman cautions against assuming that all people with difficult experiences will respond in the same way. Some may find meaning or comfort in discussing painful experiences; others may experience distress. Researchers should remain vigilant, renew consent, identify appropriate local support resources and avoid acting as therapists without the necessary training.</p>
+
+      <h3>Research can give back, but cannot simply repay</h3>
+      <p>Pearlman draws on her work with Syrians displaced by war and Palestinians in the West Bank and Gaza. She describes forms of reciprocity including supporting community initiatives, contributing to asylum cases, helping interlocutors with their own work and sharing research publicly to challenge misconceptions. Giving back must be informed by what participants and communities themselves value.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">06 · Bringing the chapters together</div>
+      <h2>Good listening requires both analytical and ethical attentiveness</h2>
+      <p>The chapters address different problems, but they share an understanding of qualitative research as a relationship. Cramer focuses on what researchers can learn by entering people's everyday conversations. Pearlman focuses on the responsibilities that arise when researchers ask people to share experiences under unequal or difficult circumstances.</p>
+
+      <div class="paired">
+        <div class="paired-card">
+          <h3>Cramer: attentiveness to meaning</h3>
+          <p>Understand how people interpret public affairs, how context shapes expression and how identities and relationships inform political understanding.</p>
+        </div>
+        <div class="paired-card">
+          <h3>Pearlman: attentiveness to conditions</h3>
+          <p>Understand how power, autonomy, consent and possible harm shape the conditions under which people participate and speak.</p>
+        </div>
+      </div>
+
+      <p style="margin-top:15px;">The connection is methodological as well as ethical. Without attention to context, researchers may misinterpret what participants say. Without attention to power and vulnerability, they may create conditions in which participants cannot speak freely or safely. Both concerns affect the quality and legitimacy of the knowledge produced.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">Core concepts</div>
+      <h2>Key terminology</h2>
+      <div class="concept-list">
+        <div class="concept">
+          <strong>Analytic listening</strong>
+          <span>Listening to how people talk about public affairs in their everyday settings and comparing accounts to identify patterns in their understandings.</span>
+        </div>
+        <div class="concept">
+          <strong>Context-dependent public opinion</strong>
+          <span>The idea that what people say about political issues varies across situations, audiences and interactions.</span>
+        </div>
+        <div class="concept">
+          <strong>Listening methods</strong>
+          <span>Individual and group conversations used to understand how people interpret their social and political worlds.</span>
+        </div>
+        <div class="concept">
+          <strong>Participant-led group conversation</strong>
+          <span>Listening to people in their existing social settings, where they retain their own relationships and conversational purposes.</span>
+        </div>
+        <div class="concept">
+          <strong>Vulnerability</strong>
+          <span>A condition in which circumstances or power relations may diminish autonomy or increase susceptibility to coercion, exploitation or harm.</span>
+        </div>
+        <div class="concept">
+          <strong>Informed and voluntary consent</strong>
+          <span>Agreement to participate based on adequate understanding and a genuine ability to choose freely.</span>
+        </div>
+        <div class="concept">
+          <strong>Undue influence</strong>
+          <span>Pressure or inducement that compromises a person's ability to make an autonomous decision about participation.</span>
+        </div>
+        <div class="concept">
+          <strong>Active listening</strong>
+          <span>Nonjudgmental attention that encourages elaboration while remaining sensitive to participants' comfort and cues.</span>
+        </div>
+        <div class="concept">
+          <strong>Reciprocity</strong>
+          <span>Consideration of how research can provide something meaningful to participants or the communities involved.</span>
+        </div>
+        <div class="concept">
+          <strong>Retraumatization</strong>
+          <span>The reactivation of feelings associated with past trauma through research participation.</span>
+        </div>
+        <div class="concept">
+          <strong>Contextual knowledge</strong>
+          <span>Knowledge of the social and cultural circumstances needed to interpret participants' expressions and assess potential risks.</span>
+        </div>
+        <div class="concept">
+          <strong>Researcher positionality</strong>
+          <span>The researcher's own position and relationship to participants and the context being studied, which can shape the research encounter.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <div class="small-label">The takeaway</div>
+      <p>Qualitative interviewing is not simply a technique for extracting information from individuals. It is a situated relationship through which political meanings are expressed, negotiated and interpreted. Cramer shows why researchers must listen in context rather than treating opinions as fixed responses. Pearlman shows why they must also attend to autonomy, power and the possibility of harm. The quality of the evidence depends on both: understanding what people mean and taking responsibility for the conditions in which they are heard.</p>
+    </section>
+
+    <div class="source">
+      Sources: Katherine J. Cramer, “Interviewing and Listening to Ordinary People,” ch.17; Wendy Pearlman, “Interviewing Vulnerable Populations,” ch.18.
+      <br>
+      In Jennifer Cyr and Sara Wallace Goodman (eds.), <em>Doing Good Qualitative Research</em> (Oxford University Press, 2024).
+    </div>
+  </main>
+</body>
+</html>
