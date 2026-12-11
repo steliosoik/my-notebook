@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discourse Analysis | Islas Weinstein</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" href="../../../favicon.svg">
+  <style>
+    :root {
+      --page: #f4f5f2;
+      --card: #fff;
+      --ink: #252b29;
+      --muted: #737c77;
+      --line: #e6eae5;
+      --green: #668c78;
+      --green-soft: #edf4ef;
+      --blue: #718ba9;
+      --blue-soft: #eef3f8;
+      --purple: #927ca8;
+      --purple-soft: #f3eff7;
+      --amber: #b28a52;
+      --amber-soft: #f8f2e8;
+      --red: #b87570;
+      --red-soft: #f8eeee;
+    }
+
+    * { box-sizing: border-box; scroll-margin-top: 110px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+    .nav { display: flex; gap: 19px; flex-wrap: wrap; }
+    .nav a {
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav a:hover { color: var(--green); }
+
+    main {
+      max-width: 900px;
+      margin: 40px auto 80px;
+      padding: 0 24px;
+    }
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(30px, 5vw, 45px);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      margin: 0 0 12px;
+    }
+    .subtitle { color: var(--muted); font-size: 15px; margin: 0; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+    .pill {
+      background: #e9ede8;
+      color: #5d6961;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .page-nav {
+      position: sticky;
+      top: 52px;
+      z-index: 15;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 12px 15px;
+      margin: 0 0 22px;
+      box-shadow: 0 5px 18px rgba(31,45,35,.035);
+    }
+    .page-nav-label {
+      display: block;
+      color: #8a938d;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 7px;
+    }
+    .page-nav-links { display: flex; flex-wrap: wrap; gap: 7px; }
+    .page-nav a {
+      text-decoration: none;
+      color: #647269;
+      background: #f3f5f2;
+      border: 1px solid #e9ede8;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .page-nav a:hover { background: var(--green-soft); color: #476651; }
+
+    .hero {
+      background: linear-gradient(135deg, #edf4ef, #eef3f8 65%, #f5f0f7);
+      border: 1px solid #e6ebe6;
+      border-radius: 24px;
+      padding: 29px;
+      margin-bottom: 20px;
+    }
+    .hero-label, .small-label {
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .11em;
+      margin-bottom: 9px;
+    }
+    .hero h2 {
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      margin: 0 0 10px;
+      max-width: 740px;
+    }
+    .hero p { color: #59645d; font-size: 14px; margin: 0; }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin: 18px 0;
+      box-shadow: 0 5px 18px rgba(31,45,35,.025);
+    }
+    .section h2 {
+      font-size: 19px;
+      letter-spacing: -.025em;
+      margin: 0 0 12px;
+    }
+    .section h3 { font-size: 14px; margin: 19px 0 7px; }
+    p { font-size: 13.5px; color: #4e5852; margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    .definition {
+      border-left: 3px solid var(--green);
+      background: #f6f9f6;
+      padding: 15px 18px;
+      border-radius: 0 13px 13px 0;
+      margin: 16px 0;
+    }
+    .definition p { font-size: 13px; margin: 0; color: #46564b; }
+
+    .layers {
+      display: grid;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .layer {
+      border: 1px solid;
+      border-radius: 13px;
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .layer strong { font-size: 12px; }
+    .layer span { font-size: 11.5px; color: #59645d; }
+    .layer.content { background: var(--blue-soft); border-color: #e0e9f1; }
+    .layer.form { background: var(--purple-soft); border-color: #e9e1ef; }
+    .layer.context { background: var(--amber-soft); border-color: #efe4d2; }
+    .layer.effects { background: var(--green-soft); border-color: #dfe9e1; }
+
+    .approaches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .approach {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .approach.fda { background: var(--blue-soft); border-color: #e0e9f1; }
+    .approach.cda { background: var(--purple-soft); border-color: #e9e1ef; }
+    .approach h3 { margin: 0 0 8px; font-size: 14px; }
+    .approach p { font-size: 12px; margin: 0; }
+
+    .contrast {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .contrast-card {
+      background: #fafbf9;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .contrast-card strong { display: block; font-size: 12px; margin-bottom: 6px; }
+    .contrast-card p { font-size: 11.5px; margin: 0; }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .analysis-item {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+      background: #fafbf9;
+    }
+    .analysis-item strong { display: block; font-size: 12px; margin-bottom: 6px; }
+    .analysis-item p { font-size: 11.5px; margin: 0; }
+
+    .speech {
+      background: #f8f9f7;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 15px;
+    }
+    .speech-quote {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 14px;
+      font-weight: 750;
+      color: #35433a;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .speech-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .speech-split div {
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 11px;
+    }
+    .constative { background: var(--blue-soft); color: #526e8b; }
+    .performative { background: var(--amber-soft); color: #8d7048; }
+
+    .coloso {
+      background: linear-gradient(135deg, #f8f4ed, #f3eff7);
+      border: 1px solid #ebe4da;
+      border-radius: 17px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+    .coloso h3 { margin: 0 0 8px; font-size: 15px; }
+    .coloso p { font-size: 12px; }
+    .coloso-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 13px;
+    }
+    .coloso-side {
+      background: rgba(255,255,255,.8);
+      border: 1px solid rgba(220,215,207,.8);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .coloso-side strong { display: block; font-size: 11px; margin-bottom: 5px; }
+    .coloso-side p { font-size: 10.5px; margin: 0; }
+
+    .cycle {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .cycle-item {
+      background: #f7f9f7;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 13px;
+      text-align: center;
+    }
+    .cycle-item strong { display: block; font-size: 11px; margin-bottom: 5px; }
+    .cycle-item span { font-size: 10px; color: var(--muted); }
+
+    .limitation {
+      border-left: 3px solid var(--red);
+      background: var(--red-soft);
+      border-radius: 0 13px 13px 0;
+      padding: 14px 17px;
+      margin: 13px 0;
+    }
+    .limitation strong { display: block; color: #875b57; font-size: 12px; margin-bottom: 4px; }
+    .limitation p { color: #775f5c; font-size: 11.5px; margin: 0; }
+
+    .concept-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 22px;
+    }
+    .concept {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .concept strong { display: block; color: #3e5948; font-size: 12px; margin-bottom: 3px; }
+    .concept span { display: block; color: #69736d; font-size: 11px; line-height: 1.5; }
+
+    .takeaway {
+      background: #293a31;
+      color: #f3f6f2;
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin-top: 20px;
+    }
+    .takeaway .small-label { color: #a9c5b3; }
+    .takeaway p { color: #e2eae4; font-size: 14px; line-height: 1.65; }
+    .source-note {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    @media (max-width: 650px) {
+      main { margin-top: 28px; padding: 0 15px; }
+      .topbar-inner { padding: 12px 15px; align-items: flex-start; }
+      .nav { gap: 10px; }
+      .nav a { font-size: 11px; }
+      .section { padding: 20px; }
+      .hero { padding: 23px; }
+      .approaches, .contrast, .analysis-grid, .speech-split,
+      .coloso-grid, .concept-list { grid-template-columns: 1fr; }
+      .cycle { grid-template-columns: 1fr 1fr; }
+      .layer { grid-template-columns: 1fr; gap: 3px; }
+      .page-nav { top: 47px; }
+      .page-nav-links { gap: 5px; }
+      .page-nav a { font-size: 9px; padding: 5px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../index.html">My Notebook</a>
+      <nav class="nav">
+        <a href="../index.html">Course</a>
+        <a href="../cheat-sheet.html">Cheat Sheet</a>
+        <a href="../syllabus.html">Syllabus</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Methods in Political Science · Week 07</div>
+    <h1>Discourse Analysis</h1>
+    <p class="subtitle">Tania Islas Weinstein · <em>Doing Good Qualitative Research</em>, Chapter 35 (2024)</p>
+
+    <div class="meta">
+      <span class="pill">Interpretivism</span>
+      <span class="pill">Language and meaning</span>
+      <span class="pill">Power and knowledge</span>
+      <span class="pill">Political communication</span>
+    </div>
+
+    <nav class="page-nav" aria-label="On this page">
+      <span class="page-nav-label">On this page</span>
+      <div class="page-nav-links">
+        <a href="#argument">Core argument</a>
+        <a href="#approaches">FDA and CDA</a>
+        <a href="#practice">Analytical practice</a>
+        <a href="#performance">Language in action</a>
+        <a href="#coloso">The Coloso</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#concepts">Key concepts</a>
+      </div>
+    </nav>
+
+    <section class="hero" id="argument">
+      <div class="hero-label">The central argument</div>
+      <h2>Discourse does not simply describe the political world. It helps produce the meanings, categories and possibilities through which that world is understood and acted upon.</h2>
+      <p>Islas Weinstein presents discourse analysis as an interdisciplinary field rather than one fixed research method. From an interpretivist perspective, it investigates how people construct, circulate, negotiate and resist meanings. This requires attention not only to words and images, but also to context, institutions, social practices, authority, reception and political effects.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">01 · What counts as discourse?</div>
+      <h2>Beyond words and texts</h2>
+      <p>Discourse includes both the substantive content of ideas and the interactive processes through which they are communicated. Language is important because vocabulary and categories organise how the world is represented. But discourse is not limited to speech or writing.</p>
+
+      <div class="definition">
+        <p><strong>Discourse:</strong> The ideas, meanings and interpretations conveyed through language, images and semiotic practices, together with the social processes through which they are produced, circulated, negotiated and made politically consequential.</p>
+      </div>
+
+      <div class="layers">
+        <div class="layer content">
+          <strong>Content</strong>
+          <span>What is said or represented: ideas, arguments, categories, concepts and narratives.</span>
+        </div>
+        <div class="layer form">
+          <strong>Form</strong>
+          <span>How meaning is conveyed: vocabulary, syntax, metaphors, images, tone, gestures and symbols.</span>
+        </div>
+        <div class="layer context">
+          <strong>Context</strong>
+          <span>Who communicates, to whom, where, when, under which conventions and institutional conditions.</span>
+        </div>
+        <div class="layer effects">
+          <strong>Effects</strong>
+          <span>How meanings are received, repeated, resisted and translated into political possibilities or practices.</span>
+        </div>
+      </div>
+
+      <p>A broader Foucauldian understanding also treats behaviours and habits as semiotic practices. Voting, attending a protest, using money, kneeling during a national anthem or getting married can communicate and reproduce meanings, even when those meanings are never explicitly written or spoken.</p>
+
+      <h3>Why discourse is political</h3>
+      <p>Discourses make certain interpretations appear natural, reasonable or self-evident, while making alternatives seem unintelligible or irrational. They help establish what counts as a political issue, who can speak authoritatively and which forms of action become imaginable. Material interests and discursive meanings cannot simply be separated: material conditions shape discourse, while discourse also shapes how people understand material interests.</p>
+    </section>
+
+    <section class="section" id="approaches">
+      <div class="small-label">02 · Two interpretivist approaches</div>
+      <h2>Foucauldian and critical discourse analysis</h2>
+      <p>Islas Weinstein focuses on two approaches commonly associated with interpretivist commitments. Both examine how discourse relates to power, domination and oppression, but they understand and approach power differently.</p>
+
+      <div class="approaches">
+        <div class="approach fda">
+          <h3>Foucauldian discourse analysis (FDA)</h3>
+          <p>Examines how historically situated systems of knowledge and power establish what can be said, thought and accepted as true. Power is productive as well as restrictive: it creates categories, identities, norms and forms of expertise, not merely prohibitions.</p>
+        </div>
+        <div class="approach cda">
+          <h3>Critical discourse analysis (CDA)</h3>
+          <p>Focuses on how language reproduces or challenges inequality, domination and injustice. It is generally problem-oriented and explicitly concerned with identifying social wrongs and possibilities for addressing them.</p>
+        </div>
+      </div>
+
+      <div class="contrast">
+        <div class="contrast-card">
+          <strong>FDA asks</strong>
+          <p>How did a particular way of understanding the world become possible, authoritative and taken for granted? What forms of knowledge and power sustain it?</p>
+        </div>
+        <div class="contrast-card">
+          <strong>CDA asks</strong>
+          <p>How does language reproduce or contest social inequalities? What forms of domination are embedded in communication, and how might they be challenged?</p>
+        </div>
+      </div>
+
+      <p>These are not mutually exclusive techniques. They are distinct approaches with different emphases. Islas Weinstein notes that FDA can indirectly contribute to addressing injustice by making the workings of power visible, even though it is not normative or programmatic in the same way as CDA.</p>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="small-label">03 · How to conduct discourse analysis</div>
+      <h2>Make the familiar strange</h2>
+      <p>The starting point is to step back from the material and interrogate one's own assumptions about it. Rather than treating familiar categories and expressions as self-explanatory, the researcher asks how they acquired their meaning and authority.</p>
+
+      <p>This requires contextual understanding of the conditions under which a discourse emerges, circulates and produces effects. A genealogical approach traces the social, political, economic and cultural conditions of its emergence, its relationship to other ideas, and the actors and institutions associated with it.</p>
+
+      <h3>What to examine</h3>
+      <div class="analysis-grid">
+        <div class="analysis-item">
+          <strong>Ideas and arguments</strong>
+          <p>Which issues are raised? What claims are made? How are arguments logically structured and justified?</p>
+        </div>
+        <div class="analysis-item">
+          <strong>Language and rhetoric</strong>
+          <p>Vocabulary, syntax, metaphors, analogies, narrative structure, emotional language, tone and rhetorical strategies.</p>
+        </div>
+        <div class="analysis-item">
+          <strong>Silences and metadata</strong>
+          <p>What is omitted? Attend to rumours, denials, evasions, inventions and spoken or unspoken expressions surrounding an issue.</p>
+        </div>
+        <div class="analysis-item">
+          <strong>Actors and institutions</strong>
+          <p>Who speaks, who is authorised to speak, who receives the message and which institutions give it force?</p>
+        </div>
+        <div class="analysis-item">
+          <strong>Reception and circulation</strong>
+          <p>How do audiences interpret, repeat, resist or redeploy a discourse beyond its intended setting?</p>
+        </div>
+        <div class="analysis-item">
+          <strong>Political consequences</strong>
+          <p>What actions, identities, hierarchies or political possibilities does the discourse help produce or foreclose?</p>
+        </div>
+      </div>
+
+      <h3>Concepts are not universal containers</h3>
+      <p>Interpretivists examine how concepts acquire meaning through use. Terms such as democracy, justice and freedom can be contested even within the same community. Their meanings may vary across contexts and languages, so researchers should not assume that apparently equivalent terms refer to the same political ideas.</p>
+
+      <p>Frederic Schaffer's work on democracy illustrates this point. In different US settings, democracy can refer to elections, distributive equality, collective participation or consumer choice. In the Philippines, the term <em>demokrasya</em> is associated with <em>kalayaan</em>, which can carry meanings including peace, self-restraint, caring, the ability to have one's demands acted upon and freedom to speak or act. Conceptual analysis therefore challenges the assumption that political concepts travel with fixed meanings.</p>
+    </section>
+
+    <section class="section" id="performance">
+      <div class="small-label">04 · Utterances, authority and effects</div>
+      <h2>Language can describe the world, but it can also change it</h2>
+      <p>Following J. L. Austin, Islas Weinstein distinguishes between the descriptive and performative dimensions of language.</p>
+
+      <div class="speech">
+        <div class="speech-quote">"You are under arrest."</div>
+        <div class="speech-split">
+          <div class="constative">
+            <strong>Constative</strong>
+            A statement that describes or reports something and can be evaluated as true or false.
+          </div>
+          <div class="performative">
+            <strong>Performative</strong>
+            An utterance that performs an action and changes a social situation when accepted conventions are in place.
+          </div>
+        </div>
+      </div>
+
+      <p>The force of a performative utterance does not depend simply on the speaker's intention. It depends on the conventions and authority that make the utterance effective. "You are under arrest" means something different when spoken by a police officer than when spoken by a friend.</p>
+
+      <p>Bakhtin's concept of <strong>authoritative discourse</strong> similarly draws attention to statements backed by institutional or social authority. Political, religious, legal, scientific and educational institutions shape how words and symbols are understood and what force they carry.</p>
+
+      <h3>Meaning depends on reception</h3>
+      <p>The same statement can have different effects depending on who speaks, who hears it and the institutional setting. Sara Ahmed's analysis of the claim "Our university is diverse" illustrates this. Repeated by authoritative figures, the statement might help mobilise action against structural barriers. But it might also create the impression that diversity has already been achieved, encouraging complacency and preserving existing inequalities.</p>
+
+      <p>Discourses can also travel beyond their intended audiences and be redeployed for purposes their original producers did not anticipate. Their meaning is not fixed by the author's intention or by the material form of a text or artwork.</p>
+    </section>
+
+    <section class="section" id="coloso">
+      <div class="small-label">05 · Illustrative case · Mexico</div>
+      <h2>The Coloso: when public meaning escapes official intention</h2>
+      <p>Islas Weinstein's analysis of the Coloso demonstrates why discourse analysis must examine the relationship between an object, its producers, its audiences and its political context.</p>
+
+      <div class="coloso">
+        <h3>A monument intended to represent the nation</h3>
+        <p>The Coloso was an enormous statue commissioned by the Mexican state in 2010 for the bicentennial of independence and centenary of the revolution. The artist and state officials intended it to resonate with and represent the Mexican people.</p>
+        <div class="coloso-grid">
+          <div class="coloso-side">
+            <strong>Official intention</strong>
+            <p>The statue was presented as a national symbol, intended to embody collective identity and historical celebration.</p>
+          </div>
+          <div class="coloso-side">
+            <strong>Public reception</strong>
+            <p>People mocked the statue and associated it with a corrupt former president, a figure linked to drug trafficking and anonymous bodies found in mass graves.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>How the analysis was conducted</h3>
+      <p>The research combined several forms of evidence rather than treating the monument as a self-contained visual text:</p>
+      <div class="analysis-grid">
+        <div class="analysis-item">
+          <strong>Participant observation</strong>
+          <p>Observation and conversations with people during the parade where the monument was first displayed.</p>
+        </div>
+        <div class="analysis-item">
+          <strong>Media coverage</strong>
+          <p>Television and radio broadcasts, newspaper and magazine articles, reviews and social media coverage.</p>
+        </div>
+        <div class="analysis-item">
+          <strong>Official discourse</strong>
+          <p>Government declarations and speeches surrounding the commemorations.</p>
+        </div>
+        <div class="analysis-item">
+          <strong>Visual and production analysis</strong>
+          <p>The statue's aesthetics, production process and the artist's views on the work.</p>
+        </div>
+      </div>
+
+      <p>Had the analysis focused only on the artist's intentions, official statements and the statue's formal characteristics, it would have missed the political significance of public reaction. The gap between official representation and popular interpretation revealed the state's inability to shape national narratives and wider disappointment with the country's recent democratic transition.</p>
+
+      <p>The case captures a central methodological lesson: a discourse's political significance cannot be inferred from its content or intended meaning alone. It must be studied through the contexts in which it circulates and the ways people receive, interpret and act upon it.</p>
+    </section>
+
+    <section class="section" id="limitations">
+      <div class="small-label">06 · Limitations and methodological cautions</div>
+      <h2>Interpretation requires precision</h2>
+
+      <div class="limitation">
+        <strong>Conceptual breadth</strong>
+        <p>Discourse analysis covers many different approaches and techniques. Simply claiming to conduct "discourse analysis" says little unless the researcher specifies the actual methods, material and sites of investigation.</p>
+      </div>
+      <div class="limitation">
+        <strong>Credibility and access to meaning</strong>
+        <p>Researchers cannot claim direct access to people's true or private thoughts. The analysis should be grounded in observable and recordable words, actions and their tangible effects, not speculation about hidden intentions.</p>
+      </div>
+      <div class="limitation">
+        <strong>Overly simple causal models</strong>
+        <p>Discourses should not automatically be treated as fixed, independent or dependent variables. Institutions can produce and circulate discourse, while discourse can simultaneously shape institutions. The relationship is often reciprocal and cannot be reduced to a simple monocausal sequence.</p>
+      </div>
+
+      <h3>Combining interpretive and quantitative techniques</h3>
+      <p>Quantitative tools can help identify the frequency of words, concepts, phrases and rhetorical strategies across a corpus. Researchers may build datasets, coding books or dictionaries and use software to code texts, interviews, fieldnotes and archival material. These techniques do not remove the need for interpretation: decisions about categories and coding still depend on understanding the context and meaning of the material.</p>
+    </section>
+
+    <section class="section" id="concepts">
+      <div class="small-label">Core concepts</div>
+      <h2>Key terminology</h2>
+      <div class="concept-list">
+        <div class="concept">
+          <strong>Discourse</strong>
+          <span>Ideas, meanings and interpretations communicated through language, images and semiotic practices, and their social effects.</span>
+        </div>
+        <div class="concept">
+          <strong>Interpretivism</strong>
+          <span>An approach that treats knowledge and meaning as historically situated and entangled in power relations.</span>
+        </div>
+        <div class="concept">
+          <strong>Foucauldian discourse analysis (FDA)</strong>
+          <span>Analysis of how historically situated systems of knowledge and power establish what can be said and accepted as true.</span>
+        </div>
+        <div class="concept">
+          <strong>Critical discourse analysis (CDA)</strong>
+          <span>A problem-oriented approach examining how discourse reproduces or challenges inequality and domination.</span>
+        </div>
+        <div class="concept">
+          <strong>Genealogical approach</strong>
+          <span>Tracing the historical and contextual conditions under which a discourse emerges and becomes authoritative.</span>
+        </div>
+        <div class="concept">
+          <strong>Semiotic practices</strong>
+          <span>Actions, behaviours and habits that communicate and reproduce social meanings, beyond written or spoken language.</span>
+        </div>
+        <div class="concept">
+          <strong>Constative utterance</strong>
+          <span>An utterance that describes or reports something and can be evaluated as true or false.</span>
+        </div>
+        <div class="concept">
+          <strong>Performative utterance</strong>
+          <span>An utterance that performs an action and can change a social situation under accepted conventions.</span>
+        </div>
+        <div class="concept">
+          <strong>Authoritative discourse</strong>
+          <span>Discourse backed by the authority of a person, institution or accepted system of rules.</span>
+        </div>
+        <div class="concept">
+          <strong>Metadata</strong>
+          <span>Spoken and unspoken expressions surrounding communication, including rumours, denials, inventions and evasions.</span>
+        </div>
+        <div class="concept">
+          <strong>Reception</strong>
+          <span>How audiences interpret, respond to, repeat, resist or redeploy a discourse.</span>
+        </div>
+        <div class="concept">
+          <strong>Discursive boundaries</strong>
+          <span>The limits through which a discourse makes certain meanings and behaviours intelligible while excluding others.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <div class="small-label">The takeaway</div>
+      <p>Discourse analysis examines how political meaning is made, authorised, circulated and contested. Its object is not simply language as a reflection of politics, but language and other semiotic practices as part of the production of political reality. Strong analysis therefore moves beyond textual content to examine form, context, institutional authority, audience reception and observable effects. The Coloso example captures the point: official intentions do not determine public meaning, and the distance between the two can itself reveal important political dynamics.</p>
+    </section>
+
+    <div class="source-note">
+      Source: Tania Islas Weinstein, “Discourse Analysis,” in <em>Doing Good Qualitative Research</em>, ed. Jennifer Cyr and Sara Wallace Goodman (Oxford University Press, 2024), ch.35, pp.411–418.
+    </div>
+  </main>
+</body>
+</html>
