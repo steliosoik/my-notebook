@@ -1,0 +1,947 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Selection Techniques | My Notebook</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <style>
+    :root {
+      --ink:#303748;
+      --muted:#788092;
+      --border:#e7e9ed;
+      --green:#668b7d;
+      --green-bg:#edf4f0;
+      --blue:#7089ad;
+      --blue-bg:#eef2f8;
+      --gold:#b28a5d;
+      --gold-bg:#f8f2e9;
+      --purple:#8978a8;
+      --purple-bg:#f2eff7;
+      --red:#b87979;
+      --red-bg:#f8eeee;
+    }
+    .reading-header { margin:42px 0 28px; }
+    .reading-kicker,.section-kicker {
+      color:var(--blue);font-size:10px;font-weight:800;
+      letter-spacing:1.4px;text-transform:uppercase;
+    }
+    .reading-header h1 {
+      font-size:clamp(34px,5vw,46px);letter-spacing:-1.6px;
+      line-height:1.08;margin:12px 0;
+    }
+    .reading-subtitle {
+      color:var(--muted);font-size:14px;line-height:1.7;max-width:720px;
+    }
+    .reading-meta { display:flex;flex-wrap:wrap;gap:8px;margin-top:18px; }
+    .meta-pill {
+      padding:6px 11px;border-radius:20px;background:var(--blue-bg);
+      color:#647d9f;font-size:10px;font-weight:700;
+    }
+    .reading-layout {
+      display:grid;grid-template-columns:190px minmax(0,1fr);
+      gap:27px;align-items:start;
+    }
+    .reading-sidebar {
+      position:sticky;top:20px;background:white;border:1px solid var(--border);
+      border-radius:18px;padding:17px;
+    }
+    .reading-sidebar p {
+      color:var(--muted);font-size:9px;font-weight:800;
+      letter-spacing:1px;margin-bottom:10px;
+    }
+    .reading-sidebar a {
+      display:block;padding:8px 9px;margin:2px 0;border-radius:9px;
+      color:#697386;font-size:11px;line-height:1.4;
+    }
+    .reading-sidebar a:hover { background:var(--blue-bg);color:var(--blue); }
+    .reading-content { min-width:0; }
+    .content-section { margin-bottom:32px;scroll-margin-top:24px; }
+    .section-heading {
+      display:flex;justify-content:space-between;align-items:end;
+      gap:12px;margin-bottom:14px;
+    }
+    .section-heading h2 {
+      color:var(--ink);font-size:22px;letter-spacing:-.5px;margin-top:5px;
+    }
+    .section-index { color:#a1a7b2;font-size:10px;font-weight:750; }
+    .card {
+      background:white;border:1px solid var(--border);
+      border-radius:19px;padding:22px 24px;
+    }
+    .card p {
+      color:#5f6878;font-size:13px;line-height:1.8;margin-bottom:11px;
+    }
+    .card p:last-child { margin-bottom:0; }
+    .thesis-panel {
+      background:var(--ink);border-radius:20px;padding:23px 24px;
+      color:white;margin:20px 0 28px;
+    }
+    .thesis-panel .section-kicker { color:#b9c9df; }
+    .thesis-panel h2 {
+      color:white;font-size:21px;line-height:1.4;margin:9px 0;
+    }
+    .thesis-panel p { color:#d3d8e2;font-size:12px;line-height:1.75; }
+    .selection-principles {
+      display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px;
+    }
+    .principle {
+      background:#f6f7f8;border:1px solid var(--border);
+      border-radius:13px;padding:15px;
+    }
+    .principle strong {
+      display:block;color:var(--ink);font-size:12px;margin-bottom:5px;
+    }
+    .principle p { color:#758091;font-size:11px;line-height:1.6; }
+    .strategy-intro {
+      color:#687282;font-size:12px;line-height:1.7;margin-bottom:15px;
+    }
+    .strategy-grid {
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    }
+    .strategy-card {
+      background:white;border:1px solid var(--border);
+      border-radius:17px;overflow:hidden;
+    }
+    .strategy-head {
+      display:flex;justify-content:space-between;align-items:center;
+      padding:14px 16px 10px;
+    }
+    .strategy-head span {
+      font-size:9px;font-weight:800;letter-spacing:1px;color:#8b94a1;
+    }
+    .strategy-head em {
+      font-style:normal;font-size:9px;font-weight:750;
+      padding:5px 8px;border-radius:7px;
+    }
+    .strategy-card.typical .strategy-head { background:var(--green-bg); }
+    .strategy-card.typical .strategy-head em { color:var(--green);background:#dceae2; }
+    .strategy-card.diverse .strategy-head { background:var(--blue-bg); }
+    .strategy-card.diverse .strategy-head em { color:var(--blue);background:#dfe7f2; }
+    .strategy-card.extreme .strategy-head { background:var(--gold-bg); }
+    .strategy-card.extreme .strategy-head em { color:var(--gold);background:#efe3d2; }
+    .strategy-card.deviant .strategy-head { background:var(--red-bg); }
+    .strategy-card.deviant .strategy-head em { color:var(--red);background:#f0dddd; }
+    .strategy-card.influential .strategy-head { background:var(--purple-bg); }
+    .strategy-card.influential .strategy-head em { color:var(--purple);background:#e8e1f1; }
+    .strategy-card.similar .strategy-head { background:var(--green-bg); }
+    .strategy-card.similar .strategy-head em { color:var(--green);background:#dceae2; }
+    .strategy-card.different .strategy-head { background:#f0f2f5; }
+    .strategy-card.different .strategy-head em { color:#718093;background:#e1e5eb; }
+    .strategy-body { padding:15px 16px 17px; }
+    .strategy-body h3 { color:var(--ink);font-size:18px;margin-bottom:7px; }
+    .strategy-body p {
+      color:#697485;font-size:11px;line-height:1.7;margin-bottom:9px;
+    }
+    .strategy-body strong { color:var(--ink); }
+    .strategy-purpose {
+      border-top:1px solid var(--border);padding-top:10px;margin-top:10px;
+    }
+    .strategy-purpose span {
+      display:block;color:#9aa1ad;font-size:9px;font-weight:800;
+      letter-spacing:.8px;margin-bottom:4px;
+    }
+    .strategy-purpose p { margin:0;color:#586477; }
+    .visual {
+      background:#f7f8f9;border-radius:11px;padding:11px;
+      margin:9px 0 11px;
+    }
+    .visual-label {
+      color:#929aa7;font-size:8px;font-weight:800;
+      letter-spacing:.8px;margin-bottom:8px;
+    }
+    .dots { display:flex;gap:5px;align-items:center;flex-wrap:wrap; }
+    .dots i {
+      display:block;width:11px;height:11px;border-radius:50%;
+      background:#cbd1d9;
+    }
+    .dots i.focus { background:var(--green); }
+    .dots i.outlier { background:var(--gold); }
+    .dots i.deviant { background:var(--red); }
+    .dots i.influence { background:var(--purple); }
+    .dots i.blue { background:var(--blue); }
+    .visual-note { color:#7d8795;font-size:9px;margin-top:7px; }
+    .strategy-card.wide { grid-column:1/-1; }
+    .strategy-card.wide .strategy-body {
+      display:grid;grid-template-columns:1fr 1fr;gap:18px;
+    }
+    .strategy-card.wide .visual { align-self:center; }
+    .distinction-panel {
+      background:#f6f7f8;border:1px solid var(--border);
+      border-radius:18px;padding:20px;
+    }
+    .distinction-grid {
+      display:grid;grid-template-columns:1fr 1fr;gap:11px;
+    }
+    .distinction {
+      background:white;border:1px solid var(--border);
+      border-radius:13px;padding:15px;
+    }
+    .distinction h3 { font-size:12px;color:var(--ink);margin-bottom:6px; }
+    .distinction p { color:#6b7584;font-size:11px;line-height:1.7; }
+    .distinction .question {
+      display:block;color:var(--blue);font-size:10px;
+      font-weight:750;margin-top:9px;
+    }
+    .process {
+      display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;
+    }
+    .process-step {
+      background:white;border:1px solid var(--border);
+      border-radius:12px;padding:13px 10px;
+    }
+    .process-step span {
+      display:block;color:var(--gold);font-size:9px;font-weight:800;
+    }
+    .process-step strong {
+      display:block;color:var(--ink);font-size:11px;margin:7px 0;
+    }
+    .process-step p { color:#7b8593;font-size:9px;line-height:1.6; }
+    .stat-panel {
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px;
+    }
+    .stat {
+      background:white;border:1px solid var(--border);
+      border-radius:14px;padding:16px;
+    }
+    .stat strong {
+      display:block;color:var(--blue);font-size:25px;letter-spacing:-1px;
+    }
+    .stat span {
+      display:block;color:var(--ink);font-size:11px;font-weight:750;margin:4px 0;
+    }
+    .stat p { color:#778191;font-size:10px;line-height:1.6; }
+    .caution {
+      background:var(--gold-bg);border:1px solid #eee3d3;
+      border-radius:14px;padding:16px;margin-top:14px;
+    }
+    .caution h3 { color:#9d7c55;font-size:12px;margin-bottom:6px; }
+    .caution p { color:#806f5d;font-size:11px;line-height:1.7; }
+    .concept-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+    .concept {
+      background:white;border:1px solid var(--border);
+      border-radius:13px;padding:14px;
+    }
+    .concept h3 { color:var(--ink);font-size:11px;margin-bottom:5px; }
+    .concept p { color:#6c7685;font-size:10px;line-height:1.65; }
+    .takeaway {
+      background:var(--ink);border-radius:19px;padding:22px;margin:30px 0;
+    }
+    .takeaway .section-kicker { color:#b9c9df; }
+    .takeaway h2 { color:white;font-size:19px;margin:8px 0 10px; }
+    .takeaway p { color:#d3d8e2;font-size:12px;line-height:1.75; }
+    .source-footer {
+      border-top:1px solid var(--border);padding:17px 0 45px;
+      color:var(--muted);font-size:10px;line-height:1.7;
+    }
+    .source-footer a { color:var(--blue); }
+    @media(max-width:850px) {
+      .reading-layout { grid-template-columns:1fr; }
+      .reading-sidebar { position:static; }
+      .reading-sidebar nav { display:flex;flex-wrap:wrap;gap:3px; }
+      .reading-sidebar a { margin:0; }
+    }
+    @media(max-width:620px) {
+      .strategy-grid,.selection-principles,.distinction-grid,
+      .stat-panel,.concept-grid { grid-template-columns:1fr; }
+      .strategy-card.wide { grid-column:auto; }
+      .strategy-card.wide .strategy-body { grid-template-columns:1fr; }
+      .process { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-icon">✳</span>
+      <span>my notebook</span>
+    </a>
+    <nav class="navigation">
+      <a href="../../../index.html">Home</a>
+      <a class="active" href="../index.html">Course</a>
+      <a href="../cheat-sheet.html">Cheat Sheet</a>
+      <a href="../syllabus.html">Syllabus</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <header class="reading-header">
+      <p class="reading-kicker">WEEK 02 / CROSS-CASE METHODS</p>
+      <h1>Case Selection Techniques</h1>
+      <p class="reading-subtitle">
+        A practical framework for choosing cases for in-depth
+        analysis. Seven strategies connect the characteristics
+        of cases in a wider population to the kind of within-case
+        investigation a researcher wants to conduct.
+      </p>
+      <div class="reading-meta">
+        <span class="meta-pill">Jason Seawright &amp; John Gerring</span>
+        <span class="meta-pill">2008</span>
+        <span class="meta-pill">Political Research Quarterly · 61(2)</span>
+        <span class="meta-pill">pp. 294–308</span>
+      </div>
+    </header>
+
+    <div class="reading-layout">
+      <aside class="reading-sidebar">
+        <p>ON THIS PAGE</p>
+        <nav>
+          <a href="#overview">Overview</a>
+          <a href="#principles">Selection principles</a>
+          <a href="#menu">Seven strategies</a>
+          <a href="#distinctions">Important distinctions</a>
+          <a href="#procedure">Using the framework</a>
+          <a href="#complications">Complications</a>
+          <a href="#concepts">Core concepts</a>
+          <a href="#takeaway">Takeaway</a>
+        </nav>
+      </aside>
+
+      <article class="reading-content">
+        <section class="content-section" id="overview">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE ARGUMENT</p>
+              <h2>Overview</h2>
+            </div>
+            <span class="section-index">01</span>
+          </div>
+          <div class="card">
+            <p>
+              Seawright and Gerring address a fundamental problem
+              in case study research: how can scholars select
+              one or a few cases from a much larger population
+              without making their findings unrepresentative
+              or theoretically uninformative? Case selection
+              and case analysis are closely intertwined because
+              the choice of a case already determines what kind
+              of explanation the researcher can pursue.
+            </p>
+            <p>
+              Random sampling is often unsuitable for very small
+              samples. Although random samples are unbiased on
+              average, a sample of only a few cases can be highly
+              unrepresentative. The authors therefore develop
+              seven purposive selection strategies: typical,
+              diverse, extreme, deviant, influential, most similar
+              and most different cases.
+            </p>
+            <p>
+              Their contribution is to connect qualitative
+              case-study logic with quantitative techniques
+              that can identify suitable cases in a larger
+              population. Statistical measures such as regression
+              residuals, standard deviations, Cook's distance
+              and propensity-score matching can help researchers
+              locate cases that serve particular analytical
+              purposes.
+            </p>
+          </div>
+
+          <div class="thesis-panel">
+            <p class="section-kicker">CENTRAL PRINCIPLE</p>
+            <h2>Choosing a case is already choosing what you want to learn from it.</h2>
+            <p>
+              A case is not inherently typical, extreme or deviant.
+              Its status depends on the population, theoretical
+              relationship and research purpose against which
+              it is assessed.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="principles">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">BEFORE SELECTING CASES</p>
+              <h2>Two selection principles</h2>
+            </div>
+            <span class="section-index">02</span>
+          </div>
+          <div class="card">
+            <p>
+              The authors identify two objectives shared by
+              random and purposive case selection. Researchers
+              want cases that relate meaningfully to the broader
+              population, while also providing useful variation
+              on the dimensions relevant to their theory.
+            </p>
+            <div class="selection-principles">
+              <div class="principle">
+                <strong>1. Representativeness</strong>
+                <p>
+                  Does the selected case stand for the relevant
+                  population in the respects that matter to
+                  the researcher's inference?
+                </p>
+              </div>
+              <div class="principle">
+                <strong>2. Useful variation</strong>
+                <p>
+                  Does the selection capture variation in the
+                  explanatory variable (X), outcome (Y), or
+                  relationship between them (X/Y)?
+                </p>
+              </div>
+            </div>
+            <p style="margin-top:15px;">
+              The relevant population must be defined first.
+              Researchers need some knowledge of the broader
+              universe of cases before they can identify which
+              cases are typical, diverse, unusual or influential.
+              Case selection is therefore not a substitute for
+              defining what the study is about.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="menu">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE SELECTION TOOLKIT</p>
+              <h2>Seven case selection strategies</h2>
+            </div>
+            <span class="section-index">03</span>
+          </div>
+          <p class="strategy-intro">
+            Each strategy identifies a different position a case
+            occupies in relation to a wider population and an
+            established or proposed relationship. The purpose
+            of selection determines what the case can reveal.
+          </p>
+
+          <div class="strategy-grid">
+            <div class="strategy-card typical">
+              <div class="strategy-head">
+                <span>01 / REPRESENTATIVE</span>
+                <em>CONFIRMATORY</em>
+              </div>
+              <div class="strategy-body">
+                <h3>Typical cases</h3>
+                <div class="visual">
+                  <div class="visual-label">CASE POSITION RELATIVE TO A MODEL</div>
+                  <div class="dots">
+                    <i></i><i></i><i class="focus"></i><i></i><i></i>
+                  </div>
+                  <div class="visual-note">The selected case fits the expected relationship.</div>
+                </div>
+                <p>
+                  A typical case exemplifies an established
+                  cross-case relationship. In statistical terms,
+                  it has a low residual: its observed outcome
+                  is close to what the model predicts.
+                </p>
+                <p>
+                  <strong>Analytical purpose:</strong> Investigate
+                  whether the expected causal mechanisms operate
+                  in a case that fits the broader pattern.
+                </p>
+                <div class="strategy-purpose">
+                  <span>QUESTION IT HELPS ANSWER</span>
+                  <p>How does the expected relationship work in a representative case?</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="strategy-card diverse">
+              <div class="strategy-head">
+                <span>02 / RANGE</span>
+                <em>EXPLORATORY OR CONFIRMATORY</em>
+              </div>
+              <div class="strategy-body">
+                <h3>Diverse cases</h3>
+                <div class="visual">
+                  <div class="visual-label">CAPTURING THE RANGE OF VARIATION</div>
+                  <div class="dots">
+                    <i class="blue"></i><i></i><i class="blue"></i><i></i><i class="blue"></i>
+                  </div>
+                  <div class="visual-note">Selected cases span different values of X, Y or X/Y.</div>
+                </div>
+                <p>
+                  Diverse cases capture the full range of variation
+                  in a theoretically relevant dimension. The
+                  selection can focus on different values of X,
+                  different outcomes Y, or different relationships
+                  between X and Y.
+                </p>
+                <p>
+                  <strong>Analytical purpose:</strong> Explore
+                  variation across the population or examine
+                  whether a theory holds across different
+                  configurations.
+                </p>
+                <div class="strategy-purpose">
+                  <span>QUESTION IT HELPS ANSWER</span>
+                  <p>How does the phenomenon vary across the population?</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="strategy-card extreme">
+              <div class="strategy-head">
+                <span>03 / UNUSUAL VALUE</span>
+                <em>EXPLORATORY</em>
+              </div>
+              <div class="strategy-body">
+                <h3>Extreme cases</h3>
+                <div class="visual">
+                  <div class="visual-label">POSITION ON A SINGLE VARIABLE</div>
+                  <div class="dots">
+                    <i></i><i></i><i></i><i></i><i class="outlier"></i>
+                  </div>
+                  <div class="visual-note">One case has an unusually high or low value.</div>
+                </div>
+                <p>
+                  An extreme case has an unusually high or low
+                  score on a particular variable, X or Y.
+                  Its unusual position is assessed relative
+                  to the distribution of that variable, often
+                  through standardised distance from the mean.
+                </p>
+                <p>
+                  <strong>Analytical purpose:</strong> Investigate
+                  unusual values, rare outcomes or phenomena
+                  that are difficult to observe in ordinary cases.
+                </p>
+                <div class="strategy-purpose">
+                  <span>QUESTION IT HELPS ANSWER</span>
+                  <p>What explains this unusually high or low value?</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="strategy-card deviant">
+              <div class="strategy-head">
+                <span>04 / UNEXPECTED OUTCOME</span>
+                <em>EXPLORATORY</em>
+              </div>
+              <div class="strategy-body">
+                <h3>Deviant cases</h3>
+                <div class="visual">
+                  <div class="visual-label">OBSERVED OUTCOME VS MODEL PREDICTION</div>
+                  <div class="dots">
+                    <i></i><i></i><i></i><i class="deviant"></i><i></i>
+                  </div>
+                  <div class="visual-note">The case departs substantially from the predicted relationship.</div>
+                </div>
+                <p>
+                  A deviant case contradicts an established
+                  cross-case relationship. It has a large
+                  residual: its observed outcome differs
+                  substantially from the model's prediction.
+                </p>
+                <p>
+                  <strong>Analytical purpose:</strong> Discover
+                  omitted variables, develop new explanations
+                  or challenge deterministic claims. The
+                  anomaly can prompt theoretical revision.
+                </p>
+                <div class="strategy-purpose">
+                  <span>QUESTION IT HELPS ANSWER</span>
+                  <p>Why does the expected relationship fail in this case?</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="strategy-card influential">
+              <div class="strategy-head">
+                <span>05 / MODEL INFLUENCE</span>
+                <em>CONFIRMATORY</em>
+              </div>
+              <div class="strategy-body">
+                <h3>Influential cases</h3>
+                <div class="visual">
+                  <div class="visual-label">INFLUENCE ON THE ESTIMATED RELATIONSHIP</div>
+                  <div class="dots">
+                    <i></i><i></i><i class="influence"></i><i></i><i></i>
+                  </div>
+                  <div class="visual-note">Removing the case may substantially change model estimates.</div>
+                </div>
+                <p>
+                  An influential case has a disproportionate
+                  impact on cross-case statistical estimates.
+                  The authors discuss leverage, the hat matrix
+                  and Cook's distance as ways of identifying
+                  cases that may drive estimated relationships.
+                </p>
+                <p>
+                  <strong>Analytical purpose:</strong> Examine
+                  cases whose inclusion or exclusion substantially
+                  affects the statistical result.
+                </p>
+                <div class="strategy-purpose">
+                  <span>QUESTION IT HELPS ANSWER</span>
+                  <p>Is the broader statistical finding driven by this case?</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="strategy-card similar">
+              <div class="strategy-head">
+                <span>06 / MATCHED BACKGROUND</span>
+                <em>EXPLORATORY OR CONFIRMATORY</em>
+              </div>
+              <div class="strategy-body">
+                <h3>Most similar cases</h3>
+                <div class="visual">
+                  <div class="visual-label">SIMILAR CONTROLS, DIFFERENT X AND Y</div>
+                  <div class="dots">
+                    <i class="focus"></i><i class="focus"></i><i class="focus"></i><i class="blue"></i>
+                  </div>
+                  <div class="visual-note">Background characteristics are matched; the key variable differs.</div>
+                </div>
+                <p>
+                  Most similar cases share comparable values
+                  on background variables while differing on
+                  the explanatory variable of interest and
+                  outcome. Matching techniques can help identify
+                  cases with similar background characteristics.
+                </p>
+                <p>
+                  <strong>Analytical purpose:</strong> Examine
+                  a specific causal factor while reducing
+                  differences in plausible confounders.
+                </p>
+                <div class="strategy-purpose">
+                  <span>QUESTION IT HELPS ANSWER</span>
+                  <p>What difference might X make when background conditions are similar?</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="strategy-card different wide">
+              <div class="strategy-head">
+                <span>07 / SHARED X AND Y</span>
+                <em>EXPLORATORY OR CONFIRMATORY</em>
+              </div>
+              <div class="strategy-body">
+                <div>
+                  <h3>Most different cases</h3>
+                  <p>
+                    Most different cases vary substantially in
+                    their background characteristics but share
+                    the same value of the causal variable of
+                    interest (X) and outcome (Y). The logic is
+                    the reverse of most similar case selection.
+                  </p>
+                  <p>
+                    <strong>Analytical purpose:</strong> Examine
+                    whether a proposed causal relationship
+                    remains plausible across different settings.
+                    The design can also help eliminate proposed
+                    necessary causes when cases share an outcome
+                    despite differing on a candidate condition.
+                  </p>
+                  <div class="strategy-purpose">
+                    <span>QUESTION IT HELPS ANSWER</span>
+                    <p>Can X and Y be connected despite substantial differences in context?</p>
+                  </div>
+                </div>
+                <div class="visual">
+                  <div class="visual-label">DIFFERENT BACKGROUNDS, SHARED X AND Y</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+                    <div style="background:white;border:1px solid var(--border);border-radius:9px;padding:10px;">
+                      <div class="dots"><i class="blue"></i><i></i><i class="blue"></i></div>
+                      <div class="visual-note">System A</div>
+                      <strong style="display:block;color:var(--ink);font-size:11px;margin-top:6px;">X = 1, Y = 1</strong>
+                    </div>
+                    <div style="background:white;border:1px solid var(--border);border-radius:9px;padding:10px;">
+                      <div class="dots"><i></i><i class="blue"></i><i></i></div>
+                      <div class="visual-note">System B</div>
+                      <strong style="display:block;color:var(--ink);font-size:11px;margin-top:6px;">X = 1, Y = 1</strong>
+                    </div>
+                  </div>
+                  <div class="visual-note">Background conditions differ, while the causal variable and outcome coincide.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="distinctions">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">DO NOT CONFUSE THESE</p>
+              <h2>Important distinctions</h2>
+            </div>
+            <span class="section-index">04</span>
+          </div>
+          <div class="distinction-panel">
+            <div class="distinction-grid">
+              <div class="distinction">
+                <h3>Extreme vs. deviant</h3>
+                <p>
+                  An extreme case is unusual on a single variable.
+                  A deviant case is unusual relative to an
+                  expected relationship between variables.
+                </p>
+                <span class="question">Unusual value vs. unexpected relationship</span>
+              </div>
+              <div class="distinction">
+                <h3>Typical vs. influential</h3>
+                <p>
+                  A typical case fits the model's prediction.
+                  An influential case has substantial leverage
+                  over the model's estimated results.
+                </p>
+                <span class="question">Representative fit vs. statistical impact</span>
+              </div>
+              <div class="distinction">
+                <h3>Diverse vs. most different</h3>
+                <p>
+                  Diverse cases capture a range of values on
+                  relevant dimensions. Most different cases
+                  deliberately share X and Y while differing
+                  in background conditions.
+                </p>
+                <span class="question">Variation across dimensions vs. a specific configuration</span>
+              </div>
+              <div class="distinction">
+                <h3>Most similar vs. most different</h3>
+                <p>
+                  Most similar cases match on background
+                  characteristics and differ on X and Y.
+                  Most different cases vary in background
+                  characteristics but share X and Y.
+                </p>
+                <span class="question">Different X and Y vs. shared X and Y</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="procedure">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">FROM POPULATION TO CASE STUDY</p>
+              <h2>Using the framework</h2>
+            </div>
+            <span class="section-index">05</span>
+          </div>
+          <div class="card">
+            <p>
+              The seven strategies are not simply labels to attach
+              to cases after selection. Each requires a specified
+              population and a clear idea of the theoretical
+              relationship under investigation. Where data are
+              available for a sufficiently large population,
+              quantitative techniques can help locate suitable
+              cases before intensive within-case research begins.
+            </p>
+            <div class="process">
+              <div class="process-step">
+                <span>STEP 01</span>
+                <strong>Define the population</strong>
+                <p>Clarify what the case is meant to represent.</p>
+              </div>
+              <div class="process-step">
+                <span>STEP 02</span>
+                <strong>Specify the relationship</strong>
+                <p>Identify X, Y and relevant background conditions.</p>
+              </div>
+              <div class="process-step">
+                <span>STEP 03</span>
+                <strong>Choose a strategy</strong>
+                <p>Match the selection procedure to the research purpose.</p>
+              </div>
+              <div class="process-step">
+                <span>STEP 04</span>
+                <strong>Investigate the case</strong>
+                <p>Use in-depth analysis to examine the theoretical explanation.</p>
+              </div>
+            </div>
+            <p style="margin-top:17px;">
+              The authors illustrate how large-N data can support
+              case selection. Regression residuals can identify
+              typical and deviant cases; standard deviations can
+              identify extreme cases; Cook's distance and leverage
+              measures can identify influential cases; and
+              propensity-score matching can identify most similar
+              cases.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="complications">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">LIMITATIONS AND REVISION</p>
+              <h2>Complications</h2>
+            </div>
+            <span class="section-index">06</span>
+          </div>
+          <div class="card">
+            <h3 style="color:var(--ink);font-size:14px;margin-bottom:8px;">Why not select cases randomly?</h3>
+            <p>
+              Random sampling can be unbiased on average but
+              highly unstable when the sample is very small.
+              The authors illustrate this with two Monte Carlo
+              experiments, each based on 500 random samples.
+            </p>
+            <div class="stat-panel">
+              <div class="stat">
+                <strong>0.009</strong>
+                <span>Standard deviation, N = 1,000</span>
+                <p>Means from large random samples cluster closely around the population mean.</p>
+              </div>
+              <div class="stat">
+                <strong>0.128</strong>
+                <span>Standard deviation, N = 5</span>
+                <p>Means from very small samples are much more dispersed and potentially unrepresentative.</p>
+              </div>
+            </div>
+            <p style="margin-top:14px;">
+              Purposive selection cannot eliminate the limitations
+              of small-N inference, but it can align the selected
+              cases with the researcher's analytical objectives.
+            </p>
+
+            <div class="caution">
+              <h3>Representativeness remains important</h3>
+              <p>
+                Influential-case research is the exception:
+                the case is deliberately selected for its impact
+                on a statistical model, not because it represents
+                the wider population. In other strategies,
+                representativeness must still be considered.
+                Residual tests can help, but their conclusions
+                depend on the quality and specification of
+                the model.
+              </p>
+            </div>
+
+            <h3 style="color:var(--ink);font-size:14px;margin:19px 0 8px;">Selection is iterative</h3>
+            <p>
+              Researchers may begin with an exploratory strategy
+              and develop a more specific hypothesis through
+              within-case investigation. This can require a
+              revised design, additional cases or variables,
+              further fieldwork, or a more limited claim about
+              what the original research can establish.
+              The authors stress that revising the case-selection
+              strategy is normal, not a methodological failure.
+            </p>
+            <p>
+              Statistical selection methods also have conditions:
+              a reasonably large population, valid data on key
+              variables and careful consideration of assumptions
+              such as identification, specification, robustness
+              and measurement error. They should not be applied
+              mechanically.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="concepts">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CONCEPTUAL TOOLKIT</p>
+              <h2>Core concepts</h2>
+            </div>
+            <span class="section-index">07</span>
+          </div>
+          <div class="concept-grid">
+            <div class="concept">
+              <h3>Case selection</h3>
+              <p>
+                Choosing one or more units from a broader
+                population for intensive analysis. Selection
+                shapes the questions that can be investigated.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Purposive selection</h3>
+              <p>
+                Choosing cases based on their theoretically
+                relevant characteristics rather than relying
+                on unstratified random sampling.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Residual</h3>
+              <p>
+                The difference between an observed outcome
+                and the value predicted by a statistical model.
+                Low residuals indicate typicality; high residuals
+                may indicate deviance.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Propensity-score matching</h3>
+              <p>
+                A matching technique that identifies cases
+                with similar estimated probabilities of
+                receiving a particular treatment, conditional
+                on background variables.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Cook's distance</h3>
+              <p>
+                A measure used to assess how much an individual
+                case influences the estimated parameters
+                of a statistical model.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Leverage</h3>
+              <p>
+                A case's potential influence on model estimates,
+                associated with its position in the space of
+                explanatory variables.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Representativeness</h3>
+              <p>
+                The extent to which a selected case stands
+                for a broader population in the respects
+                relevant to the researcher's inference.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Selection bias</h3>
+              <p>
+                Distortion that can arise when the chosen
+                cases differ systematically from the population
+                in ways relevant to the research question.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="takeaway" id="takeaway">
+          <p class="section-kicker">THE CENTRAL TAKEAWAY</p>
+          <h2>There is no universally best case. There is a case that is useful for a particular analytical purpose.</h2>
+          <p>
+            Seawright and Gerring turn case selection into an
+            explicit methodological decision. Typical cases
+            help investigate expected mechanisms; deviant
+            cases expose weaknesses in established explanations;
+            extreme cases illuminate unusual values; influential
+            cases test the stability of statistical findings;
+            and diverse, most similar and most different cases
+            provide distinct forms of variation. The researcher's
+            task is to justify why a case is appropriate for
+            the inference being made, while remaining attentive
+            to representativeness, model assumptions and the
+            possibility that the research design may need revision.
+          </p>
+        </section>
+
+        <footer class="source-footer">
+          <strong>Source</strong><br>
+          Seawright, J. &amp; Gerring, J. (2008).
+          “Case Selection Techniques in Case Study Research:
+          A Menu of Qualitative and Quantitative Options.”
+          <em>Political Research Quarterly</em>, 61(2), 294–308.
+          <br><br>
+          <a href="../index.html">← Back to course readings</a>
+        </footer>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
