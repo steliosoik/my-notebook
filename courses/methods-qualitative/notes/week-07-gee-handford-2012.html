@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introduction to Discourse Analysis | Gee & Handford</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" href="../../../favicon.svg">
+  <style>
+    :root {
+      --page: #f4f5f2;
+      --card: #fff;
+      --ink: #252b29;
+      --muted: #737c77;
+      --line: #e6eae5;
+      --blue: #6f8eae;
+      --blue-soft: #edf3f8;
+      --green: #668c78;
+      --green-soft: #edf4ef;
+      --purple: #927ca8;
+      --purple-soft: #f3eff7;
+      --amber: #b28a52;
+      --amber-soft: #f8f2e8;
+    }
+
+    * { box-sizing: border-box; scroll-margin-top: 110px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+    .nav { display: flex; gap: 19px; flex-wrap: wrap; }
+    .nav a {
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav a:hover { color: var(--green); }
+
+    main {
+      max-width: 900px;
+      margin: 40px auto 80px;
+      padding: 0 24px;
+    }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(30px, 5vw, 45px);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      margin: 0 0 12px;
+    }
+    .subtitle { color: var(--muted); font-size: 15px; margin: 0; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+    .pill {
+      background: #e9ede8;
+      color: #5d6961;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .page-nav {
+      position: sticky;
+      top: 52px;
+      z-index: 15;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 12px 15px;
+      margin: 0 0 22px;
+      box-shadow: 0 5px 18px rgba(31,45,35,.035);
+    }
+    .page-nav-label {
+      display: block;
+      color: #8a938d;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 7px;
+    }
+    .page-nav-links { display: flex; flex-wrap: wrap; gap: 7px; }
+    .page-nav a {
+      text-decoration: none;
+      color: #647269;
+      background: #f3f5f2;
+      border: 1px solid #e9ede8;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .page-nav a:hover { background: var(--blue-soft); color: #496783; }
+
+    .hero {
+      background: linear-gradient(135deg, #edf3f8, #edf4ef 65%, #f3eff7);
+      border: 1px solid #e5eae9;
+      border-radius: 24px;
+      padding: 29px;
+      margin-bottom: 20px;
+    }
+    .hero-label, .small-label {
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .11em;
+      margin-bottom: 9px;
+    }
+    .hero h2 {
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      margin: 0 0 10px;
+      max-width: 740px;
+    }
+    .hero p { color: #59645d; font-size: 14px; margin: 0; }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin: 18px 0;
+      box-shadow: 0 5px 18px rgba(31,45,35,.025);
+    }
+    .section h2 {
+      font-size: 19px;
+      letter-spacing: -.025em;
+      margin: 0 0 12px;
+    }
+    .section h3 { font-size: 14px; margin: 19px 0 7px; }
+    p { font-size: 13.5px; color: #4e5852; margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .action-card {
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 17px;
+      background: #fafbf9;
+    }
+    .action-card strong { display: block; font-size: 13px; margin-bottom: 6px; }
+    .action-card p { font-size: 11.5px; margin: 0; }
+    .action-card:first-child { border-top: 3px solid var(--blue); }
+    .action-card:last-child { border-top: 3px solid var(--green); }
+
+    .example-strip {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin: 17px 0;
+    }
+    .example-box {
+      background: var(--blue-soft);
+      border: 1px solid #e0e9f1;
+      border-radius: 14px;
+      padding: 15px;
+      text-align: center;
+    }
+    .example-box.alt {
+      background: var(--green-soft);
+      border-color: #dfe9e1;
+    }
+    .example-box strong { display: block; font-size: 13px; margin-bottom: 5px; }
+    .example-box span { color: #68746d; font-size: 11px; }
+    .arrow { color: #98a39b; font-size: 19px; }
+
+    .meaning-visual {
+      background: #f8f9f7;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 19px;
+      margin: 17px 0;
+    }
+    .meaning-visual h3 {
+      text-align: center;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin: 0 0 13px;
+    }
+    .meaning-row {
+      display: grid;
+      grid-template-columns: 1fr 35px 1fr;
+      gap: 8px;
+      align-items: center;
+      margin: 9px 0;
+    }
+    .meaning-node {
+      border-radius: 12px;
+      padding: 13px;
+      background: white;
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+    .meaning-node strong { display: block; font-size: 12px; }
+    .meaning-node span { display: block; font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+    .meaning-node.form { border-left: 3px solid var(--blue); }
+    .meaning-node.function { border-left: 3px solid var(--green); }
+    .meaning-arrow { text-align: center; color: #98a39b; font-size: 18px; }
+    .meaning-caption {
+      text-align: center;
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 11px;
+    }
+
+    .contrast {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .contrast-card {
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 17px;
+    }
+    .contrast-card.type { background: var(--blue-soft); border-color: #e0e9f1; }
+    .contrast-card.token { background: var(--purple-soft); border-color: #e9e1ef; }
+    .contrast-card strong { display: block; font-size: 13px; margin-bottom: 6px; }
+    .contrast-card p { font-size: 11.5px; margin: 0; }
+
+    .coffee {
+      background: #f8f9f7;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+    .coffee-word {
+      font-size: 28px;
+      font-weight: 850;
+      letter-spacing: -.04em;
+      text-align: center;
+      color: #536f8b;
+      margin-bottom: 12px;
+    }
+    .coffee-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .coffee-item {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px;
+      text-align: center;
+    }
+    .coffee-item strong { display: block; font-size: 11px; }
+    .coffee-item span { display: block; color: var(--muted); font-size: 10px; margin-top: 4px; }
+
+    .frame-stage {
+      background: #f8f9f7;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 19px;
+      margin: 17px 0;
+    }
+    .frame-stage-title {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .frame-level {
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      margin: 7px auto;
+      font-size: 11px;
+      font-weight: 700;
+      max-width: 100%;
+    }
+    .frame-level.one { background: #e7eef5; border: 1px solid #d6e2ed; color: #536f8b; }
+    .frame-level.two { background: #e9f1eb; border: 1px solid #d8e6dc; color: #567461; width: 90%; }
+    .frame-level.three { background: #f0eaf5; border: 1px solid #e5dced; color: #806b94; width: 78%; }
+    .frame-level.four { background: #f7f0e5; border: 1px solid #eee2d0; color: #92764c; width: 65%; }
+    .frame-down {
+      text-align: center;
+      font-size: 13px;
+      color: #a0aaa2;
+      line-height: 1;
+    }
+    .frame-caption {
+      font-size: 10.5px;
+      text-align: center;
+      color: var(--muted);
+      margin-top: 13px;
+    }
+
+    .example-panel {
+      background: linear-gradient(135deg, #f8f2e8, #edf3f8);
+      border: 1px solid #ebe5dc;
+      border-radius: 17px;
+      padding: 19px;
+      margin: 16px 0;
+    }
+    .example-panel h3 { margin: 0 0 8px; font-size: 14px; }
+    .example-panel p { font-size: 12px; }
+    .quote {
+      background: rgba(255,255,255,.85);
+      border: 1px solid rgba(220,225,222,.8);
+      border-radius: 12px;
+      padding: 13px;
+      margin: 10px 0;
+      color: #4d594f;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .group-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin: 16px 0;
+    }
+    .group-card {
+      background: #fafbf9;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 14px;
+    }
+    .group-card strong { display: block; font-size: 11.5px; margin-bottom: 5px; }
+    .group-card p { font-size: 10.5px; margin: 0; }
+
+    .validity {
+      background: var(--green-soft);
+      border: 1px solid #dfe9e1;
+      border-radius: 15px;
+      padding: 17px;
+      margin-top: 16px;
+    }
+    .validity strong { display: block; color: #4e705b; font-size: 12px; margin-bottom: 6px; }
+    .validity p { color: #5b6d60; font-size: 11.5px; margin: 0; }
+
+    .concept-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 22px;
+    }
+    .concept {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .concept strong { display: block; color: #496681; font-size: 12px; margin-bottom: 3px; }
+    .concept span { display: block; color: #69736d; font-size: 11px; line-height: 1.5; }
+
+    .takeaway {
+      background: #293a43;
+      color: #f3f6f2;
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin-top: 20px;
+    }
+    .takeaway .small-label { color: #b7c9d8; }
+    .takeaway p { color: #e2eae4; font-size: 14px; line-height: 1.65; }
+    .source-note {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    @media (max-width: 650px) {
+      main { margin-top: 28px; padding: 0 15px; }
+      .topbar-inner { padding: 12px 15px; align-items: flex-start; }
+      .nav { gap: 10px; }
+      .nav a { font-size: 11px; }
+      .section { padding: 20px; }
+      .hero { padding: 23px; }
+      .action-grid, .contrast, .coffee-grid, .group-grid,
+      .concept-list { grid-template-columns: 1fr; }
+      .example-strip { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); text-align: center; }
+      .meaning-row { grid-template-columns: 1fr; }
+      .meaning-arrow { transform: rotate(90deg); }
+      .page-nav { top: 47px; }
+      .page-nav-links { gap: 5px; }
+      .page-nav a { font-size: 9px; padding: 5px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../index.html">My Notebook</a>
+      <nav class="nav">
+        <a href="../index.html">Course</a>
+        <a href="../cheat-sheet.html">Cheat Sheet</a>
+        <a href="../syllabus.html">Syllabus</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Methods in Political Science · Week 07</div>
+    <h1>Introduction to Discourse Analysis</h1>
+    <p class="subtitle">James Paul Gee and Michael Handford · “Introduction” (2012)</p>
+
+    <div class="meta">
+      <span class="pill">Discourse analysis</span>
+      <span class="pill">Language in use</span>
+      <span class="pill">Situated meaning</span>
+      <span class="pill">Context and society</span>
+    </div>
+
+    <nav class="page-nav" aria-label="On this page">
+      <span class="page-nav-label">On this page</span>
+      <div class="page-nav-links">
+        <a href="#argument">Core argument</a>
+        <a href="#meaning">Two meanings</a>
+        <a href="#form">Form and function</a>
+        <a href="#frame">The frame problem</a>
+        <a href="#society">Language and society</a>
+        <a href="#concepts">Key concepts</a>
+      </div>
+    </nav>
+
+    <section class="hero" id="argument">
+      <div class="hero-label">The central argument</div>
+      <h2>Language does not simply communicate an already existing world. Through language, people perform actions, negotiate meanings and help construct the social world they inhabit.</h2>
+      <p>Gee and Handford define discourse analysis as the study of language in use: the meanings people give language and the actions they accomplish when using it in specific contexts. This includes both how sentences and utterances combine to produce meaning across a text, and how even a single utterance performs an action in a particular situation.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">01 · Language as action</div>
+      <h2>We do things with language, not only say things</h2>
+      <p>The meaning of an utterance cannot always be understood through grammar or literal meaning alone. Language can accomplish goals, establish relationships and create or reproduce institutions.</p>
+
+      <div class="example-strip">
+        <div class="example-box">
+          <strong>Words spoken</strong>
+          <span>“I pronounce you man and wife.”</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="example-box alt">
+          <strong>Action accomplished</strong>
+          <span>A marriage is institutionally performed.</span>
+        </div>
+      </div>
+
+      <p>A minister saying these words in the appropriate institutional setting does not merely describe a marriage. The utterance performs the act of marrying. The same words spoken by someone without the relevant authority or in a different setting would not accomplish the same action.</p>
+
+      <p>The authors also use the example of same-sex marriage. Calling the union of two men a “marriage” helps reproduce the institution as an inclusive union between committed people. Refusing to use the term helps reproduce a different understanding of the institution. Language therefore participates in struggles over social categories and institutional meaning.</p>
+    </section>
+
+    <section class="section" id="meaning">
+      <div class="small-label">02 · Two levels of meaning</div>
+      <h2>Utterance-type meaning versus utterance-token meaning</h2>
+      <p>Gee and Handford distinguish between the general meaning potential of a linguistic form and the specific meaning it takes on in a particular situation. This distinction is essential because a word or grammatical structure does not carry one fixed meaning across every context.</p>
+
+      <div class="contrast">
+        <div class="contrast-card type">
+          <strong>Utterance-type meaning</strong>
+          <p>The general range of possible meanings associated with a word, phrase or grammatical structure. It is the meaning potential of a linguistic form.</p>
+        </div>
+        <div class="contrast-card token">
+          <strong>Utterance-token meaning</strong>
+          <p>The specific, situated meaning a form acquires when it is used in a particular context. It depends on the circumstances of use.</p>
+        </div>
+      </div>
+
+      <div class="coffee">
+        <div class="coffee-word">“Coffee”</div>
+        <div class="coffee-grid">
+          <div class="coffee-item">
+            <strong>Liquid</strong>
+            <span>“The coffee spilled. Get a mop.”</span>
+          </div>
+          <div class="coffee-item">
+            <strong>Grains</strong>
+            <span>“The coffee spilled. Get a broom.”</span>
+          </div>
+          <div class="coffee-item">
+            <strong>Containers</strong>
+            <span>“The coffee spilled. Stack it again.”</span>
+          </div>
+        </div>
+      </div>
+
+      <p>The word's general meaning range concerns the substance coffee. But the situation tells us whether a speaker is referring to the liquid, the grains or the containers. The linguistic form alone is insufficient to establish the situated meaning.</p>
+
+      <p>The same applies to political language. A statement that “the constitution only protects the rich” might function as an assertion, a reminder between people who agree, or a challenge to someone else's argument. The words are the same, but the situated meaning changes with the interaction.</p>
+
+      <h3>Two tasks for discourse analysis</h3>
+      <div class="action-grid">
+        <div class="action-card">
+          <strong>Utterance-type task</strong>
+          <p>Investigates general correlations between linguistic forms and communicative functions. It asks what a particular grammatical structure typically does.</p>
+        </div>
+        <div class="action-card">
+          <strong>Utterance-token task</strong>
+          <p>Investigates how forms acquire specific meanings in actual contexts. It asks what a particular utterance is doing here and now.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="form">
+      <div class="small-label">03 · The relationship between language and meaning</div>
+      <h2>Form and function are connected, but not identical</h2>
+      <p>The utterance-type task examines correlations between linguistic form and communicative function. Form includes words, phrases and grammatical structures. Function refers to the meaning or communicative purpose that a form helps accomplish.</p>
+
+      <div class="meaning-visual">
+        <h3>Form-function relationship</h3>
+        <div class="meaning-row">
+          <div class="meaning-node form">
+            <strong>Independent clause</strong>
+            <span>A grammatical form</span>
+          </div>
+          <div class="meaning-arrow">→</div>
+          <div class="meaning-node function">
+            <strong>Assertion</strong>
+            <span>A typical communicative function</span>
+          </div>
+        </div>
+        <div class="meaning-row">
+          <div class="meaning-node form">
+            <strong>Dependent clause</strong>
+            <span>A grammatical form</span>
+          </div>
+          <div class="meaning-arrow">→</div>
+          <div class="meaning-node function">
+            <strong>Assumed or taken-for-granted information</strong>
+            <span>A typical communicative function</span>
+          </div>
+        </div>
+        <div class="meaning-caption">These are general correlations. The specific meaning still depends on context.</div>
+      </div>
+
+      <h3>Grammar can organise political arguments</h3>
+      <div class="example-panel">
+        <h3>The Whig and Tory example</h3>
+        <div class="quote">“Though the Whig and Tory parties were both narrowly confined to the privileged classes, they represented different factions and tendencies.”</div>
+        <p>The independent clause makes the main assertion: the parties represented different factions. The dependent clause, introduced by “though”, presents their shared restriction to the privileged classes as assumed or conceded information rather than the central claim.</p>
+        <p>By placing the dependent clause first, the writer also makes it the thematic starting point from which the main claim is considered. A different grammatical arrangement could reverse the emphasis and make the parties' shared class restriction the central assertion.</p>
+      </div>
+
+      <p>Form therefore matters politically. Grammar can structure what is asserted, what is treated as background, what is conceded and what is presented as the main point. But the general form-function relationship does not settle what a particular speaker intends or accomplishes in a specific interaction.</p>
+
+      <p>Gee and Handford stress that situated meanings can even modify or undercut the typical function of a form. An assertion between like-minded historians may be a reminder of shared knowledge. In a debate between opposing historians, the same assertion may function as a challenge.</p>
+    </section>
+
+    <section class="section" id="frame">
+      <div class="small-label">04 · The problem of context</div>
+      <h2>The frame problem: how much context is enough?</h2>
+      <p>Any aspect of context can potentially affect the meaning of an utterance. Context ranges from immediate details, such as body positioning and eye contact, to beliefs, institutions, historical developments and wider cultural settings. Because context is potentially unlimited, researchers face a problem: where should interpretation stop?</p>
+
+      <div class="frame-stage">
+        <div class="frame-stage-title">Widening the analytical frame</div>
+        <div class="frame-level one">The utterance itself</div>
+        <div class="frame-down">↓</div>
+        <div class="frame-level two">Immediate interaction and participants</div>
+        <div class="frame-down">↓</div>
+        <div class="frame-level three">Institutions, beliefs and social relations</div>
+        <div class="frame-down">↓</div>
+        <div class="frame-level four">Historical, political and economic structures</div>
+        <div class="frame-caption">The interpretation may change as the researcher widens the context in which the utterance is understood.</div>
+      </div>
+
+      <h3>The malaria example: a narrow explanation and a wider context</h3>
+      <div class="example-panel">
+        <h3>Initial statement</h3>
+        <div class="quote">“Many children die in Africa before they are five years old because they get infectious diseases like malaria.”</div>
+        <p>In a narrow medical frame, the statement appears unexceptional. Infectious diseases are a direct cause of child mortality.</p>
+        <h3>Widening the frame</h3>
+        <p>When the analysis considers global health inequalities, poverty and economic underdevelopment, the explanation changes. The statement may still be medically accurate, but its narrow account of causation can obscure the structural conditions that make some populations more vulnerable to disease and death.</p>
+      </div>
+
+      <p>The frame problem is therefore both a problem and an analytical tool. It is a problem because additional context can change an interpretation. It is a tool because widening the frame can reveal assumptions, omissions and values that a narrower reading leaves invisible.</p>
+
+      <div class="validity">
+        <strong>Validity and the stopping point</strong>
+        <p>Gee and Handford argue that researchers should continue widening the context until further expansion no longer substantially changes the interpretation. This does not produce an interpretation that is permanently final. Claims remain open to later challenge and falsification, as in empirical inquiry more generally.</p>
+      </div>
+    </section>
+
+    <section class="section" id="society">
+      <div class="small-label">05 · Discourse and social life</div>
+      <h2>Language and society mutually shape one another</h2>
+      <p>Discourse analysis is not limited to linguistic structure. It examines language in relation to society, culture, history, institutions, identity, politics and power. These contexts make language meaningful, while language itself helps produce and reproduce them.</p>
+
+      <div class="group-grid">
+        <div class="group-card">
+          <strong>Discourse communities</strong>
+          <p>Groups that share, negotiate or contest norms and values about language and meaning.</p>
+        </div>
+        <div class="group-card">
+          <strong>Speech communities</strong>
+          <p>Groups understood through shared patterns and conventions of language use.</p>
+        </div>
+        <div class="group-card">
+          <strong>Communities of practice</strong>
+          <p>Groups whose shared activities and social practices shape how members communicate.</p>
+        </div>
+      </div>
+
+      <p>The authors also refer to activity systems, networks, cultures and “big D Discourses”. Different terms emphasise different dimensions of social activity. The common point is that meaning is not produced by isolated individuals alone. Social groups agree on, contest and negotiate what language should mean and how it should be used.</p>
+
+      <h3>Different approaches, different analytical priorities</h3>
+      <p>Some forms of discourse analysis remain closely connected to linguistics and examine grammar and the functions of grammatical structures. Others focus on themes, images and patterns across texts. Some primarily describe and explain, while others explicitly connect language to politically and socially contentious issues and seek to intervene in them. The latter are often called critical discourse analysis.</p>
+
+      <p>Gee and Handford's broader definition encompasses both pragmatics, the study of contextually specific meaning, and the analysis of how sentences and utterances combine to create meaning and coherence across texts.</p>
+    </section>
+
+    <section class="section" id="concepts">
+      <div class="small-label">Core concepts</div>
+      <h2>Key terminology</h2>
+      <div class="concept-list">
+        <div class="concept">
+          <strong>Discourse analysis</strong>
+          <span>The study of language in use, including situated meanings, communicative actions and the organisation of meaning across texts.</span>
+        </div>
+        <div class="concept">
+          <strong>Pragmatics</strong>
+          <span>The study of contextually specific meanings of language in use.</span>
+        </div>
+        <div class="concept">
+          <strong>Utterance-type meaning</strong>
+          <span>The general range or potential meaning associated with a linguistic form.</span>
+        </div>
+        <div class="concept">
+          <strong>Utterance-token meaning</strong>
+          <span>The specific meaning a linguistic form acquires in a particular context of use.</span>
+        </div>
+        <div class="concept">
+          <strong>Situated meaning</strong>
+          <span>The context-dependent meaning of a word, phrase or utterance in an actual situation.</span>
+        </div>
+        <div class="concept">
+          <strong>Form</strong>
+          <span>A linguistic feature such as a word, phrase, morpheme or grammatical structure.</span>
+        </div>
+        <div class="concept">
+          <strong>Function</strong>
+          <span>The meaning or communicative purpose that a linguistic form performs.</span>
+        </div>
+        <div class="concept">
+          <strong>Form-function correlation</strong>
+          <span>The relationship between linguistic structures and the communicative functions they typically perform.</span>
+        </div>
+        <div class="concept">
+          <strong>Frame problem</strong>
+          <span>The difficulty of establishing how much context is necessary to interpret an utterance validly, given that context can always be widened.</span>
+        </div>
+        <div class="concept">
+          <strong>Discourse community</strong>
+          <span>A social group that shares, negotiates or contests norms and values concerning language and meaning.</span>
+        </div>
+        <div class="concept">
+          <strong>Critical discourse analysis</strong>
+          <span>Forms of discourse analysis that connect language to politically, socially or culturally contentious issues and seek to intervene in them.</span>
+        </div>
+        <div class="concept">
+          <strong>Mutual shaping</strong>
+          <span>The process through which people shape the world through language, while the social world they create also shapes them.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <div class="small-label">The takeaway</div>
+      <p>Gee and Handford provide a conceptual foundation for discourse analysis by showing why language cannot be interpreted through literal meaning alone. Researchers must distinguish general form-function relationships from the situated meanings that emerge in particular contexts. The frame problem makes contextual interpretation difficult, but also gives researchers a way to expose assumptions and omissions by widening the analytical frame. Ultimately, discourse analysis studies both language and social practice: people use language to make the world meaningful, and the world they help create shapes the meanings available to them.</p>
+    </section>
+
+    <div class="source-note">
+      Source: James Paul Gee and Michael Handford, “Introduction,” in James Paul Gee and Michael Handford (eds.), <em>The Routledge Handbook of Discourse Analysis</em> (Routledge, 2012), pp. 1–6.
+    </div>
+  </main>
+</body>
+</html>
