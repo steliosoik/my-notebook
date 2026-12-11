@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fieldwork | Cyr & Goodman</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" href="../../../favicon.svg">
+  <style>
+    :root {
+      --page: #f4f5f2;
+      --card: #fff;
+      --ink: #252b29;
+      --muted: #737c77;
+      --line: #e6eae5;
+      --green: #668c78;
+      --green-soft: #edf4ef;
+      --blue: #718ba9;
+      --blue-soft: #eef3f8;
+      --purple: #927ca8;
+      --purple-soft: #f3eff7;
+      --amber: #b28a52;
+      --amber-soft: #f8f2e8;
+      --red: #b87570;
+      --red-soft: #f8eeee;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+
+    .nav { display: flex; gap: 19px; flex-wrap: wrap; }
+
+    .nav a {
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav a:hover { color: var(--green); }
+
+    main {
+      max-width: 900px;
+      margin: 42px auto 80px;
+      padding: 0 24px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 45px);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      margin: 0 0 12px;
+    }
+
+    .subtitle { color: var(--muted); font-size: 15px; margin: 0; }
+
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 22px 0 29px;
+    }
+
+    .pill {
+      background: #e9ede8;
+      color: #5d6961;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #eaf2ec, #f0f3f8 65%, #f5f0f7);
+      border: 1px solid #e6ebe6;
+      border-radius: 24px;
+      padding: 29px;
+      margin-bottom: 22px;
+    }
+
+    .hero-label, .small-label {
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .11em;
+      margin-bottom: 9px;
+    }
+
+    .hero h2 {
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      margin: 0 0 10px;
+      max-width: 700px;
+    }
+
+    .hero p { color: #59645d; font-size: 14px; margin: 0; }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin: 18px 0;
+      box-shadow: 0 5px 18px rgba(31,45,35,.025);
+    }
+
+    .section h2 {
+      font-size: 19px;
+      letter-spacing: -.025em;
+      margin: 0 0 12px;
+    }
+
+    .section h3 { font-size: 14px; margin: 17px 0 6px; }
+
+    p { font-size: 13.5px; color: #4e5852; margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    .cycle {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      margin: 20px 0 15px;
+    }
+
+    .cycle-step {
+      position: relative;
+      border-radius: 16px;
+      padding: 17px;
+      min-height: 150px;
+    }
+
+    .cycle-step.prepare { background: var(--blue-soft); border: 1px solid #e0e9f1; }
+    .cycle-step.immerse { background: var(--green-soft); border: 1px solid #e0eae2; }
+    .cycle-step.respond { background: var(--purple-soft); border: 1px solid #e9e1ef; }
+
+    .step-number {
+      font-size: 10px;
+      font-weight: 800;
+      opacity: .7;
+      letter-spacing: .1em;
+    }
+
+    .cycle-step strong {
+      display: block;
+      font-size: 15px;
+      margin: 8px 0 5px;
+    }
+
+    .cycle-step p { font-size: 11px; margin: 0; }
+
+    .cycle-note {
+      background: #f8f9f7;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 13px 15px;
+      text-align: center;
+      color: #66716a;
+      font-size: 12px;
+    }
+
+    .dimension-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .dimension {
+      padding: 16px;
+      background: #f8f9f7;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .dimension strong { display: block; font-size: 12px; margin-bottom: 5px; }
+    .dimension p { font-size: 12px; margin: 0; }
+
+    .field-triad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin: 16px 0;
+    }
+
+    .triad-item {
+      text-align: center;
+      background: #f7f8f6;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 14px 10px;
+    }
+
+    .triad-item strong { display: block; font-size: 12px; margin-bottom: 4px; }
+    .triad-item span { font-size: 11px; color: var(--muted); }
+
+    .insight {
+      background: var(--green-soft);
+      border-left: 3px solid var(--green);
+      border-radius: 0 12px 12px 0;
+      padding: 13px 16px;
+      color: #4c6154;
+      font-size: 12px;
+      margin-top: 15px;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-top: 15px;
+    }
+
+    .practice {
+      background: #f8f9f7;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .practice strong { display: block; font-size: 12px; margin-bottom: 6px; }
+    .practice p { font-size: 12px; margin: 0; }
+
+    .ethics-contrast {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-top: 16px;
+    }
+
+    .ethics-box {
+      border-radius: 15px;
+      padding: 18px;
+    }
+
+    .ethics-box.procedural { background: var(--blue-soft); border: 1px solid #e0e9f1; }
+    .ethics-box.practice { background: var(--amber-soft); border: 1px solid #efe4d2; }
+
+    .ethics-box h3 { margin: 0 0 7px; font-size: 14px; }
+    .ethics-box p { font-size: 12px; margin: 0; }
+
+    .care-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .care-item {
+      border: 1px solid var(--line);
+      background: #fafaf9;
+      border-radius: 13px;
+      padding: 14px;
+    }
+
+    .care-item strong { display: block; font-size: 12px; margin-bottom: 4px; }
+    .care-item span { display: block; color: var(--muted); font-size: 11px; }
+
+    .care-item:last-child { grid-column: 1 / -1; }
+
+    .moment {
+      margin-top: 15px;
+      background: var(--amber-soft);
+      border: 1px solid #efe5d6;
+      border-radius: 15px;
+      padding: 17px;
+    }
+
+    .moment strong { display: block; color: #86683f; font-size: 12px; margin-bottom: 6px; }
+    .moment p { font-size: 12px; margin: 0; }
+
+    .concept-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 22px;
+    }
+
+    .concept {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .concept strong { display: block; color: #3e5948; font-size: 12px; margin-bottom: 3px; }
+    .concept span { display: block; color: #69736d; font-size: 11px; line-height: 1.5; }
+
+    .takeaway {
+      background: #293a31;
+      color: #f3f6f2;
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin-top: 20px;
+    }
+
+    .takeaway .small-label { color: #a9c5b3; }
+    .takeaway p { color: #e2eae4; font-size: 14px; line-height: 1.65; }
+
+    .source {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    @media (max-width: 650px) {
+      main { margin-top: 28px; padding: 0 15px; }
+      .topbar-inner { padding: 12px 15px; align-items: flex-start; }
+      .nav { gap: 10px; }
+      .nav a { font-size: 11px; }
+      .section { padding: 20px; }
+      .hero { padding: 23px; }
+      .cycle, .dimension-grid, .field-triad, .practice-grid,
+      .ethics-contrast, .care-list, .concept-list { grid-template-columns: 1fr; }
+      .care-item:last-child { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../index.html">My Notebook</a>
+      <nav class="nav">
+        <a href="../index.html">Course</a>
+        <a href="../cheat-sheet.html">Cheat Sheet</a>
+        <a href="../syllabus.html">Syllabus</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Methods in Political Science · Week 04</div>
+    <h1>Preparing, Conducting and Navigating Fieldwork</h1>
+    <p class="subtitle">Hannah Lebovits, Jessica Pisano and Lauren Duquette-Rury · Cyr & Goodman (2024), Chapters 10, 20 and 27</p>
+
+    <div class="meta">
+      <span class="pill">Field preparation</span>
+      <span class="pill">Ethnography</span>
+      <span class="pill">Relational ethics</span>
+      <span class="pill">Reflexivity</span>
+    </div>
+
+    <section class="hero">
+      <div class="hero-label">The shared argument</div>
+      <h2>Good fieldwork is not simply a matter of entering a setting and collecting observations. It requires preparation, sustained relationships and ethical judgement throughout the research process.</h2>
+      <p>The three chapters approach fieldwork from complementary angles. Lebovits explains how to prepare for the field, Pisano examines ethnographic immersion and learning with interlocutors, and Duquette-Rury develops an ethics of care for the unpredictable dilemmas that emerge in practice.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">The integrated framework</div>
+      <h2>Fieldwork as a continuous process</h2>
+      <div class="cycle">
+        <div class="cycle-step prepare">
+          <div class="step-number">01 · LEBOVITS</div>
+          <strong>Prepare</strong>
+          <p>Understand the setting, plan access, assess resources, establish boundaries and anticipate practical and relational challenges.</p>
+        </div>
+        <div class="cycle-step immerse">
+          <div class="step-number">02 · PISANO</div>
+          <strong>Immerse</strong>
+          <p>Learn with and from people through sustained engagement, observation, participation and contextual interpretation.</p>
+        </div>
+        <div class="cycle-step respond">
+          <div class="step-number">03 · DUQUETTE-RURY</div>
+          <strong>Respond</strong>
+          <p>Recognise ethically important moments and adapt decisions through reflexivity, context sensitivity and relational care.</p>
+        </div>
+      </div>
+      <div class="cycle-note">These are not isolated stages. Fieldwork is dynamic, so immersion can change the research plan, and ethical decisions continue from preparation through publication.</div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">Chapter 10 · Hannah Lebovits</div>
+      <h2>Preparing for the field: the nuts and bolts</h2>
+      <p>Lebovits argues that preparation is essential because the field is dynamic and its demands cannot be fully anticipated. Fieldwork takes place within a setting that has its own norms, relationships and temporal rhythms. Preparation therefore involves more than arranging travel or obtaining access.</p>
+
+      <h3>What makes a field?</h3>
+      <div class="field-triad">
+        <div class="triad-item">
+          <strong>Spatial</strong>
+          <span>A particular setting or landscape</span>
+        </div>
+        <div class="triad-item">
+          <strong>Relational</strong>
+          <span>Interaction, reciprocity and social contracts</span>
+        </div>
+        <div class="triad-item">
+          <strong>Temporal</strong>
+          <span>Changing routines, rhythms and access</span>
+        </div>
+      </div>
+
+      <h3>Four dimensions of preparation</h3>
+      <div class="dimension-grid">
+        <div class="dimension">
+          <strong>General preparation</strong>
+          <p>Clarify the research plan, research questions, field sites, access routes and practical expectations. Treat the plan as a flexible starting point rather than a fixed script.</p>
+        </div>
+        <div class="dimension">
+          <strong>Physical and material preparation</strong>
+          <p>Consider travel, accommodation, finances, equipment, documents, recording tools and the material conditions necessary for sustained research.</p>
+        </div>
+        <div class="dimension">
+          <strong>Social and relational preparation</strong>
+          <p>Anticipate gatekeepers, local norms, participant expectations, positionality, boundaries and the responsibilities created by relationships in the field.</p>
+        </div>
+        <div class="dimension">
+          <strong>Personal and psychological preparation</strong>
+          <p>Account for professional obligations, financial pressures, physical demands, emotional strain and the routines that sustain the researcher.</p>
+        </div>
+      </div>
+
+      <div class="insight">Preparation should include an accountability strategy. A reflexivity notebook, mentor check-ins or regular reviews can help researchers assess whether their conduct remains consistent with their commitments.</div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">Chapter 20 · Jessica Pisano</div>
+      <h2>Ethnography: learning with and from others</h2>
+      <p>Pisano understands ethnography as a sustained commitment to understanding other people's lives. Researchers allow interlocutors' activities to shape how they spend their time, approaching participants not simply as objects of inquiry but as people whose perspectives and ways of seeing the world matter.</p>
+
+      <h3>Immersion and participation</h3>
+      <p>Ethnography involves more than conducting interviews or observing from a distance. It requires engagement with everyday life, attention to context and a willingness to learn practices and meanings that may initially be unfamiliar. The researcher develops relationships and cultural literacy while remaining attentive to their own positionality.</p>
+
+      <h3>What ethnography can contribute</h3>
+      <div class="practice-grid">
+        <div class="practice">
+          <strong>Recovering meanings</strong>
+          <p>Understand how people frame their worlds, interpret political events and give meaning to their own actions.</p>
+        </div>
+        <div class="practice">
+          <strong>Tracing causal processes</strong>
+          <p>Reveal granular processes that connect political institutions, social practices and individual behaviour.</p>
+        </div>
+        <div class="practice">
+          <strong>Refining concepts</strong>
+          <p>Show where existing political categories obscure people's experiences or need to be expanded.</p>
+        </div>
+        <div class="practice">
+          <strong>Challenging assumptions</strong>
+          <p>Expose explanations that appear convincing from a distance but fail to account for local experience.</p>
+        </div>
+      </div>
+
+      <h3>The Ukrainian example</h3>
+      <p>Research on Ukrainian politics often described the country through a linguistic and geopolitical division between a pro-Russian East and a pro-European West. Pisano's ethnographic research in eastern Ukraine complicated this interpretation. Ostensibly pro-Russian voting could reflect economic considerations, including housing and infrastructure projects funded by Moscow, rather than simply linguistic or national identity.</p>
+      <div class="insight">Ethnography can reveal the difference between the categories researchers use to explain behaviour and the meanings or material considerations that actually shape it.</div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">Chapter 27 · Lauren Duquette-Rury</div>
+      <h2>Navigating ethical issues and choices in the field</h2>
+      <p>Duquette-Rury distinguishes formal ethical approval from the ethical decisions that emerge during research. Institutional review boards establish important procedural requirements, but they cannot anticipate every relationship, uncertainty or dilemma that will arise once fieldwork begins.</p>
+
+      <div class="ethics-contrast">
+        <div class="ethics-box procedural">
+          <h3>Procedural ethics</h3>
+          <p>Formal requirements established before or during approval: informed consent, risk assessment, confidentiality, institutional review and compliance with research protocols.</p>
+        </div>
+        <div class="ethics-box practice">
+          <h3>Ethics in practice</h3>
+          <p>Unanticipated tensions and choices that emerge through relationships, observations, recruitment, data collection and analysis.</p>
+        </div>
+      </div>
+
+      <h3>Ethically important moments</h3>
+      <p>These are difficult, often subtle and unpredictable situations in which researchers must decide how to act responsibly. They cannot all be resolved through a pre-established rulebook. Duquette-Rury therefore proposes a relational ethics of care, grounded in reflexivity and sensitivity to context.</p>
+
+      <h3>The five pillars of relational care</h3>
+      <div class="care-list">
+        <div class="care-item">
+          <strong>1. Attentiveness</strong>
+          <span>Caring about: recognising needs and noticing when something requires attention.</span>
+        </div>
+        <div class="care-item">
+          <strong>2. Responsibility</strong>
+          <span>Caring for: accepting responsibility to respond rather than remaining detached.</span>
+        </div>
+        <div class="care-item">
+          <strong>3. Responsiveness</strong>
+          <span>Care receiving: listening to how others experience and respond to the care offered.</span>
+        </div>
+        <div class="care-item">
+          <strong>4. Competence</strong>
+          <span>Care giving: ensuring that actions are capable of addressing the needs identified.</span>
+        </div>
+        <div class="care-item">
+          <strong>5. Solidarity</strong>
+          <span>Caring with: recognising shared relations and acting in ways that acknowledge others' agency and dignity.</span>
+        </div>
+      </div>
+
+      <div class="moment">
+        <strong>Why this matters in practice</strong>
+        <p>Research relationships can create dependency, expose participants to risk or lead researchers to extract and misrepresent people's stories. An ethics of care asks researchers to recognise these possibilities and adjust their conduct rather than relying exclusively on initial consent or formal approval.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">Bringing the chapters together</div>
+      <h2>Three dimensions of responsible fieldwork</h2>
+      <p>The chapters are most useful when read together. Preparation establishes the conditions for meaningful engagement, ethnography makes that engagement a source of knowledge, and relational ethics guides how researchers respond to the responsibilities that engagement creates.</p>
+
+      <div class="practice-grid">
+        <div class="practice">
+          <strong>Before entering</strong>
+          <p>Prepare access, resources, expectations, boundaries and a flexible research plan. Think about the field's spatial, relational and temporal character.</p>
+        </div>
+        <div class="practice">
+          <strong>While participating</strong>
+          <p>Learn from interlocutors, observe carefully, document interactions and reflect on how the researcher's presence shapes the setting.</p>
+        </div>
+        <div class="practice">
+          <strong>When dilemmas emerge</strong>
+          <p>Recognise ethical tensions, consider the consequences for participants and adapt decisions through context-sensitive care.</p>
+        </div>
+        <div class="practice">
+          <strong>Throughout the project</strong>
+          <p>Maintain reflexivity, accountability and attention to how research relationships and interpretations affect the people involved.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">Core concepts</div>
+      <h2>Key terminology</h2>
+      <div class="concept-list">
+        <div class="concept">
+          <strong>Field</strong>
+          <span>A spatial, relational and temporal setting in which immersive research takes place.</span>
+        </div>
+        <div class="concept">
+          <strong>Field sites</strong>
+          <span>The different immersive locations in which data are collected during fieldwork.</span>
+        </div>
+        <div class="concept">
+          <strong>Gatekeepers</strong>
+          <span>People who can facilitate, restrict or shape a researcher's access to a field or community.</span>
+        </div>
+        <div class="concept">
+          <strong>Positionality</strong>
+          <span>The researcher's social position and how it shapes access, relationships, observation and interpretation.</span>
+        </div>
+        <div class="concept">
+          <strong>Interlocutors</strong>
+          <span>People with whom the researcher engages and learns through ethnographic research.</span>
+        </div>
+        <div class="concept">
+          <strong>Cultural literacy</strong>
+          <span>Developing an understanding of the norms, meanings and practices that organise a social setting.</span>
+        </div>
+        <div class="concept">
+          <strong>Reflexivity</strong>
+          <span>Critical examination of how the researcher's position, actions and assumptions shape the research process.</span>
+        </div>
+        <div class="concept">
+          <strong>Procedural ethics</strong>
+          <span>Formal ethical rules and approval requirements established by institutions and review committees.</span>
+        </div>
+        <div class="concept">
+          <strong>Ethics in practice</strong>
+          <span>Ethical tensions and decisions that arise unexpectedly during the conduct of research.</span>
+        </div>
+        <div class="concept">
+          <strong>Ethically important moments</strong>
+          <span>Situations in which researchers must make difficult ethical judgements in context.</span>
+        </div>
+        <div class="concept">
+          <strong>Relational ethics of care</strong>
+          <span>An approach that treats ethical responsibility as situated in relationships between researchers and others.</span>
+        </div>
+        <div class="concept">
+          <strong>Abductive research</strong>
+          <span>An iterative process in which empirical surprises interact with existing theory and generate new insights.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <div class="small-label">The takeaway</div>
+      <p>Fieldwork is not a neutral procedure for collecting information from a setting. It is an immersive and relational process in which the researcher becomes part of the world being studied. Strong fieldwork therefore combines practical preparation, openness to learning from participants, reflexive interpretation and an ongoing ethics of care. The quality of the research depends not only on what the researcher observes, but also on how they enter, inhabit and affect the field.</p>
+    </section>
+
+    <div class="source">
+      Sources: Hannah Lebovits, “Preparing for the Field: The Nuts and Bolts”; Jessica Pisano, “Ethnography”; Lauren Duquette-Rury, “Navigating Ethical Issues and Choices in the Field.”
+      <br>
+      In Jennifer Cyr and Sara Wallace Goodman (eds.), <em>Doing Good Qualitative Research</em> (Oxford University Press, 2024), Chapters 10, 20 and 27.
+    </div>
+  </main>
+</body>
+</html>
