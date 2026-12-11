@@ -3,64 +3,73 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Methods in Political Science | My Notebook</title>
   <link rel="stylesheet" href="../../style.css">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 
   <style>
     .page-intro {
-      margin: 42px 0 30px;
+      margin: 42px 0 28px;
     }
 
     .page-intro h1 {
       font-size: clamp(32px, 5vw, 44px);
     }
 
-    .page-intro > p:last-child {
+    .page-intro p {
       color: var(--muted);
       margin-top: 12px;
-      max-width: 760px;
+      max-width: 680px;
     }
 
     .course-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
+      gap: 8px;
       margin-top: 18px;
     }
 
-    .meta-tag {
-      padding: 7px 12px;
-      border-radius: 12px;
-      background: #eaf2ec;
+    .meta-pill {
+      background: #edf3ef;
       color: #587562;
+      border-radius: 20px;
+      padding: 6px 11px;
       font-size: 11px;
       font-weight: 650;
     }
 
-    .overview-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 23px 25px;
-      margin-bottom: 32px;
+    .library-note {
+      background: #e8effa;
+      border-radius: 18px;
+      padding: 21px;
+      margin-bottom: 30px;
     }
 
-    .overview-card h2 {
-      font-size: 19px;
-      margin-bottom: 10px;
-    }
-
-    .overview-card p {
-      color: var(--muted);
+    .library-note p {
+      color: #60718b;
       font-size: 13px;
-      line-height: 1.7;
-      max-width: 900px;
+      line-height: 1.65;
     }
 
-    .overview-card p + p {
-      margin-top: 10px;
+    .cheat-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 14px;
+      background: white;
+      color: #587562;
+      border: 1px solid #d5e2d8;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 750;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .cheat-link:hover {
+      transform: translateY(-2px);
+      border-color: #b8cdbd;
     }
 
     .notes-layout {
@@ -71,35 +80,29 @@
     }
 
     .notes-sidebar {
-      position: sticky;
-      top: 20px;
-      padding: 20px;
       background: white;
       border: 1px solid var(--border);
       border-radius: 20px;
+      padding: 20px;
+      position: sticky;
+      top: 20px;
     }
 
     .notes-sidebar > p {
-      margin-bottom: 12px;
-      color: var(--muted);
       font-size: 10px;
-      font-weight: 700;
+      color: var(--muted);
       letter-spacing: 1px;
-    }
-
-    .notes-sidebar nav {
-      display: grid;
-      gap: 3px;
+      font-weight: 750;
+      margin-bottom: 12px;
     }
 
     .notes-sidebar a {
       display: block;
+      color: #687382;
+      font-size: 13px;
       padding: 9px 10px;
       border-radius: 10px;
-      color: #687382;
-      font-size: 12px;
-      line-height: 1.4;
-      transition: background .2s, color .2s;
+      margin: 3px 0;
     }
 
     .notes-sidebar a:hover {
@@ -116,8 +119,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .week-heading h2 {
@@ -130,46 +133,28 @@
       white-space: nowrap;
     }
 
-    .week-description {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.65;
-      margin-bottom: 15px;
-      max-width: 850px;
-    }
-
     .reading-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 15px;
-      margin: 10px 0;
-      padding: 17px 20px;
       background: white;
       border: 1px solid var(--border);
       border-radius: 17px;
-      color: var(--text);
-      text-decoration: none;
-      transition: transform .2s, border-color .2s, box-shadow .2s;
+      padding: 17px 20px;
+      margin: 9px 0;
+      transition: transform .2s, border-color .2s;
     }
 
     .reading-card:hover {
       border-color: #cbdacf;
       transform: translateY(-2px);
-      box-shadow: 0 7px 18px rgba(30, 40, 50, .045);
-    }
-
-    .reading-card:focus-visible,
-    .notes-sidebar a:focus-visible {
-      outline: 3px solid #9ab9a3;
-      outline-offset: 3px;
     }
 
     .reading-card h3 {
-      margin-bottom: 4px;
       font-size: 14px;
+      margin-bottom: 4px;
       font-weight: 700;
-      line-height: 1.45;
     }
 
     .reading-card p {
@@ -179,45 +164,38 @@
     }
 
     .reading-arrow {
-      flex-shrink: 0;
       color: #64816e;
       font-size: 19px;
+      flex-shrink: 0;
     }
 
-    .reading-label {
-      margin: 17px 0 7px;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 750;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .optional-reading {
+    .optional-card {
       background: #fbfcfe;
       border-style: dashed;
     }
 
-    .exam-card {
-      padding: 23px;
-      background: #f0f3f8;
-      border: 1px solid #e5eaf2;
-      border-radius: 18px;
-      margin-top: 10px;
+    .optional-label {
+      display: inline-block;
+      color: #71819a;
+      background: #edf1f7;
+      border-radius: 20px;
+      padding: 3px 7px;
+      font-size: 9px;
+      font-weight: 750;
+      margin-left: 6px;
+      vertical-align: 2px;
     }
 
-    .exam-card h3 {
-      font-size: 16px;
-      margin-bottom: 7px;
-    }
-
-    .exam-card p {
+    .course-footer {
+      margin: 45px 0 60px;
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 12px;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
-    @media (max-width: 760px) {
+    @media(max-width: 750px) {
       .notes-layout {
         grid-template-columns: 1fr;
       }
@@ -227,11 +205,17 @@
       }
 
       .notes-sidebar nav {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .notes-sidebar a {
+        margin: 0;
       }
     }
 
-    @media (max-width: 480px) {
+    @media(max-width: 480px) {
       .week-heading {
         align-items: flex-start;
         flex-direction: column;
@@ -239,7 +223,7 @@
       }
 
       .reading-card {
-        padding: 15px;
+        padding: 15px 16px;
       }
     }
   </style>
@@ -251,397 +235,301 @@
       <span class="brand-icon">✳</span>
       <span>my notebook</span>
     </a>
+
     <nav class="navigation">
       <a href="../../index.html">Home</a>
-      <a class="active" href="#overview">Overview</a>
-      <a href="#weekly-topics">Weekly topics</a>
+      <a class="active" href="index.html">Course</a>
+      <a href="cheat-sheet.html">Cheat Sheet</a>
+      <a href="syllabus.html">Syllabus</a>
     </nav>
   </header>
 
   <main class="container">
 
-    <section class="page-intro" id="overview">
-      <p class="eyebrow">MY COURSES / LEIDEN UNIVERSITY</p>
-      <h1>Methods in Political Science</h1>
+    <header class="page-intro">
+      <p class="eyebrow">METHODS IN POLITICAL SCIENCE / QUALITATIVE TRACK</p>
+      <h1>Qualitative Methods</h1>
       <p>
-        Qualitative Track · Developing the tools to design, conduct and
-        critically assess qualitative research in political science.
+        A structured reading library covering the design, collection and
+        analysis of qualitative research in political science. Explore the
+        course week by week, with concise notes for every assigned reading.
       </p>
 
       <div class="course-meta">
-        <span class="meta-tag">6444QUALY</span>
-        <span class="meta-tag">5 EC</span>
-        <span class="meta-tag">Block II · 2026–2027</span>
-        <span class="meta-tag">MSc Political Science</span>
+        <span class="meta-pill">Leiden University</span>
+        <span class="meta-pill">MSc Political Science</span>
+        <span class="meta-pill">Block II · 2026–2027</span>
+        <span class="meta-pill">7 weeks</span>
       </div>
-    </section>
+    </header>
 
-    <section class="overview-card">
-      <h2>Course overview</h2>
+    <section class="library-note">
       <p>
-        This course introduces the practical foundations of qualitative
-        research methods in political science. It prepares students to
-        design and complete their Master's thesis, while developing their
-        ability to critically engage with qualitative political science
-        research.
+        <strong>Reading library</strong><br>
+        The notes are organised according to the course's weekly progression.
+        Each reading opens its own page, bringing together the overview,
+        central concepts and main arguments.
       </p>
-      <p>
-        The course primarily focuses on positivist approaches to
-        social-scientific research, while also addressing interpretivist
-        perspectives. Across the sessions, students move from formulating
-        research questions and selecting cases to tracing causal processes,
-        conducting field research, working with archives and analysing
-        textual material.
+
+      <a class="cheat-link" href="cheat-sheet.html">
+        <span>Course Cheat Sheet</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
+      <p style="margin-top:9px;">
+        A consolidated revision reference for key concepts, methodological
+        distinctions and connections across the readings.
       </p>
     </section>
 
-    <section class="section" id="weekly-topics">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">COURSE MATERIALS</p>
-          <h2>Weekly topics & readings</h2>
-        </div>
-        <span class="count">7 weeks</span>
+    <div class="notes-layout">
+
+      <aside class="notes-sidebar">
+        <p>JUMP TO WEEK</p>
+        <nav>
+          <a href="#week-1">01 · Research foundations</a>
+          <a href="#week-2">02 · Cross-case methods</a>
+          <a href="#week-3">03 · Process tracing</a>
+          <a href="#week-4">04 · Ethics & ethnography</a>
+          <a href="#week-5">05 · Interviewing</a>
+          <a href="#week-6">06 · Archival research</a>
+          <a href="#week-7">07 · Content & discourse</a>
+        </nav>
+      </aside>
+
+      <div>
+
+        <!-- WEEK 1 -->
+        <section class="week-section" id="week-1">
+          <div class="week-heading">
+            <h2>Research Foundations</h2>
+            <span class="week-label">Week 01</span>
+          </div>
+
+          <a class="reading-card" href="notes/week-01-curini-franzese-ch02.html">
+            <div>
+              <h3>From Questions to Research Projects</h3>
+              <p>McCauley & Ruggeri · 2020 · Chapter 2</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <a class="reading-card" href="notes/week-01-schwartz-shea-yanow-ch02.html">
+            <div>
+              <h3>Ways of Knowing</h3>
+              <p>Schwartz-Shea & Yanow · 2012 · Chapter 2</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <a class="reading-card" href="notes/week-01-mahoney-goertz-2006.html">
+            <div>
+              <h3>Two Cultures of Research</h3>
+              <p>Mahoney & Goertz · 2006</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <a class="reading-card" href="notes/week-01-cyr-goodman-ch04.html">
+            <div>
+              <h3>Theorisation & Causality</h3>
+              <p>Martin · 2024 · Chapter 4</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+        </section>
+
+        <!-- WEEK 2 -->
+        <section class="week-section" id="week-2">
+          <div class="week-heading">
+            <h2>Cross-Case Methods</h2>
+            <span class="week-label">Week 02</span>
+          </div>
+
+          <a class="reading-card" href="notes/week-02-przeworski-teune-ch02.html">
+            <div>
+              <h3>Comparative Research Designs</h3>
+              <p>Przeworski & Teune · 1970 · Chapter 2</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <a class="reading-card" href="notes/week-02-seawright-gerring-2008.html">
+            <div>
+              <h3>Case Selection Strategies</h3>
+              <p>Seawright & Gerring · 2008</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <a class="reading-card" href="notes/week-02-slater-ziblatt-2013.html">
+            <div>
+              <h3>Controlled Comparison</h3>
+              <p>Slater & Ziblatt · 2013</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+        </section>
+
+        <!-- WEEK 3 -->
+        <section class="week-section" id="week-3">
+          <div class="week-heading">
+            <h2>Within-Case Methods</h2>
+            <span class="week-label">Week 03</span>
+          </div>
+
+          <a class="reading-card" href="notes/week-03-beach-pedersen-ch01-02.html">
+            <div>
+              <h3>Foundations of Process Tracing</h3>
+              <p>Beach & Pedersen · Chapters 1–2</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <a class="reading-card" href="notes/week-03-collier-2011.html">
+            <div>
+              <h3>Understanding Process Tracing</h3>
+              <p>Collier · 2011</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+        </section>
+
+        <!-- WEEK 4 -->
+        <section class="week-section" id="week-4">
+          <div class="week-heading">
+            <h2>Ethics & Ethnography</h2>
+            <span class="week-label">Week 04</span>
+          </div>
+
+          <a class="reading-card" href="notes/week-04-belmont-report-1979.html">
+            <div>
+              <h3>The Belmont Report</h3>
+              <p>Ethical principles for research involving human subjects · 1979</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <a class="reading-card" href="notes/week-04-wedeen-2010.html">
+            <div>
+              <h3>Ethnography in Political Science</h3>
+              <p>Wedeen · 2010</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <a class="reading-card" href="notes/week-04-cyr-goodman-ch10-20-27.html">
+            <div>
+              <h3>Fieldwork, Ethnography & Research Ethics</h3>
+              <p>Cyr & Goodman · Chapters 10, 20 & 27</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <a class="reading-card optional-card" href="notes/week-04-emerson-fretz-shaw-2011.html">
+            <div>
+              <h3>Writing Ethnographic Fieldnotes <span class="optional-label">OPTIONAL</span></h3>
+              <p>Emerson, Fretz & Shaw · 2011</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+        </section>
+
+        <!-- WEEK 5 -->
+        <section class="week-section" id="week-5">
+          <div class="week-heading">
+            <h2>Interviewing</h2>
+            <span class="week-label">Week 05</span>
+          </div>
+
+          <a class="reading-card" href="notes/week-05-von-soest-2023.html">
+            <div>
+              <h3>Expert Interviews</h3>
+              <p>von Soest · 2023</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <a class="reading-card" href="notes/week-05-cyr-goodman-ch17-18.html">
+            <div>
+              <h3>Listening & Vulnerable Interviewees</h3>
+              <p>Cramer & Pearlman · Chapters 17 & 18</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+        </section>
+
+        <!-- WEEK 6 -->
+        <section class="week-section" id="week-6">
+          <div class="week-heading">
+            <h2>Archival Research</h2>
+            <span class="week-label">Week 06</span>
+          </div>
+
+          <a class="reading-card" href="notes/week-06-cyr-goodman-ch22.html">
+            <div>
+              <h3>Working with Historical Data</h3>
+              <p>Kim · 2024 · Chapter 22</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <a class="reading-card" href="notes/week-06-schrag-2021-ch05-09-10.html">
+            <div>
+              <h3>Historical Sources & Their Interpretation</h3>
+              <p>Schrag · 2021 · Chapters 5, 9 & 10</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <a class="reading-card" href="notes/week-06-lee-2022.html">
+            <div>
+              <h3>Using Archival Sources</h3>
+              <p>Lee · 2022</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+        </section>
+
+        <!-- WEEK 7 -->
+        <section class="week-section" id="week-7">
+          <div class="week-heading">
+            <h2>Content & Discourse Analysis</h2>
+            <span class="week-label">Week 07</span>
+          </div>
+
+          <a class="reading-card" href="notes/week-07-cyr-goodman-ch35.html">
+            <div>
+              <h3>Discourse Analysis</h3>
+              <p>Weinstein · 2024 · Chapter 35</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <a class="reading-card" href="notes/week-07-schreier-2013.html">
+            <div>
+              <h3>Qualitative Content Analysis</h3>
+              <p>Schreier · 2013</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <a class="reading-card" href="notes/week-07-gee-handford-2012.html">
+            <div>
+              <h3>Introduction to Discourse Analysis</h3>
+              <p>Gee & Handford · 2012</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+        </section>
+
+        <footer class="course-footer">
+          <strong>Methods in Political Science · Qualitative Track</strong><br>
+          Leiden University · MSc Political Science · 2026–2027
+        </footer>
+
       </div>
-
-      <div class="notes-layout">
-
-        <aside class="notes-sidebar">
-          <p>JUMP TO WEEK</p>
-          <nav>
-            <a href="#week-01">01 · Research questions</a>
-            <a href="#week-02">02 · Case selection</a>
-            <a href="#week-03">03 · Process tracing</a>
-            <a href="#week-04">04 · Ethics & ethnography</a>
-            <a href="#week-05">05 · Interviewing</a>
-            <a href="#week-06">06 · Archival research</a>
-            <a href="#week-07">07 · Content & discourse</a>
-            <a href="#exam">Final examination</a>
-          </nav>
-        </aside>
-
-        <div class="weeks-content">
-
-          <!-- WEEK 1 -->
-          <section class="week-section" id="week-01">
-            <div class="week-heading">
-              <h2>Research questions, concepts, and causal inference</h2>
-              <span class="week-label">26 October</span>
-            </div>
-
-            <p class="week-description">
-              The opening session introduces the foundations of qualitative
-              inquiry. It examines how research questions and concepts shape
-              empirical investigation, and explores the different
-              understandings of causation and explanation associated with
-              qualitative and quantitative research traditions.
-            </p>
-
-            <p class="reading-label">Required readings</p>
-
-            <a class="reading-card" href="notes/week-01-curini-franzese-ch02.html">
-              <div>
-                <h3>Curini & Franzese (2020) — The SAGE Handbook of Research Methods in Political Science and International Relations, Chapter 2</h3>
-                <p>Book chapter · Research methods</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-
-            <a class="reading-card" href="notes/week-01-schwartz-shea-yanow-ch02.html">
-              <div>
-                <h3>Schwartz-Shea & Yanow (2012) — Interpretive Research Design, Chapter 2: “Ways of Knowing”</h3>
-                <p>Book chapter · Interpretive research</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-
-            <a class="reading-card" href="notes/week-01-mahoney-goertz-2006.html">
-              <div>
-                <h3>Mahoney & Goertz (2006) — “A Tale of Two Cultures: Contrasting Quantitative and Qualitative Research”</h3>
-                <p>Political Analysis, 14(3), 227–249</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-
-            <a class="reading-card" href="notes/week-01-cyr-goodman-ch04.html">
-              <div>
-                <h3>Cyr & Goodman (2024) — Doing Good Qualitative Research, Chapter 4</h3>
-                <p>Book chapter · Research design</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-          </section>
-
-          <!-- WEEK 2 -->
-          <section class="week-section" id="week-02">
-            <div class="week-heading">
-              <h2>Cross-case methods: Case selection and comparison</h2>
-              <span class="week-label">2 November</span>
-            </div>
-
-            <p class="week-description">
-              This session explores how researchers select cases and
-              construct comparative research designs. It considers the
-              logic of comparison, different case-selection techniques,
-              and the continuing importance of controlled comparison
-              in political science.
-            </p>
-
-            <p class="reading-label">Required readings</p>
-
-            <a class="reading-card" href="notes/week-02-przeworski-teune-ch02.html">
-              <div>
-                <h3>Przeworski & Teune (1970) — The Logic of Comparative Social Inquiry, Chapter 2: “Research Designs”, pp. 31–46</h3>
-                <p>Book chapter · Comparative research design</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-
-            <a class="reading-card" href="notes/week-02-seawright-gerring-2008.html">
-              <div>
-                <h3>Seawright & Gerring (2008) — “Case Selection Techniques in Case Study Research”</h3>
-                <p>Political Research Quarterly, 61(2), 294–308</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-
-            <a class="reading-card" href="notes/week-02-slater-ziblatt-2013.html">
-              <div>
-                <h3>Slater & Ziblatt (2013) — “The Enduring Indispensability of Controlled Comparison”</h3>
-                <p>Comparative Political Studies, 46(10), 1301–1327</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-          </section>
-
-          <!-- WEEK 3 -->
-          <section class="week-section" id="week-03">
-            <div class="week-heading">
-              <h2>Within-case methods: Process tracing</h2>
-              <span class="week-label">9 November</span>
-            </div>
-
-            <p class="week-description">
-              Moving from comparisons between cases to analysis within
-              individual cases, this session introduces process tracing.
-              It focuses on reconstructing causal processes and examining
-              how empirical evidence can be used to assess competing
-              explanations of political outcomes.
-            </p>
-
-            <p class="reading-label">Required readings</p>
-
-            <a class="reading-card" href="notes/week-03-beach-pedersen-ch01-02.html">
-              <div>
-                <h3>Beach & Pedersen (2013) — Process-Tracing Methods: Foundations and Guidelines, Chapters 1–2</h3>
-                <p>Book chapters · Process-tracing foundations</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-
-            <a class="reading-card" href="notes/week-03-collier-2011.html">
-              <div>
-                <h3>Collier (2011) — “Understanding Process Tracing”</h3>
-                <p>PS: Political Science & Politics, 44(4), 823–830</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-          </section>
-
-          <!-- WEEK 4 -->
-          <section class="week-section" id="week-04">
-            <div class="week-heading">
-              <h2>Ethics of field research; ethnographic research</h2>
-              <span class="week-label">16 November</span>
-            </div>
-
-            <p class="week-description">
-              This week turns to the ethical and practical challenges of
-              conducting research in the field. It considers the principles
-              governing research with human subjects and introduces
-              ethnographic work as a means of studying political practices,
-              meanings and social contexts.
-            </p>
-
-            <p class="reading-label">Required readings</p>
-
-            <a class="reading-card" href="notes/week-04-belmont-report-1979.html">
-              <div>
-                <h3>National Commission for the Protection of Human Subjects (1979) — Ethical Principles and Guidelines for the Protection of Human Subjects of Research</h3>
-                <p>Research ethics · Belmont Report</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-
-            <a class="reading-card" href="notes/week-04-wedeen-2010.html">
-              <div>
-                <h3>Wedeen (2010) — “Reflections on Ethnographic Work in Political Science”</h3>
-                <p>Annual Review of Political Science, 13, 255–272</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-
-            <a class="reading-card" href="notes/week-04-cyr-goodman-ch10-20-27.html">
-              <div>
-                <h3>Cyr & Goodman (2024) — Doing Good Qualitative Research, Chapters 10 and 20; Chapter 27 (skim)</h3>
-                <p>Book chapters · Ethnographic research</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-
-            <p class="reading-label">Optional reading</p>
-
-            <a class="reading-card optional-reading" href="notes/week-04-emerson-fretz-shaw-2011.html">
-              <div>
-                <h3>Emerson, Fretz & Shaw (2011) — Writing Ethnographic Fieldnotes</h3>
-                <p>Optional book · Ethnographic fieldwork</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-          </section>
-
-          <!-- WEEK 5 -->
-          <section class="week-section" id="week-05">
-            <div class="week-heading">
-              <h2>Interviewing</h2>
-              <span class="week-label">23 November</span>
-            </div>
-
-            <p class="week-description">
-              This session examines interviewing as a method of qualitative
-              data collection, with particular attention to expert interviews.
-              It considers why researchers speak to experts and how interviews
-              can contribute to the investigation of political processes,
-              institutions and decision-making.
-            </p>
-
-            <p class="reading-label">Required readings</p>
-
-            <a class="reading-card" href="notes/week-05-von-soest-2023.html">
-              <div>
-                <h3>Von Soest (2023) — “Why Do We Speak to Experts? Reviving the Strength of the Expert Interview Method”</h3>
-                <p>Perspectives on Politics, 21(1), 277–287</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-
-            <a class="reading-card" href="notes/week-05-cyr-goodman-ch17-18.html">
-              <div>
-                <h3>Cyr & Goodman (2024) — Doing Good Qualitative Research, Chapters 17–18</h3>
-                <p>Book chapters · Interviewing</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-          </section>
-
-          <!-- WEEK 6 -->
-          <section class="week-section" id="week-06">
-            <div class="week-heading">
-              <h2>Archival research</h2>
-              <span class="week-label">30 November</span>
-            </div>
-
-            <p class="week-description">
-              This session explores archives as sources of empirical evidence
-              for political research. It addresses how researchers locate,
-              assess and use archival material, alongside the methodological
-              challenges involved in interpreting historical documents.
-            </p>
-
-            <p class="reading-label">Required readings</p>
-
-            <a class="reading-card" href="notes/week-06-cyr-goodman-ch22.html">
-              <div>
-                <h3>Cyr & Goodman (2024) — Doing Good Qualitative Research, Chapter 22</h3>
-                <p>Book chapter · Archival research</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-
-            <a class="reading-card" href="notes/week-06-schrag-2021-ch05-09-10.html">
-              <div>
-                <h3>Schrag (2021) — The Princeton Guide to Historical Research, Chapters 5, 9 and 10</h3>
-                <p>Book chapters · Historical research</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-
-            <a class="reading-card" href="notes/week-06-lee-2022.html">
-              <div>
-                <h3>Lee (2022) — “How (and How Not) to Use Archival Sources in Political Science”</h3>
-                <p>Archival methods · Political science</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-          </section>
-
-          <!-- WEEK 7 -->
-          <section class="week-section" id="week-07">
-            <div class="week-heading">
-              <h2>Content and discourse analysis</h2>
-              <span class="week-label">7 December</span>
-            </div>
-
-            <p class="week-description">
-              The final teaching session introduces approaches to analysing
-              textual material. It considers qualitative content analysis
-              and discourse analysis as methods for examining how meaning,
-              categories and political understandings are constructed
-              through language.
-            </p>
-
-            <p class="reading-label">Required readings</p>
-
-            <a class="reading-card" href="notes/week-07-cyr-goodman-ch35.html">
-              <div>
-                <h3>Cyr & Goodman (2024) — Doing Good Qualitative Research, Chapter 35</h3>
-                <p>Book chapter · Qualitative analysis</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-
-            <a class="reading-card" href="notes/week-07-schreier-2013.html">
-              <div>
-                <h3>Schreier (2013) — “Qualitative Content Analysis”</h3>
-                <p>In The SAGE Handbook of Qualitative Data Analysis</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-
-            <a class="reading-card" href="notes/week-07-gee-handford-2012.html">
-              <div>
-                <h3>Gee & Handford (2012) — “Introduction”</h3>
-                <p>In The Routledge Handbook of Discourse Analysis</p>
-              </div>
-              <span class="reading-arrow">↗</span>
-            </a>
-          </section>
-
-          <!-- EXAM -->
-          <section class="week-section" id="exam">
-            <div class="week-heading">
-              <h2>Final examination</h2>
-              <span class="week-label">16 December</span>
-            </div>
-
-            <div class="exam-card">
-              <h3>Course-wide assessment</h3>
-              <p>
-                The final examination covers material from all teaching
-                weeks. There is no seminar in Week 8.
-              </p>
-            </div>
-          </section>
-
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <a href="../../index.html">← Back to my notebook</a>
-      <span>METHODS IN POLITICAL SCIENCE · QUALITATIVE TRACK</span>
-    </footer>
-
+    </div>
   </main>
 </body>
 </html>
