@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Designs | My Notebook</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <style>
+    :root {
+      --ink: #303748;
+      --muted: #788092;
+      --border: #e7e9ed;
+      --green: #668b7d;
+      --green-bg: #edf4f0;
+      --blue: #7089ad;
+      --blue-bg: #eef2f8;
+      --gold: #b28a5d;
+      --gold-bg: #f8f2e9;
+      --red: #b87979;
+      --red-bg: #f8eeee;
+    }
+    .reading-header { margin:42px 0 28px; }
+    .reading-kicker,.section-kicker {
+      color:var(--blue);font-size:10px;font-weight:800;
+      letter-spacing:1.4px;text-transform:uppercase;
+    }
+    .reading-header h1 {
+      font-size:clamp(34px,5vw,46px);letter-spacing:-1.6px;
+      line-height:1.08;margin:12px 0;
+    }
+    .reading-subtitle {
+      color:var(--muted);font-size:14px;line-height:1.7;max-width:700px;
+    }
+    .reading-meta { display:flex;flex-wrap:wrap;gap:8px;margin-top:18px; }
+    .meta-pill {
+      padding:6px 11px;border-radius:20px;background:var(--blue-bg);
+      color:#647d9f;font-size:10px;font-weight:700;
+    }
+    .reading-layout {
+      display:grid;grid-template-columns:190px minmax(0,1fr);
+      gap:27px;align-items:start;
+    }
+    .reading-sidebar {
+      position:sticky;top:20px;background:white;border:1px solid var(--border);
+      border-radius:18px;padding:17px;
+    }
+    .reading-sidebar p {
+      color:var(--muted);font-size:9px;font-weight:800;
+      letter-spacing:1px;margin-bottom:10px;
+    }
+    .reading-sidebar a {
+      display:block;padding:8px 9px;margin:2px 0;border-radius:9px;
+      color:#697386;font-size:11px;line-height:1.4;
+    }
+    .reading-sidebar a:hover { background:var(--blue-bg);color:var(--blue); }
+    .reading-content { min-width:0; }
+    .content-section { margin-bottom:32px;scroll-margin-top:24px; }
+    .section-heading {
+      display:flex;justify-content:space-between;align-items:end;
+      gap:12px;margin-bottom:14px;
+    }
+    .section-heading h2 {
+      color:var(--ink);font-size:22px;letter-spacing:-.5px;margin-top:5px;
+    }
+    .section-index { color:#a1a7b2;font-size:10px;font-weight:750; }
+    .card {
+      background:white;border:1px solid var(--border);
+      border-radius:19px;padding:22px 24px;
+    }
+    .card p {
+      color:#5f6878;font-size:13px;line-height:1.8;margin-bottom:11px;
+    }
+    .card p:last-child { margin-bottom:0; }
+    .thesis-panel {
+      background:var(--ink);border-radius:20px;padding:23px 24px;
+      color:white;margin:20px 0 28px;
+    }
+    .thesis-panel .section-kicker { color:#b9c9df; }
+    .thesis-panel h2 {
+      color:white;font-size:21px;line-height:1.4;margin:9px 0;
+    }
+    .thesis-panel p { color:#d3d8e2;font-size:12px;line-height:1.75; }
+    .design-grid {
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;
+    }
+    .design-card {
+      background:white;border:1px solid var(--border);
+      border-radius:18px;overflow:hidden;
+    }
+    .design-card-head { padding:18px 19px 15px; }
+    .design-card.mssd .design-card-head { background:var(--green-bg); }
+    .design-card.mdsd .design-card-head { background:var(--blue-bg); }
+    .design-card-head span {
+      font-size:9px;font-weight:800;letter-spacing:1px;color:#7e8997;
+    }
+    .design-card-head h3 { font-size:20px;color:var(--ink);margin:7px 0 3px; }
+    .design-card-head p { font-size:11px;color:#667283;line-height:1.5; }
+    .design-card-body { padding:17px 19px 19px; }
+    .design-card-body p {
+      color:#687282;font-size:11px;line-height:1.7;margin-bottom:10px;
+    }
+    .design-card-body strong { color:var(--ink); }
+    .mini-diagram {
+      display:flex;gap:6px;align-items:center;margin:14px 0;
+    }
+    .system {
+      flex:1;text-align:center;padding:11px 5px;border-radius:10px;
+      background:#f5f7f8;border:1px solid var(--border);
+    }
+    .system b { display:block;color:var(--ink);font-size:11px; }
+    .system small { color:#87909d;font-size:9px; }
+    .system-dot { display:flex;gap:3px;justify-content:center;margin:7px 0 3px; }
+    .system-dot i { width:7px;height:7px;border-radius:50%;background:#aab5c2; }
+    .system-dot i.same { background:var(--green); }
+    .system-dot i.diff { background:var(--blue); }
+    .diagram-arrow { color:#9aa3b0;font-size:17px; }
+    .design-label {
+      display:inline-block;padding:5px 8px;border-radius:7px;
+      background:#f3f5f7;color:#788292;font-size:9px;font-weight:800;
+    }
+    .comparison-strip {
+      display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px;
+    }
+    .comparison-strip div {
+      padding:14px;border-radius:13px;background:#f6f7f8;
+    }
+    .comparison-strip strong {
+      display:block;color:var(--ink);font-size:11px;margin-bottom:5px;
+    }
+    .comparison-strip p { color:#748090;font-size:10px;line-height:1.6; }
+    .warning {
+      background:var(--red-bg);border:1px solid #efdddd;
+      border-radius:14px;padding:16px;margin-top:14px;
+    }
+    .warning h3 { color:#a46e6e;font-size:13px;margin-bottom:6px; }
+    .warning p { color:#806b6b;font-size:11px;line-height:1.7; }
+    .level-stack {
+      display:flex;flex-direction:column;gap:8px;margin-top:17px;
+    }
+    .level {
+      display:grid;grid-template-columns:120px 1fr;gap:12px;
+      align-items:center;padding:13px 15px;border:1px solid var(--border);
+      border-radius:12px;background:white;
+    }
+    .level-label {
+      color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.5px;
+    }
+    .level p { color:#687282;font-size:11px;line-height:1.6; }
+    .level strong { color:var(--ink); }
+    .variation-panel {
+      background:#f5f7f8;border:1px solid var(--border);
+      border-radius:18px;padding:20px;
+    }
+    .variation-panel > p {
+      color:#687282;font-size:12px;line-height:1.7;margin-bottom:15px;
+    }
+    .variation-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+    .variation-card {
+      background:white;border:1px solid var(--border);
+      border-radius:13px;padding:16px;
+    }
+    .variation-card h3 { color:var(--ink);font-size:12px;margin-bottom:7px; }
+    .variation-card p { color:#687282;font-size:11px;line-height:1.65; }
+    .variation-card .symbol {
+      display:block;color:var(--blue);font-size:22px;font-weight:800;margin-bottom:7px;
+    }
+    .sequence {
+      display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:17px;
+    }
+    .sequence-step {
+      padding:13px 10px;border-radius:12px;background:white;
+      border:1px solid var(--border);text-align:center;
+    }
+    .sequence-step span {
+      display:block;color:var(--gold);font-size:9px;font-weight:800;
+    }
+    .sequence-step strong {
+      display:block;color:var(--ink);font-size:11px;margin:7px 0;
+    }
+    .sequence-step small { color:#7c8795;font-size:9px;line-height:1.5; }
+    .concept-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+    .concept {
+      background:white;border:1px solid var(--border);
+      border-radius:14px;padding:15px;
+    }
+    .concept.wide { grid-column:1/-1; }
+    .concept h3 { color:var(--ink);font-size:12px;margin-bottom:6px; }
+    .concept p { color:#6b7584;font-size:10px;line-height:1.7; }
+    .takeaway {
+      background:var(--ink);border-radius:19px;padding:22px;margin:30px 0;
+    }
+    .takeaway .section-kicker { color:#b9c9df; }
+    .takeaway h2 { color:white;font-size:19px;margin:8px 0 10px; }
+    .takeaway p { color:#d3d8e2;font-size:12px;line-height:1.75; }
+    .source-footer {
+      border-top:1px solid var(--border);padding:17px 0 45px;
+      color:var(--muted);font-size:10px;line-height:1.7;
+    }
+    .source-footer a { color:var(--blue); }
+    @media(max-width:850px) {
+      .reading-layout { grid-template-columns:1fr; }
+      .reading-sidebar { position:static; }
+      .reading-sidebar nav { display:flex;flex-wrap:wrap;gap:3px; }
+      .reading-sidebar a { margin:0; }
+    }
+    @media(max-width:620px) {
+      .design-grid,.comparison-strip,.variation-grid,.concept-grid { grid-template-columns:1fr; }
+      .concept.wide { grid-column:auto; }
+      .sequence { grid-template-columns:1fr 1fr; }
+      .level { grid-template-columns:1fr;gap:5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-icon">✳</span>
+      <span>my notebook</span>
+    </a>
+    <nav class="navigation">
+      <a href="../../../index.html">Home</a>
+      <a class="active" href="../index.html">Course</a>
+      <a href="../cheat-sheet.html">Cheat Sheet</a>
+      <a href="../syllabus.html">Syllabus</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <header class="reading-header">
+      <p class="reading-kicker">WEEK 02 / CROSS-CASE METHODS</p>
+      <h1>Research Designs</h1>
+      <p class="reading-subtitle">
+        How comparative social inquiry uses variation within and
+        between systems to explain social behaviour, identify
+        systemic effects and move beyond country names as
+        unexplained categories.
+      </p>
+      <div class="reading-meta">
+        <span class="meta-pill">Adam Przeworski &amp; Henry Teune</span>
+        <span class="meta-pill">1970</span>
+        <span class="meta-pill">The Logic of Comparative Social Inquiry · Ch. 2</span>
+        <span class="meta-pill">pp. 31–46</span>
+      </div>
+    </header>
+
+    <div class="reading-layout">
+      <aside class="reading-sidebar">
+        <p>ON THIS PAGE</p>
+        <nav>
+          <a href="#overview">Overview</a>
+          <a href="#designs">Two research designs</a>
+          <a href="#levels">Levels of analysis</a>
+          <a href="#variation">Variation and comparison</a>
+          <a href="#procedure">Comparative procedure</a>
+          <a href="#concepts">Core concepts</a>
+          <a href="#takeaway">Takeaway</a>
+        </nav>
+      </aside>
+
+      <article class="reading-content">
+        <section class="content-section" id="overview">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE ARGUMENT</p>
+              <h2>Overview</h2>
+            </div>
+            <span class="section-index">01</span>
+          </div>
+          <div class="card">
+            <p>
+              Przeworski and Teune develop a framework for comparative
+              social inquiry that connects individual-level behaviour
+              with the characteristics of the social systems in which
+              it occurs. Their central concern is how researchers can
+              determine whether observed differences are attributable
+              to individual characteristics, relationships between
+              variables, or wider systemic conditions.
+            </p>
+            <p>
+              The authors argue that country and culture names should
+              not function as unexplained causal categories. Rather
+              than concluding that behaviour differs because two
+              societies are different, researchers should identify
+              the specific characteristics and relationships that
+              account for the variation.
+            </p>
+            <p>
+              They outline two broad comparative strategies:
+              Most Similar Systems Design (MSSD), which selects
+              relatively similar systems to isolate differences,
+              and Most Different Systems Design (MDSD), which begins
+              with observations across diverse systems and investigates
+              whether relationships remain consistent. Both approaches
+              depend on establishing what varies and at which level
+              of analysis.
+            </p>
+          </div>
+
+          <div class="thesis-panel">
+            <p class="section-kicker">CENTRAL PRINCIPLE</p>
+            <h2>Do not explain behaviour by naming the system. Explain which characteristics of the system matter, and how.</h2>
+            <p>
+              Comparative research should replace system labels
+              with explanatory variables wherever possible.
+              The analytical question is not simply whether
+              countries differ, but whether their characteristics
+              alter the relationships that explain social behaviour.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="designs">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">COMPARATIVE STRATEGIES</p>
+              <h2>Two research designs</h2>
+            </div>
+            <span class="section-index">02</span>
+          </div>
+
+          <div class="design-grid">
+            <div class="design-card mssd">
+              <div class="design-card-head">
+                <span>DESIGN A</span>
+                <h3>MSSD</h3>
+                <p>Most Similar Systems Design</p>
+              </div>
+              <div class="design-card-body">
+                <div class="mini-diagram">
+                  <div class="system">
+                    <b>System A</b>
+                    <div class="system-dot">
+                      <i class="same"></i><i class="same"></i><i class="same"></i><i class="diff"></i>
+                    </div>
+                    <small>Shared background</small>
+                  </div>
+                  <div class="diagram-arrow">↔</div>
+                  <div class="system">
+                    <b>System B</b>
+                    <div class="system-dot">
+                      <i class="same"></i><i class="same"></i><i class="same"></i><i></i>
+                    </div>
+                    <small>Different factor</small>
+                  </div>
+                </div>
+                <span class="design-label">CONTROL THROUGH SIMILARITY</span>
+                <p style="margin-top:11px;">
+                  Select systems that share as many relevant
+                  characteristics as possible. Shared features
+                  function as controlled background conditions,
+                  while remaining differences are examined as
+                  possible explanations for variation in the
+                  dependent phenomenon.
+                </p>
+                <p>
+                  <strong>Logic:</strong> If similar systems differ
+                  in an outcome, examine the characteristics on
+                  which they differ.
+                </p>
+                <p>
+                  <strong>Limitation:</strong> Overdetermination
+                  occurs when several remaining differences could
+                  account for the observed outcome. Similarity
+                  does not automatically isolate a single cause.
+                </p>
+              </div>
+            </div>
+
+            <div class="design-card mdsd">
+              <div class="design-card-head">
+                <span>DESIGN B</span>
+                <h3>MDSD</h3>
+                <p>Most Different Systems Design</p>
+              </div>
+              <div class="design-card-body">
+                <div class="mini-diagram">
+                  <div class="system">
+                    <b>System A</b>
+                    <div class="system-dot">
+                      <i class="diff"></i><i></i><i class="diff"></i><i></i>
+                    </div>
+                    <small>Different context</small>
+                  </div>
+                  <div class="diagram-arrow">↔</div>
+                  <div class="system">
+                    <b>System B</b>
+                    <div class="system-dot">
+                      <i></i><i class="diff"></i><i></i><i class="diff"></i>
+                    </div>
+                    <small>Different context</small>
+                  </div>
+                </div>
+                <span class="design-label">TEST THROUGH DIVERSITY</span>
+                <p style="margin-top:11px;">
+                  Begin with observations across highly
+                  heterogeneous systems. The initial focus is
+                  on whether relationships between variables
+                  hold across different settings. Systemic
+                  factors become analytically important when
+                  those relationships vary between systems.
+                </p>
+                <p>
+                  <strong>Logic:</strong> If a relationship holds
+                  across diverse systems, it may not depend
+                  on the specific characteristics of any one
+                  system.
+                </p>
+                <p>
+                  <strong>Limitation:</strong> A relationship that
+                  appears consistent across diverse systems does
+                  not establish that every relevant systemic
+                  influence has been eliminated.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="comparison-strip">
+            <div>
+              <strong>MSSD asks:</strong>
+              <p>What explains differences between systems that are otherwise similar?</p>
+            </div>
+            <div>
+              <strong>MDSD asks:</strong>
+              <p>Which relationships persist across systems that are otherwise different?</p>
+            </div>
+          </div>
+
+          <div class="warning">
+            <h3>A key caution about MSSD</h3>
+            <p>
+              Selecting similar cases is not equivalent to controlling
+              every relevant factor. If the remaining differences
+              outnumber the observed outcome differences, several
+              competing explanations remain possible. This is the
+              problem of overdetermination.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="levels">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">WHERE EXPLANATIONS OPERATE</p>
+              <h2>Levels of analysis</h2>
+            </div>
+            <span class="section-index">03</span>
+          </div>
+          <div class="card">
+            <p>
+              Comparative research can operate at multiple levels.
+              Researchers must distinguish characteristics of
+              individuals and groups from characteristics attributed
+              to entire social systems. A country name can conceal
+              differences at several levels, so the level of analysis
+              should be determined by the empirical relationship
+              being investigated rather than assumed in advance.
+            </p>
+            <div class="level-stack">
+              <div class="level">
+                <span class="level-label">INDIVIDUAL</span>
+                <p><strong>People and their behaviour.</strong> Individual attitudes, decisions, experiences and actions.</p>
+              </div>
+              <div class="level">
+                <span class="level-label">GROUP / COMMUNITY</span>
+                <p><strong>Collective units.</strong> Organisations, communities, social groups and local settings.</p>
+              </div>
+              <div class="level">
+                <span class="level-label">REGIONAL</span>
+                <p><strong>Subnational contexts.</strong> Regional institutions, economies and political environments.</p>
+              </div>
+              <div class="level">
+                <span class="level-label">SYSTEMIC</span>
+                <p><strong>Characteristics of social systems.</strong> Regime type, economic development, institutional arrangements and culture.</p>
+              </div>
+            </div>
+            <p style="margin-top:15px;">
+              The distinction matters because a systemic characteristic
+              should not automatically be used to explain individual
+              behaviour. Researchers need to establish how the
+              system-level condition relates to the observations
+              and relationships under investigation.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="variation">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE LOGIC OF COMPARISON</p>
+              <h2>Variation within and between systems</h2>
+            </div>
+            <span class="section-index">04</span>
+          </div>
+          <div class="variation-panel">
+            <p>
+              Before comparing explanations across systems, researchers
+              must establish whether the phenomenon itself varies
+              between them. The authors distinguish variation in
+              distributions from variation in relationships.
+            </p>
+            <div class="variation-grid">
+              <div class="variation-card">
+                <span class="symbol">Y₁ ≠ Y₂</span>
+                <h3>Univariate comparison</h3>
+                <p>
+                  Compare the distribution of a single phenomenon
+                  across systems. Do the systems actually differ
+                  in the outcome being studied? Differences in
+                  means or variances can be examined, but these
+                  do not by themselves establish different causal
+                  relationships.
+                </p>
+              </div>
+              <div class="variation-card">
+                <span class="symbol">X → Y</span>
+                <h3>Relational comparison</h3>
+                <p>
+                  Compare relationships between variables within
+                  and across systems. Systems may have different
+                  outcome distributions while sharing the same
+                  underlying relationship between explanatory
+                  and dependent variables.
+                </p>
+              </div>
+            </div>
+            <div class="warning">
+              <h3>Why this distinction matters</h3>
+              <p>
+                A difference in outcome frequency does not
+                necessarily indicate a difference in the social
+                process producing that outcome. Within-system
+                variation can be greater than between-system
+                variation, and apparently different systems
+                may exhibit similar relationships.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="procedure">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">FROM OBSERVATION TO EXPLANATION</p>
+              <h2>The comparative procedure</h2>
+            </div>
+            <span class="section-index">05</span>
+          </div>
+          <div class="card">
+            <p>
+              The authors' approach requires researchers to move
+              carefully between observations, relationships and
+              systemic explanations. A comparison should not
+              begin and end with the classification of cases.
+              It should establish what varies, identify the
+              relevant level of analysis and determine whether
+              system-level characteristics explain the observed
+              differences.
+            </p>
+            <div class="sequence">
+              <div class="sequence-step">
+                <span>STEP 01</span>
+                <strong>Identify units</strong>
+                <small>Define observations and possible levels of analysis.</small>
+              </div>
+              <div class="sequence-step">
+                <span>STEP 02</span>
+                <strong>Establish variation</strong>
+                <small>Determine whether outcomes or relationships differ.</small>
+              </div>
+              <div class="sequence-step">
+                <span>STEP 03</span>
+                <strong>Compare systems</strong>
+                <small>Use similarity or diversity to structure the comparison.</small>
+              </div>
+              <div class="sequence-step">
+                <span>STEP 04</span>
+                <strong>Explain differences</strong>
+                <small>Identify specific systemic factors and their effects.</small>
+              </div>
+            </div>
+            <p style="margin-top:17px;">
+              <strong>Concomitant variation</strong> is central to
+              this logic: researchers compare changes in systemic
+              characteristics with changes in social behaviour
+              or outcomes. The goal is to establish whether the
+              two vary together in a theoretically meaningful way.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="concepts">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CONCEPTUAL TOOLKIT</p>
+              <h2>Core concepts</h2>
+            </div>
+            <span class="section-index">06</span>
+          </div>
+          <div class="concept-grid">
+            <div class="concept">
+              <h3>Comparative research</h3>
+              <p>
+                Inquiry in which more than one level of analysis
+                is possible and units of observation can be
+                identified by proper name at each level.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Most Similar Systems Design (MSSD)</h3>
+              <p>
+                A design selecting systems with many shared
+                characteristics, treating common features as
+                background controls and remaining differences
+                as possible explanations.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Most Different Systems Design (MDSD)</h3>
+              <p>
+                A design beginning with observations across
+                heterogeneous systems and examining whether
+                relationships persist across them.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Systemic variables / factors</h3>
+              <p>
+                Macro-level characteristics attributable to
+                whole social systems, such as political regime,
+                economic development or culture.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Intrasystemic analysis</h3>
+              <p>
+                Analysis of variation and relationships among
+                variables within a single social system.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Intersystemic analysis</h3>
+              <p>
+                Analysis of variation and relationships across
+                distinct social systems.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Concomitant variation</h3>
+              <p>
+                Comparing variation in systemic characteristics
+                with variation in social behaviour or outcomes
+                to identify possible explanatory relationships.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Overdetermination</h3>
+              <p>
+                A limitation of MSSD in which several remaining
+                differences could account for the observed
+                outcome, making it difficult to isolate a
+                particular causal factor.
+              </p>
+            </div>
+            <div class="concept wide">
+              <h3>Univariate comparisons</h3>
+              <p>
+                Comparisons of single-variable distributions,
+                means or variances across systems. They establish
+                whether systems differ in a particular phenomenon
+                before researchers investigate more complex
+                relationships between variables.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="takeaway" id="takeaway">
+          <p class="section-kicker">THE CENTRAL TAKEAWAY</p>
+          <h2>Systems are not explanations. Their characteristics and relationships are.</h2>
+          <p>
+            Przeworski and Teune provide a framework for moving
+            beyond descriptive comparisons between countries.
+            MSSD uses similarity to examine remaining differences,
+            while MDSD uses diversity to investigate whether
+            relationships persist across settings. Neither
+            design removes the need for careful theoretical
+            reasoning. Researchers must establish what varies,
+            distinguish levels of analysis and identify the
+            specific systemic conditions that account for
+            observed behaviour.
+          </p>
+        </section>
+
+        <footer class="source-footer">
+          <strong>Source</strong><br>
+          Przeworski, A. &amp; Teune, H. (1970).
+          <em>The Logic of Comparative Social Inquiry</em>.
+          Chapter 2, “Research Designs”, pp. 31–46.
+          New York: Wiley.
+          <br><br>
+          <a href="../index.html">← Back to course readings</a>
+        </footer>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
