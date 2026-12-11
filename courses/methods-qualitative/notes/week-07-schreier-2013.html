@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qualitative Content Analysis | Schreier</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" href="../../../favicon.svg">
+  <style>
+    :root {
+      --page: #f4f5f2;
+      --card: #fff;
+      --ink: #252b29;
+      --muted: #737c77;
+      --line: #e6eae5;
+      --green: #668c78;
+      --green-soft: #edf4ef;
+      --blue: #718ba9;
+      --blue-soft: #eef3f8;
+      --purple: #927ca8;
+      --purple-soft: #f3eff7;
+      --amber: #b28a52;
+      --amber-soft: #f8f2e8;
+      --red: #b87570;
+      --red-soft: #f8eeee;
+    }
+
+    * { box-sizing: border-box; scroll-margin-top: 110px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+    .nav { display: flex; gap: 19px; flex-wrap: wrap; }
+    .nav a {
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav a:hover { color: var(--green); }
+
+    main {
+      max-width: 900px;
+      margin: 40px auto 80px;
+      padding: 0 24px;
+    }
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(30px, 5vw, 45px);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      margin: 0 0 12px;
+    }
+    .subtitle { color: var(--muted); font-size: 15px; margin: 0; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+    .pill {
+      background: #e9ede8;
+      color: #5d6961;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .page-nav {
+      position: sticky;
+      top: 52px;
+      z-index: 15;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 12px 15px;
+      margin: 0 0 22px;
+      box-shadow: 0 5px 18px rgba(31,45,35,.035);
+    }
+    .page-nav-label {
+      display: block;
+      color: #8a938d;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 7px;
+    }
+    .page-nav-links { display: flex; flex-wrap: wrap; gap: 7px; }
+    .page-nav a {
+      text-decoration: none;
+      color: #647269;
+      background: #f3f5f2;
+      border: 1px solid #e9ede8;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .page-nav a:hover { background: var(--green-soft); color: #476651; }
+
+    .hero {
+      background: linear-gradient(135deg, #edf4ef, #eef3f8 65%, #f5f0f7);
+      border: 1px solid #e6ebe6;
+      border-radius: 24px;
+      padding: 29px;
+      margin-bottom: 20px;
+    }
+    .hero-label, .small-label {
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .11em;
+      margin-bottom: 9px;
+    }
+    .hero h2 {
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      margin: 0 0 10px;
+      max-width: 740px;
+    }
+    .hero p { color: #59645d; font-size: 14px; margin: 0; }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin: 18px 0;
+      box-shadow: 0 5px 18px rgba(31,45,35,.025);
+    }
+    .section h2 {
+      font-size: 19px;
+      letter-spacing: -.025em;
+      margin: 0 0 12px;
+    }
+    .section h3 { font-size: 14px; margin: 19px 0 7px; }
+    p { font-size: 13.5px; color: #4e5852; margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 17px 0;
+    }
+    .principle {
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 16px;
+      background: #fafbf9;
+    }
+    .principle strong { display: block; font-size: 13px; margin-bottom: 6px; }
+    .principle p { font-size: 11.5px; margin: 0; }
+    .principle:nth-child(1) { border-top: 3px solid var(--blue); }
+    .principle:nth-child(2) { border-top: 3px solid var(--green); }
+    .principle:nth-child(3) { border-top: 3px solid var(--purple); }
+
+    .frame {
+      background: #f8f9f7;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 19px;
+      margin: 17px 0;
+    }
+    .frame-title {
+      text-align: center;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 12px;
+    }
+    .main-category {
+      background: var(--blue-soft);
+      border: 1px solid #dfe8f0;
+      border-radius: 12px;
+      padding: 13px;
+      text-align: center;
+      color: #526e8b;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .frame-branches {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 10px;
+    }
+    .subcategory {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 9px;
+      text-align: center;
+      font-size: 11px;
+      color: #58645c;
+      font-weight: 650;
+    }
+    .frame-caption {
+      text-align: center;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .rules {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .rule {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+      background: #fafbf9;
+    }
+    .rule strong { display: block; font-size: 12px; margin-bottom: 5px; }
+    .rule p { font-size: 11.5px; margin: 0; }
+    .rule.wide { grid-column: 1 / -1; }
+
+    .mix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .mix-card {
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid;
+    }
+    .mix-card strong { display: block; font-size: 13px; margin-bottom: 6px; }
+    .mix-card p { font-size: 11.5px; margin: 0; }
+    .mix-card.concept { background: var(--purple-soft); border-color: #e9e1ef; }
+    .mix-card.data { background: var(--green-soft); border-color: #dfe9e1; }
+
+    .process {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 16px;
+      counter-reset: stage;
+    }
+    .stage {
+      position: relative;
+      background: #fafbf9;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 15px 15px 47px;
+      min-height: 92px;
+      counter-increment: stage;
+    }
+    .stage::before {
+      content: counter(stage, decimal-leading-zero);
+      position: absolute;
+      left: 14px;
+      top: 15px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 850;
+    }
+    .stage strong { display: block; font-size: 12px; margin-bottom: 5px; }
+    .stage p { font-size: 11px; margin: 0; }
+
+    .pilot {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin: 15px 0;
+    }
+    .pilot-step {
+      border-radius: 13px;
+      padding: 14px;
+      background: var(--amber-soft);
+      border: 1px solid #efe4d2;
+    }
+    .pilot-step strong { display: block; font-size: 12px; margin-bottom: 5px; color: #8d7048; }
+    .pilot-step p { font-size: 11px; margin: 0; }
+
+    .quality-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .quality {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .quality.reliability { background: var(--blue-soft); border-color: #e0e9f1; }
+    .quality.validity { background: var(--green-soft); border-color: #dfe9e1; }
+    .quality h3 { margin: 0 0 7px; font-size: 13px; }
+    .quality p { font-size: 11.5px; margin: 0; }
+
+    .example {
+      background: linear-gradient(135deg, #f8f4ed, #f3eff7);
+      border: 1px solid #ebe4da;
+      border-radius: 17px;
+      padding: 19px;
+      margin-top: 16px;
+    }
+    .example h3 { margin: 0 0 8px; font-size: 14px; }
+    .example p { font-size: 12px; }
+    .example-quote {
+      background: rgba(255,255,255,.85);
+      border: 1px solid rgba(220,215,207,.8);
+      border-radius: 12px;
+      padding: 13px;
+      margin: 10px 0;
+      color: #4d594f;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .comparison-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+      background: #fafbf9;
+    }
+    .comparison-card strong { display: block; font-size: 12px; margin-bottom: 6px; }
+    .comparison-card p { font-size: 11px; margin: 0; }
+
+    .caution {
+      background: var(--red-soft);
+      border: 1px solid #f0dfdd;
+      border-radius: 13px;
+      padding: 15px 17px;
+      margin: 14px 0;
+    }
+    .caution strong { display: block; color: #875b57; font-size: 12px; margin-bottom: 5px; }
+    .caution p { color: #775f5c; font-size: 11.5px; margin: 0; }
+
+    .concept-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 22px;
+    }
+    .concept {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .concept strong { display: block; color: #3e5948; font-size: 12px; margin-bottom: 3px; }
+    .concept span { display: block; color: #69736d; font-size: 11px; line-height: 1.5; }
+
+    .takeaway {
+      background: #293a31;
+      color: #f3f6f2;
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin-top: 20px;
+    }
+    .takeaway .small-label { color: #a9c5b3; }
+    .takeaway p { color: #e2eae4; font-size: 14px; line-height: 1.65; }
+    .source-note {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    @media (max-width: 650px) {
+      main { margin-top: 28px; padding: 0 15px; }
+      .topbar-inner { padding: 12px 15px; align-items: flex-start; }
+      .nav { gap: 10px; }
+      .nav a { font-size: 11px; }
+      .section { padding: 20px; }
+      .hero { padding: 23px; }
+      .principles, .rules, .mix, .process, .pilot,
+      .quality-grid, .comparison, .concept-list { grid-template-columns: 1fr; }
+      .rule.wide { grid-column: auto; }
+      .frame-branches { grid-template-columns: 1fr; }
+      .page-nav { top: 47px; }
+      .page-nav-links { gap: 5px; }
+      .page-nav a { font-size: 9px; padding: 5px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../index.html">My Notebook</a>
+      <nav class="nav">
+        <a href="../index.html">Course</a>
+        <a href="../cheat-sheet.html">Cheat Sheet</a>
+        <a href="../syllabus.html">Syllabus</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Methods in Political Science · Week 07</div>
+    <h1>Qualitative Content Analysis</h1>
+    <p class="subtitle">Margrit Schreier · “Qualitative Content Analysis” (2013)</p>
+
+    <div class="meta">
+      <span class="pill">Qualitative data analysis</span>
+      <span class="pill">Coding frames</span>
+      <span class="pill">Systematic description</span>
+      <span class="pill">Reliability and validity</span>
+    </div>
+
+    <nav class="page-nav" aria-label="On this page">
+      <span class="page-nav-label">On this page</span>
+      <div class="page-nav-links">
+        <a href="#method">The method</a>
+        <a href="#frame">Coding frame</a>
+        <a href="#workflow">Research procedure</a>
+        <a href="#pilot">Pilot and quality</a>
+        <a href="#comparison">Other methods</a>
+        <a href="#limits">Applications and limits</a>
+        <a href="#concepts">Key concepts</a>
+      </div>
+    </nav>
+
+    <section class="hero" id="method">
+      <div class="hero-label">The central argument</div>
+      <h2>Qualitative content analysis makes large bodies of qualitative material manageable by systematically assigning meaningful segments to a carefully constructed coding frame.</h2>
+      <p>Schreier presents qualitative content analysis as a method for describing the meaning of qualitative data. Its defining instrument is the coding frame, which identifies the aspects of meaning relevant to the research question and organises them into categories. The method is characterised by three features: it reduces data, follows a systematic procedure and remains flexible enough to fit the material.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">01 · Three defining features</div>
+      <h2>Reduction, systematisation and flexibility</h2>
+
+      <div class="principles">
+        <div class="principle">
+          <strong>Data reduction</strong>
+          <p>Focuses on selected aspects of meaning that matter for the research question. Individual passages are abstracted into categories that allow comparison across the material.</p>
+        </div>
+        <div class="principle">
+          <strong>Systematic procedure</strong>
+          <p>Examines all relevant material, follows an ordered sequence of analytical steps and tests whether categories can be applied consistently.</p>
+        </div>
+        <div class="principle">
+          <strong>Methodological flexibility</strong>
+          <p>Combines prior theoretical knowledge with categories developed from the material so that the coding frame remains appropriate to the data.</p>
+        </div>
+      </div>
+
+      <p>Reduction involves a trade-off. Abstracting from concrete passages inevitably loses some of their individual detail. In return, the researcher gains a way to compare different passages and identify how they relate to one another.</p>
+
+      <h3>From particular passages to broader meaning</h3>
+      <p>Schreier illustrates this with research on spiritual experiences in wilderness settings. One participant described a sunset, another the expanse of a glacier, and another a feeling of calm in a fjord. Rather than creating separate categories for each description, the researchers grouped them under the broader category of “aesthetic experience”.</p>
+
+      <p>The point is not to erase differences, but to construct a level of abstraction that makes comparison possible while remaining connected to what participants actually expressed.</p>
+    </section>
+
+    <section class="section" id="frame">
+      <div class="small-label">02 · The analytical instrument</div>
+      <h2>The coding frame is at the heart of the method</h2>
+      <p>A coding frame organises the aspects of meaning that the researcher wants to describe. It consists of at least one main category and at least two subcategories. Main categories identify the dimensions of interest; subcategories specify the different ways those dimensions appear in the material.</p>
+
+      <div class="frame">
+        <div class="frame-title">Illustrative coding frame · Opinions about a decision</div>
+        <div class="main-category">Main category: Opinion</div>
+        <div class="frame-branches">
+          <div class="subcategory">Morally justified</div>
+          <div class="subcategory">Morally wrong</div>
+          <div class="subcategory">Unclear or undecided</div>
+        </div>
+        <div class="frame-caption">A main category structures the question. Subcategories capture the different answers found in the material.</div>
+      </div>
+
+      <p>In Schreier's example, participants were asked about the decision to discontinue the life support of Terri Schiavo. The researchers wanted to understand both participants' opinions and their reasons. These became separate main categories, with subcategories distinguishing the different opinions and arguments expressed.</p>
+
+      <h3>Requirements of a good coding frame</h3>
+      <div class="rules">
+        <div class="rule">
+          <strong>Unidimensionality</strong>
+          <p>Each main category should cover one aspect of the material only. Opinion and reasons for an opinion, for example, should not be combined into one category.</p>
+        </div>
+        <div class="rule">
+          <strong>Mutual exclusiveness</strong>
+          <p>Subcategories within a single main category should be distinct enough that a coding unit can be assigned to only one of them.</p>
+        </div>
+        <div class="rule">
+          <strong>Exhaustiveness</strong>
+          <p>All relevant aspects of the material should be covered. Residual categories can capture material that does not fit elsewhere, but should not become a substitute for adequate categories.</p>
+        </div>
+        <div class="rule">
+          <strong>Clear definitions</strong>
+          <p>Category definitions should specify what belongs in a category and how it can be distinguished from similar categories.</p>
+        </div>
+      </div>
+
+      <p>Mutual exclusiveness applies within a main category, not across the entire coding frame. The same passage can be coded once for a participant's opinion and once for their reasoning, because these are different analytical dimensions.</p>
+
+      <h3>Concept-driven and data-driven categories</h3>
+      <div class="mix">
+        <div class="mix-card concept">
+          <strong>Concept-driven</strong>
+          <p>Categories are derived from prior knowledge, such as theory, previous research, everyday knowledge, logic or an interview guide.</p>
+        </div>
+        <div class="mix-card data">
+          <strong>Data-driven</strong>
+          <p>Categories are developed through engagement with the material, capturing meanings that the researcher did not fully anticipate beforehand.</p>
+        </div>
+      </div>
+
+      <p>Schreier argues that a coding frame should combine both. A frame built entirely from prior concepts risks imposing expectations on the data and leaving relevant material unaccounted for. Data-driven categories help ensure that the frame actually describes the material being studied.</p>
+
+      <h3>Two ways of developing categories from data</h3>
+      <p><strong>Subsumption:</strong> The researcher reads one passage after another. When a relevant concept appears, it is placed under an existing subcategory if one fits. If none fits, a new subcategory is created. This continues until no additional concepts emerge.</p>
+      <p><strong>Progressive summarising:</strong> Relevant passages are paraphrased, unnecessary details are removed, and similar paraphrases are summarised into broader categories and subcategories.</p>
+    </section>
+
+    <section class="section" id="workflow">
+      <div class="small-label">03 · The research procedure</div>
+      <h2>Eight steps from research question to findings</h2>
+      <p>Qualitative content analysis follows an ordered procedure. Some steps may be repeated as the researcher refines the coding frame, but the overall sequence remains important.</p>
+
+      <div class="process">
+        <div class="stage">
+          <strong>Decide on a research question</strong>
+          <p>Specify what aspects of meaning the analysis should describe.</p>
+        </div>
+        <div class="stage">
+          <strong>Select material</strong>
+          <p>Choose material that reflects the diversity of sources and data relevant to the question.</p>
+        </div>
+        <div class="stage">
+          <strong>Build a coding frame</strong>
+          <p>Structure main categories, generate subcategories and define them.</p>
+        </div>
+        <div class="stage">
+          <strong>Segment the material</strong>
+          <p>Divide the material into meaningful units that can be coded.</p>
+        </div>
+        <div class="stage">
+          <strong>Conduct trial coding</strong>
+          <p>Apply the frame to a selected portion of the material, preferably in two rounds.</p>
+        </div>
+        <div class="stage">
+          <strong>Evaluate and modify</strong>
+          <p>Assess consistency and validity, then revise unclear or inadequate categories.</p>
+        </div>
+        <div class="stage">
+          <strong>Conduct the main analysis</strong>
+          <p>Apply the finalised coding frame to all material in the analysis.</p>
+        </div>
+        <div class="stage">
+          <strong>Present and interpret findings</strong>
+          <p>Use categories, examples and comparisons to answer the research question.</p>
+        </div>
+      </div>
+
+      <h3>Segmentation: deciding what counts as a unit</h3>
+      <p>Before coding, the material must be divided into units that can be meaningfully assigned to subcategories. The appropriate size depends on the category definitions and the research question. A unit might be a word, sentence, paragraph, thematic passage or even a whole document.</p>
+
+      <div class="comparison">
+        <div class="comparison-card">
+          <strong>Formal segmentation</strong>
+          <p>Uses the internal structure of the material, such as sentences, paragraphs or other clearly defined textual units. It is straightforward, but may not correspond to meaningful themes.</p>
+        </div>
+        <div class="comparison-card">
+          <strong>Thematic segmentation</strong>
+          <p>Divides material according to changes in topic or theme. It can better capture meaning, although the boundaries between units may be less obvious.</p>
+        </div>
+      </div>
+
+      <p>Segmentation is not a trivial technical step. The unit must be large enough to retain the meaning needed for interpretation, but sufficiently bounded to be classified consistently.</p>
+    </section>
+
+    <section class="section" id="pilot">
+      <div class="small-label">04 · Testing the coding frame</div>
+      <h2>The pilot phase protects the quality of the main analysis</h2>
+      <p>The pilot phase tests whether the coding frame works before it is applied to the full material. It involves selecting a representative portion of the data, conducting trial coding and evaluating the results.</p>
+
+      <div class="pilot">
+        <div class="pilot-step">
+          <strong>01 · Select</strong>
+          <p>Include different types of data and sources, and material likely to contain most of the categories.</p>
+        </div>
+        <div class="pilot-step">
+          <strong>02 · Trial code</strong>
+          <p>Apply the coding frame in two rounds, either with independent coders or with one coder returning to the material later.</p>
+        </div>
+        <div class="pilot-step">
+          <strong>03 · Evaluate</strong>
+          <p>Identify inconsistent classifications, overlapping categories and aspects of the material that remain poorly described.</p>
+        </div>
+      </div>
+
+      <h3>Two quality criteria</h3>
+      <div class="quality-grid">
+        <div class="quality reliability">
+          <h3>Consistency (reliability)</h3>
+          <p>Would the same material be assigned to the same categories in a second round of coding? Disagreements can reveal unclear definitions or overlapping subcategories. They may also be examined using a coefficient of agreement.</p>
+        </div>
+        <div class="quality validity">
+          <h3>Validity</h3>
+          <p>Does the coding frame adequately describe the material and the concepts in the research question? Frequent use of residual categories may indicate that important meanings are not represented by the existing categories.</p>
+        </div>
+      </div>
+
+      <p>If the pilot reveals substantial problems, the researcher should revise the coding frame and may need to conduct another trial. The main analysis should begin only when the frame is sufficiently clear and appropriate.</p>
+
+      <div class="caution">
+        <strong>A crucial rule: freeze the coding frame for the main analysis</strong>
+        <p>Once the main analysis begins, the coding frame can no longer be modified. This is why the pilot phase is essential. The researcher must establish that the categories are sufficiently reliable and valid before applying them systematically to the full material.</p>
+      </div>
+
+      <h3>Double coding in the main analysis</h3>
+      <p>Double coding does not necessarily mean coding every unit twice. The amount depends on how well the frame performed during the pilot. Schreier suggests that, if few changes were needed, double-coding approximately one-third of the material can be sufficient as a rule of thumb. Disagreements should be discussed and resolved, or referred to a third person familiar with the research where necessary.</p>
+    </section>
+
+    <section class="section" id="comparison">
+      <div class="small-label">05 · Methodological distinctions</div>
+      <h2>What qualitative content analysis is, and what it is not</h2>
+      <p>Schreier distinguishes qualitative content analysis from both quantitative content analysis and other qualitative analytical approaches. These methods share some procedures, but differ in their objectives and treatment of meaning.</p>
+
+      <div class="comparison">
+        <div class="comparison-card">
+          <strong>Quantitative content analysis</strong>
+          <p>Traditionally focuses on manifest content and coding frequencies. It is often used to test hypotheses, with coding serving as the basis for subsequent statistical analysis.</p>
+        </div>
+        <div class="comparison-card">
+          <strong>Qualitative content analysis</strong>
+          <p>Can address latent and context-dependent meaning. It aims to provide a detailed description of the material, using a coding frame that is at least partly data-driven.</p>
+        </div>
+      </div>
+
+      <p>The distinction is not absolute. Both approaches use coding frames, category definitions, segmentation and systematic procedures. Qualitative content analysis can also report frequencies or use quantitative comparisons. The difference lies primarily in the analytical purpose and the role of interpretation.</p>
+
+      <h3>Qualitative content analysis versus inductive coding</h3>
+      <p>Both involve developing categories and assigning material to them, but their procedures differ. In inductive coding, category development and application can happen together, and a passage may receive several codes. In qualitative content analysis, the coding frame is developed and tested before the main analysis, and each unit is assigned to one subcategory within each main category.</p>
+
+      <p>Qualitative content analysis also requires segmentation, trial coding and evaluation of the coding frame in terms of consistency and validity. These requirements make it more structured than open-ended inductive coding.</p>
+    </section>
+
+    <section class="section" id="limits">
+      <div class="small-label">06 · Applications and limitations</div>
+      <h2>Choosing the method according to the analytical task</h2>
+      <p>Qualitative content analysis can be applied to many kinds of material, including interviews, focus groups, newspapers, websites, magazines, blogs, letters and other verbal or visual sources. Its flexibility makes it useful across disciplines, including political science.</p>
+
+      <h3>Where it is particularly useful</h3>
+      <p>The method is well suited to research that seeks to describe recurring themes, arguments, opinions, justifications or representations across a body of material. It allows researchers to compare different sources or groups while retaining illustrative examples from the original material.</p>
+
+      <h3>Where another method may be better</h3>
+      <div class="rules">
+        <div class="rule">
+          <strong>Critical analysis of power</strong>
+          <p>Discourse analysis is more appropriate when the objective is to examine how meaning, knowledge and power are produced and contested.</p>
+        </div>
+        <div class="rule">
+          <strong>Theory building</strong>
+          <p>Grounded theory is better suited to developing explanatory theory through iterative engagement with data.</p>
+        </div>
+        <div class="rule">
+          <strong>Opening up the data</strong>
+          <p>More open-ended forms of coding are preferable when the researcher wants to explore multiple possible meanings without reducing them to a predefined frame.</p>
+        </div>
+        <div class="rule">
+          <strong>Multiplicity of meaning</strong>
+          <p>Semiotics may be more appropriate when the focus is on how different meanings coexist and relate to one another.</p>
+        </div>
+      </div>
+
+      <p>Schreier also identifies difficulties in applying the method to visual and online material. It is easier to define coding units in text than in images or hypertext structures, where meaningful units may cross documents or websites. Software can support qualitative analysis, but many available programs do not fully accommodate the particular steps of qualitative content analysis.</p>
+    </section>
+
+    <section class="section" id="concepts">
+      <div class="small-label">Core concepts</div>
+      <h2>Key terminology</h2>
+      <div class="concept-list">
+        <div class="concept">
+          <strong>Qualitative content analysis</strong>
+          <span>A method for systematically describing the meaning of qualitative data by assigning material to categories in a coding frame.</span>
+        </div>
+        <div class="concept">
+          <strong>Coding frame</strong>
+          <span>The analytical structure containing main categories and subcategories used to organise and describe the material.</span>
+        </div>
+        <div class="concept">
+          <strong>Main category</strong>
+          <span>An aspect of the material about which the researcher wants more information.</span>
+        </div>
+        <div class="concept">
+          <strong>Subcategory</strong>
+          <span>A specification of what is said or represented in the material with respect to a main category.</span>
+        </div>
+        <div class="concept">
+          <strong>Concept-driven category</strong>
+          <span>A category developed from prior knowledge, theory, previous research or an interview guide.</span>
+        </div>
+        <div class="concept">
+          <strong>Data-driven category</strong>
+          <span>A category developed through engagement with the material itself.</span>
+        </div>
+        <div class="concept">
+          <strong>Unidimensionality</strong>
+          <span>The requirement that each main category covers one analytical aspect only.</span>
+        </div>
+        <div class="concept">
+          <strong>Mutual exclusiveness</strong>
+          <span>The requirement that subcategories within one main category are distinct enough to prevent a coding unit from being assigned to more than one of them.</span>
+        </div>
+        <div class="concept">
+          <strong>Exhaustiveness</strong>
+          <span>The requirement that all relevant aspects of the material can be accounted for by the coding frame.</span>
+        </div>
+        <div class="concept">
+          <strong>Segmentation</strong>
+          <span>Dividing material into units that can be meaningfully assigned to categories.</span>
+        </div>
+        <div class="concept">
+          <strong>Trial coding</strong>
+          <span>Applying the coding frame to a portion of the material to test its quality before the main analysis.</span>
+        </div>
+        <div class="concept">
+          <strong>Consistency</strong>
+          <span>The degree to which coding units are assigned to the same categories across separate coding rounds.</span>
+        </div>
+        <div class="concept">
+          <strong>Validity</strong>
+          <span>The extent to which the coding frame adequately describes the material and concepts relevant to the research question.</span>
+        </div>
+        <div class="concept">
+          <strong>Residual category</strong>
+          <span>A category for relevant material that does not fit the more specific subcategories.</span>
+        </div>
+        <div class="concept">
+          <strong>Double coding</strong>
+          <span>Applying the coding frame to the same material in two rounds, either by separate coders or by one coder at different times.</span>
+        </div>
+        <div class="concept">
+          <strong>Data reduction</strong>
+          <span>Abstracting from individual passages to a limited set of categories that make systematic comparison possible.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <div class="small-label">The takeaway</div>
+      <p>Schreier's contribution is a disciplined procedure for turning qualitative material into a systematic description without treating meaning as reducible to word counts. The coding frame is the central instrument, and its quality depends on clear definitions, an appropriate combination of concept-driven and data-driven categories, meaningful segmentation, and successful pilot testing. The method is flexible in how categories are developed, but structured in how they are tested and applied. Its strength is not unrestricted interpretation, but a transparent and replicable way of describing patterns of meaning across qualitative data.</p>
+    </section>
+
+    <div class="source-note">
+      Source: Margrit Schreier, “Qualitative Content Analysis,” in Uwe Flick (ed.), <em>The SAGE Handbook of Qualitative Data Analysis</em> (SAGE, 2013), Chapter 12.
+    </div>
+  </main>
+</body>
+</html>
