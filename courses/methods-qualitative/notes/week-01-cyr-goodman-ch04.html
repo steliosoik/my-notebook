@@ -1,0 +1,1107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theorization and Causality | My Notebook</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+
+  <style>
+    :root {
+      --ink: #303748;
+      --muted: #788092;
+      --border: #e7e9ed;
+      --green: #668b7d;
+      --green-bg: #edf4f0;
+      --blue: #7089ad;
+      --blue-bg: #eef2f8;
+      --gold: #b28a5d;
+      --gold-bg: #f8f2e9;
+    }
+
+    .reading-header { margin: 42px 0 28px; }
+    .reading-kicker, .section-kicker {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .reading-header h1 {
+      font-size: clamp(34px, 5vw, 46px);
+      letter-spacing: -1.6px;
+      line-height: 1.08;
+      margin: 12px 0;
+    }
+
+    .reading-subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 700px;
+    }
+
+    .reading-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .meta-pill {
+      padding: 6px 11px;
+      border-radius: 20px;
+      background: var(--gold-bg);
+      color: #987448;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .reading-layout {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 27px;
+      align-items: start;
+    }
+
+    .reading-sidebar {
+      position: sticky;
+      top: 20px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 17px;
+    }
+
+    .reading-sidebar p {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .reading-sidebar a {
+      display: block;
+      padding: 8px 9px;
+      margin: 2px 0;
+      border-radius: 9px;
+      color: #697386;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .reading-sidebar a:hover {
+      background: var(--gold-bg);
+      color: var(--gold);
+    }
+
+    .reading-content { min-width: 0; }
+
+    .content-section {
+      margin-bottom: 32px;
+      scroll-margin-top: 24px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      color: var(--ink);
+      font-size: 22px;
+      letter-spacing: -.5px;
+      margin-top: 5px;
+    }
+
+    .section-index {
+      color: #a1a7b2;
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 22px 24px;
+    }
+
+    .card p {
+      color: #5f6878;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 11px;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    .thesis-panel {
+      background: var(--ink);
+      border-radius: 20px;
+      padding: 23px 24px;
+      color: white;
+      margin: 20px 0 28px;
+    }
+
+    .thesis-panel .section-kicker { color: #e0c49e; }
+    .thesis-panel h2 {
+      color: white;
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 9px 0;
+    }
+
+    .thesis-panel p {
+      color: #d3d8e2;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .three-tasks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .task-card {
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 13px;
+      padding: 15px;
+    }
+
+    .task-card span {
+      color: #e0c49e;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .task-card strong {
+      display: block;
+      color: white;
+      font-size: 13px;
+      margin: 7px 0;
+    }
+
+    .task-card small {
+      color: #d3d8e2;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .journey {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 17px;
+    }
+
+    .journey-step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .journey-marker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .journey-marker span {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .journey-marker i {
+      display: block;
+      width: 2px;
+      flex: 1;
+      min-height: 19px;
+      background: #dfeae3;
+    }
+
+    .journey-step:last-child .journey-marker i { display: none; }
+
+    .journey-content {
+      padding: 4px 0 20px;
+    }
+
+    .journey-content h3 {
+      color: var(--ink);
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .journey-content p {
+      color: #687282;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .example-panel {
+      background: #f5f7f8;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 21px;
+    }
+
+    .example-intro {
+      color: #687282;
+      font-size: 12px;
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .country-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .country-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 17px;
+    }
+
+    .country-card.denmark { border-top: 4px solid var(--green); }
+    .country-card.britain { border-top: 4px solid var(--blue); }
+
+    .country-card span {
+      color: #8992a0;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .country-card h3 {
+      color: var(--ink);
+      font-size: 17px;
+      margin: 6px 0 11px;
+    }
+
+    .country-card p {
+      color: #687282;
+      font-size: 11px;
+      line-height: 1.7;
+      margin-bottom: 9px;
+    }
+
+    .country-card p:last-child { margin-bottom: 0; }
+
+    .country-card strong { color: var(--ink); }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 65px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .timeline-year {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .timeline-item p {
+      color: #687282;
+      font-size: 11px;
+      line-height: 1.6;
+      padding-top: 3px;
+    }
+
+    .timeline-item strong { color: var(--ink); }
+
+    .mechanism-panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 21px;
+    }
+
+    .mechanism-panel > p {
+      color: #687282;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .black-box {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1fr;
+      gap: 9px;
+      align-items: stretch;
+      margin: 19px 0;
+    }
+
+    .black-box-node {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 110px;
+      padding: 13px;
+      border-radius: 13px;
+      background: var(--blue-bg);
+      border: 1px solid #dfe6f0;
+    }
+
+    .black-box-node.mechanism {
+      background: var(--green-bg);
+      border-color: #dfeae3;
+    }
+
+    .black-box-node span {
+      color: #7f8a9b;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .8px;
+    }
+
+    .black-box-node strong {
+      color: var(--ink);
+      font-size: 13px;
+      margin: 7px 0;
+    }
+
+    .black-box-node small {
+      color: #788092;
+      font-size: 9px;
+      line-height: 1.5;
+    }
+
+    .black-box-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9aa3b0;
+      font-size: 19px;
+    }
+
+    .mechanism-note {
+      background: var(--gold-bg);
+      border: 1px solid #eee3d2;
+      border-radius: 13px;
+      padding: 15px;
+    }
+
+    .mechanism-note h3 {
+      color: #947348;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .mechanism-note p {
+      color: #786e60;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .contrast-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 17px;
+    }
+
+    .contrast-card h3 {
+      color: var(--ink);
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .contrast-card p {
+      color: #687282;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .contrast-card .tag {
+      display: inline-block;
+      margin-bottom: 9px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .contrast-card.blue .tag {
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .concept {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .concept.wide { grid-column: 1 / -1; }
+
+    .concept h3 {
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .concept p {
+      color: #6b7584;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .takeaway {
+      background: var(--ink);
+      border-radius: 19px;
+      padding: 22px;
+      margin: 30px 0;
+    }
+
+    .takeaway .section-kicker { color: #e0c49e; }
+    .takeaway h2 {
+      color: white;
+      font-size: 19px;
+      margin: 8px 0 10px;
+    }
+
+    .takeaway p {
+      color: #d3d8e2;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .source-footer {
+      border-top: 1px solid var(--border);
+      padding: 17px 0 45px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .source-footer a { color: var(--gold); }
+
+    @media(max-width: 850px) {
+      .reading-layout { grid-template-columns: 1fr; }
+      .reading-sidebar { position: static; }
+      .reading-sidebar nav { display: flex; flex-wrap: wrap; gap: 3px; }
+      .reading-sidebar a { margin: 0; }
+    }
+
+    @media(max-width: 620px) {
+      .three-tasks, .country-grid, .contrast-grid,
+      .concept-grid { grid-template-columns: 1fr; }
+      .concept.wide { grid-column: auto; }
+      .black-box { grid-template-columns: 1fr; }
+      .black-box-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-icon">✳</span>
+      <span>my notebook</span>
+    </a>
+    <nav class="navigation">
+      <a href="../../../index.html">Home</a>
+      <a class="active" href="../index.html">Course</a>
+      <a href="../cheat-sheet.html">Cheat Sheet</a>
+      <a href="../syllabus.html">Syllabus</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <header class="reading-header">
+      <p class="reading-kicker">WEEK 01 / RESEARCH FOUNDATIONS</p>
+      <h1>Theorization and Causality</h1>
+      <p class="reading-subtitle">
+        How qualitative research develops theory, identifies
+        causal mechanisms and evaluates explanations by
+        listening closely to the people, texts and historical
+        processes that constitute political life.
+      </p>
+      <div class="reading-meta">
+        <span class="meta-pill">Cathie Jo Martin</span>
+        <span class="meta-pill">2024</span>
+        <span class="meta-pill">Doing Good Qualitative Research · Ch. 4</span>
+      </div>
+    </header>
+
+    <div class="reading-layout">
+
+      <aside class="reading-sidebar">
+        <p>ON THIS PAGE</p>
+        <nav>
+          <a href="#overview">Overview</a>
+          <a href="#tasks">Three tasks</a>
+          <a href="#case">Denmark and Britain</a>
+          <a href="#mechanisms">Causal mechanisms</a>
+          <a href="#induction">Inductive discovery</a>
+          <a href="#evaluation">Evaluating causality</a>
+          <a href="#concepts">Core concepts</a>
+          <a href="#takeaway">Takeaway</a>
+        </nav>
+      </aside>
+
+      <article class="reading-content">
+
+        <section class="content-section" id="overview">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE ARGUMENT</p>
+              <h2>Overview</h2>
+            </div>
+            <span class="section-index">01</span>
+          </div>
+
+          <div class="card">
+            <p>
+              Martin argues that qualitative research is not simply
+              a way of collecting detailed information about political
+              phenomena. It contributes directly to the construction
+              and evaluation of theory. By listening carefully to
+              people and texts, researchers can understand the
+              cognitive frames, motivations and perceived constraints
+              that shape political action.
+            </p>
+            <p>
+              Qualitative inquiry performs three connected tasks:
+              defining research questions and developing theory,
+              identifying causal mechanisms and proposing hypotheses,
+              and evaluating whether proposed causal factors operate
+              as expected. Its distinctive contribution is the ability
+              to examine how and why a causal relationship works
+              within a particular context.
+            </p>
+            <p>
+              Martin illustrates this through the historical development
+              of education systems in Denmark and Britain. Her analysis
+              suggests that cultural assumptions about society,
+              citizenship and education shaped political interests
+              and institutional choices, complementing explanations
+              based on state-building, industrialisation and church-state
+              conflict.
+            </p>
+          </div>
+
+          <div class="thesis-panel">
+            <p class="section-kicker">CENTRAL CLAIM</p>
+            <h2>Qualitative research opens the black box between cause and effect.</h2>
+            <p>
+              Rather than stopping at the observation that two
+              variables are associated, qualitative research investigates
+              the processes, interpretations and contextual conditions
+              through which one factor produces an outcome.
+            </p>
+            <div class="three-tasks">
+              <div class="task-card">
+                <span>01</span>
+                <strong>Develop theory</strong>
+                <small>Discover questions, concepts and explanations through empirical engagement.</small>
+              </div>
+              <div class="task-card">
+                <span>02</span>
+                <strong>Identify mechanisms</strong>
+                <small>Specify how a proposed cause produces its effects.</small>
+              </div>
+              <div class="task-card">
+                <span>03</span>
+                <strong>Evaluate explanations</strong>
+                <small>Assess whether causal factors operate as theorised.</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="tasks">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE RESEARCH PROCESS</p>
+              <h2>Three tasks of qualitative research</h2>
+            </div>
+            <span class="section-index">02</span>
+          </div>
+
+          <div class="card">
+            <p>
+              These tasks are analytically distinct but connected.
+              Research does not necessarily move through them in
+              a rigid sequence. Empirical discoveries can reshape
+              a research question, while the evaluation of a
+              mechanism can lead to theoretical revision.
+            </p>
+
+            <div class="journey">
+              <div class="journey-step">
+                <div class="journey-marker">
+                  <span>1</span><i></i>
+                </div>
+                <div class="journey-content">
+                  <h3>Defining research questions and developing theory</h3>
+                  <p>
+                    Researchers engage with sources to identify
+                    overlooked factors, challenge existing explanations
+                    and refine the questions they ask. Empirical
+                    material can reveal that established theoretical
+                    frameworks miss important dimensions of political
+                    behaviour.
+                  </p>
+                </div>
+              </div>
+
+              <div class="journey-step">
+                <div class="journey-marker">
+                  <span>2</span><i></i>
+                </div>
+                <div class="journey-content">
+                  <h3>Identifying causal mechanisms and proposing hypotheses</h3>
+                  <p>
+                    Researchers move beyond identifying relationships
+                    between variables to specify the processes that
+                    connect them. They formulate hypotheses that
+                    translate theoretical expectations into observable
+                    and falsifiable claims.
+                  </p>
+                </div>
+              </div>
+
+              <div class="journey-step">
+                <div class="journey-marker">
+                  <span>3</span><i></i>
+                </div>
+                <div class="journey-content">
+                  <h3>Evaluating causal explanations</h3>
+                  <p>
+                    Researchers examine empirical evidence to determine
+                    whether proposed mechanisms actually operate,
+                    whether they operate as expected and whether
+                    contextual conditions alter their effects.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="case">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">RUNNING EMPIRICAL EXAMPLE</p>
+              <h2>Why did Denmark and Britain develop different education systems?</h2>
+            </div>
+            <span class="section-index">03</span>
+          </div>
+
+          <div class="example-panel">
+            <p class="example-intro">
+              Martin investigates the historical development of
+              education in two countries that followed different
+              trajectories. Existing explanations emphasised
+              state-building, industrialisation and church-state
+              conflict. Martin explores whether cultural assumptions
+              also shaped the goals of reform and the interests of
+              political actors.
+            </p>
+
+            <div class="country-grid">
+              <div class="country-card denmark">
+                <span>AGRICULTURAL / PERIPHERAL EUROPE</span>
+                <h3>Denmark</h3>
+                <p>
+                  <strong>1814:</strong> Established one of the
+                  world's earliest mass public education systems.
+                </p>
+                <p>
+                  <strong>1892 and 1903:</strong> Expanded vocational
+                  education for workers as part of secondary
+                  education reform.
+                </p>
+                <p>
+                  <strong>Cultural emphasis:</strong> Education
+                  as collective society-building and preparation
+                  for productive participation.
+                </p>
+              </div>
+
+              <div class="country-card britain">
+                <span>INDUSTRIAL / EUROPEAN POWER</span>
+                <h3>Britain</h3>
+                <p>
+                  <strong>1870:</strong> Established a public
+                  primary education system after a period in
+                  which schooling was largely left to church societies.
+                </p>
+                <p>
+                  <strong>1902:</strong> Secondary education
+                  remained focused on humanistic studies for elites.
+                </p>
+                <p>
+                  <strong>Cultural emphasis:</strong> Education
+                  as individual self-development and cultivation.
+                </p>
+              </div>
+            </div>
+
+            <div class="logic-explainer" style="margin-top:16px;">
+              <h3>What Martin adds</h3>
+              <p>
+                The contrast cannot be understood simply by looking
+                at economic structure or institutional arrangements.
+                Martin investigates how different cultural understandings
+                of education, social responsibility and the role of
+                the state shaped the ideas and interests behind reform.
+                Cultural assumptions become part of the causal
+                explanation rather than merely background context.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="mechanisms">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">FROM ASSOCIATION TO EXPLANATION</p>
+              <h2>What is a causal mechanism?</h2>
+            </div>
+            <span class="section-index">04</span>
+          </div>
+
+          <div class="mechanism-panel">
+            <p>
+              A causal mechanism explains how a factor produces
+              an effect. If a hypothesis proposes that A causes B,
+              the mechanism specifies the process through which
+              that relationship occurs. It is the explanatory
+              content inside what would otherwise remain a
+              black box.
+            </p>
+
+            <div class="black-box">
+              <div class="black-box-node">
+                <span>CAUSE</span>
+                <strong>Factor A</strong>
+                <small>A proposed explanatory condition</small>
+              </div>
+              <div class="black-box-arrow">→</div>
+              <div class="black-box-node mechanism">
+                <span>MECHANISM</span>
+                <strong>How does it work?</strong>
+                <small>Actors, processes, motivations and interactions</small>
+              </div>
+            </div>
+
+            <div class="black-box">
+              <div class="black-box-node mechanism">
+                <span>MECHANISM</span>
+                <strong>Process unfolds</strong>
+                <small>Observable actions and intermediate developments</small>
+              </div>
+              <div class="black-box-arrow">→</div>
+              <div class="black-box-node">
+                <span>OUTCOME</span>
+                <strong>Phenomenon B</strong>
+                <small>The effect to be explained</small>
+              </div>
+            </div>
+
+            <div class="mechanism-note">
+              <h3>Example: institutional conversion</h3>
+              <p>
+                Kathleen Thelen's account of institutional conversion
+                illustrates how institutions can change incrementally.
+                Existing programmes may remain formally intact while
+                competing factions gain control over them and repurpose
+                them for new ends. The mechanism explains how
+                institutional change can occur without an obvious
+                formal replacement of the institution.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="induction">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THEORY DEVELOPMENT</p>
+              <h2>Inductive discovery and contextual immersion</h2>
+            </div>
+            <span class="section-index">05</span>
+          </div>
+
+          <div class="card">
+            <p>
+              Qualitative researchers should not impose a complete
+              theoretical explanation onto empirical material before
+              understanding the context. Martin emphasises active
+              listening and close engagement with sources, allowing
+              unexpected findings to reshape the initial research
+              question and theoretical assumptions.
+            </p>
+            <p>
+              Robert Bates's idea of <strong>“soak and poke”</strong>
+              captures this form of inductive discovery. Through
+              contextual immersion, researchers learn how actors
+              understand their circumstances and may uncover
+              explanations that were not anticipated by existing
+              theories.
+            </p>
+            <p>
+              In Martin's own research, historical fiction writers
+              served as sources for understanding cultural assumptions
+              about education. She examined novels, archival letters
+              and literary material, alongside computational
+              linguistics, to investigate how education and society
+              were represented.
+            </p>
+          </div>
+
+          <div class="contrast-grid" style="margin-top:12px;">
+            <div class="contrast-card">
+              <span class="tag">INDUCTIVE DISCOVERY</span>
+              <h3>Let empirical encounters challenge expectations</h3>
+              <p>
+                Begin with open questions and engage closely with
+                sources. Unexpected observations can reveal omitted
+                variables, new concepts or alternative explanations.
+              </p>
+            </div>
+            <div class="contrast-card blue">
+              <span class="tag">THEORETICAL DISCIPLINE</span>
+              <h3>Turn discoveries into testable claims</h3>
+              <p>
+                Empirical insights must be developed into coherent
+                theoretical arguments and hypotheses that can be
+                evaluated against evidence.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="evaluation">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CAUSAL ASSESSMENT</p>
+              <h2>From hypotheses to evidence</h2>
+            </div>
+            <span class="section-index">06</span>
+          </div>
+
+          <div class="card">
+            <p>
+              Qualitative research does not stop once a plausible
+              mechanism has been identified. Researchers must
+              evaluate whether the proposed causal process actually
+              occurred and whether the evidence supports the
+              theoretical expectations.
+            </p>
+            <p>
+              Martin highlights the importance of within-case
+              analysis and process tracing. By examining sequences,
+              actors and developments over time, researchers can
+              assess how particular factors contributed to an
+              outcome and distinguish genuine causal processes
+              from misleading associations.
+            </p>
+            <p>
+              Causal explanations must also account for
+              <strong>context conditionality</strong>. A factor
+              may not produce the same effect in every setting.
+              Background conditions can enable, constrain or
+              transform the mechanism through which a cause
+              operates.
+            </p>
+          </div>
+
+          <div class="contrast-grid" style="margin-top:12px;">
+            <div class="contrast-card">
+              <span class="tag">WITHIN-CASE ANALYSIS</span>
+              <h3>Examine the process</h3>
+              <p>
+                Trace how events, decisions and interactions
+                unfold inside a case. Look for evidence that
+                the proposed causal mechanism operated.
+              </p>
+            </div>
+            <div class="contrast-card blue">
+              <span class="tag">CONTEXT CONDITIONALITY</span>
+              <h3>Examine the conditions</h3>
+              <p>
+                Identify the contextual factors that shape
+                whether and how a causal mechanism produces
+                its expected outcome.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="concepts">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CONCEPTUAL TOOLKIT</p>
+              <h2>Core concepts</h2>
+            </div>
+            <span class="section-index">07</span>
+          </div>
+
+          <div class="concept-grid">
+
+            <div class="concept">
+              <h3>Theory</h3>
+              <p>
+                A mental construct that orders phenomena or inquiry.
+                It can take the form of a classificatory schema or
+                an analytical argument about causal relationships.
+              </p>
+            </div>
+
+            <div class="concept">
+              <h3>Hypothesis</h3>
+              <p>
+                A prediction derived from theory that links concepts
+                or variables to observable empirical phenomena.
+                Hypotheses should be open to evaluation and falsification.
+              </p>
+            </div>
+
+            <div class="concept">
+              <h3>Causal mechanism</h3>
+              <p>
+                An account of how a factor produces an effect.
+                It specifies the processes connecting a proposed
+                cause to an outcome.
+              </p>
+            </div>
+
+            <div class="concept">
+              <h3>Inductive research</h3>
+              <p>
+                An approach that develops theoretical insights
+                through close engagement with empirical material
+                and openness to unexpected findings.
+              </p>
+            </div>
+
+            <div class="concept">
+              <h3>Context conditionality</h3>
+              <p>
+                The idea that contextual factors mediate, enable
+                or constrain the mechanisms through which causal
+                factors produce outcomes.
+              </p>
+            </div>
+
+            <div class="concept">
+              <h3>Process tracing</h3>
+              <p>
+                A within-case method that examines sequences and
+                evidence to assess how causal factors contribute
+                to subsequent events and outcomes.
+              </p>
+            </div>
+
+            <div class="concept wide">
+              <h3>Bayesian inference</h3>
+              <p>
+                A logic of inference in which researchers update
+                the plausibility of hypotheses in light of evidence,
+                taking account of prior expectations and the
+                diagnostic value of observations. The chapter
+                situates causal evaluation within a broader
+                concern for testing explanations against evidence.
+              </p>
+            </div>
+
+            <div class="concept wide">
+              <h3>Multimethod research design</h3>
+              <p>
+                An integrated strategy that combines different
+                forms of evidence and analysis. For example,
+                computational text analysis can identify broader
+                patterns while close reading and within-case
+                analysis investigate their meaning and causal
+                significance.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="takeaway" id="takeaway">
+          <p class="section-kicker">THE CENTRAL TAKEAWAY</p>
+          <h2>Qualitative research is not just about observing what happened. It is about explaining how and why it happened.</h2>
+          <p>
+            Martin's contribution is to position qualitative inquiry
+            at the centre of theory development and causal analysis.
+            Through listening, contextual immersion and systematic
+            evaluation, researchers can uncover mechanisms that
+            remain hidden in broader correlations. Strong causal
+            explanations must identify not only the factors involved,
+            but also the processes and conditions through which
+            those factors produce particular outcomes.
+          </p>
+        </section>
+
+        <footer class="source-footer">
+          <strong>Source</strong><br>
+          Martin, C. J. (2024). “Theorization and Causality.”
+          In J. Cyr & S. W. Goodman (eds.),
+          <em>Doing Good Qualitative Research</em>, Chapter 4.
+          Oxford University Press.
+          <br><br>
+          <a href="../index.html">← Back to course readings</a>
+        </footer>
+
+      </article>
+    </div>
+  </main>
+</body>
+</html>
