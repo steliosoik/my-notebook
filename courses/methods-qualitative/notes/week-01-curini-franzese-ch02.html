@@ -1,0 +1,1274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From Questions to Research Projects | My Notebook</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+
+  <style>
+    :root {
+      --rq-ink: #293a32;
+      --rq-muted: #78847d;
+      --rq-green: #63836e;
+      --rq-green-light: #edf4ef;
+      --rq-green-line: #dce8df;
+      --rq-blue: #647d9d;
+      --rq-blue-light: #eef2f8;
+      --rq-amber: #a17d4c;
+      --rq-amber-light: #f7f1e7;
+      --rq-purple: #80739d;
+      --rq-purple-light: #f1eef7;
+      --rq-border: #e7ebe7;
+    }
+
+    .reading-header {
+      margin: 42px 0 28px;
+    }
+
+    .reading-kicker,
+    .section-kicker {
+      color: var(--rq-green);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .reading-header h1 {
+      font-size: clamp(32px, 5vw, 45px);
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin: 12px 0;
+      max-width: 760px;
+    }
+
+    .reading-subtitle {
+      color: var(--rq-muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 690px;
+    }
+
+    .reading-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .meta-pill {
+      padding: 6px 11px;
+      border-radius: 20px;
+      background: var(--rq-green-light);
+      color: #587562;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .reading-layout {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 27px;
+      align-items: start;
+    }
+
+    .reading-sidebar {
+      position: sticky;
+      top: 20px;
+      background: white;
+      border: 1px solid var(--rq-border);
+      border-radius: 18px;
+      padding: 17px;
+    }
+
+    .reading-sidebar p {
+      color: var(--rq-muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .reading-sidebar a {
+      display: block;
+      padding: 8px 9px;
+      margin: 2px 0;
+      border-radius: 9px;
+      color: #68766e;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .reading-sidebar a:hover {
+      background: var(--rq-green-light);
+      color: var(--rq-green);
+    }
+
+    .reading-content {
+      min-width: 0;
+    }
+
+    .content-section {
+      margin-bottom: 32px;
+      scroll-margin-top: 24px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      color: var(--rq-ink);
+      font-size: 22px;
+      letter-spacing: -.5px;
+      margin-top: 5px;
+    }
+
+    .section-index {
+      color: #a1aaa3;
+      font-size: 10px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .overview-card {
+      background: white;
+      border: 1px solid var(--rq-border);
+      border-radius: 19px;
+      padding: 22px 24px;
+    }
+
+    .overview-card p {
+      color: #59665e;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 11px;
+    }
+
+    .overview-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .central-question {
+      background: var(--rq-ink);
+      border-radius: 20px;
+      padding: 23px 25px;
+      margin: 20px 0 28px;
+      color: white;
+    }
+
+    .central-question .section-kicker {
+      color: #b8d0bf;
+    }
+
+    .central-question h2 {
+      color: white;
+      font-size: 21px;
+      letter-spacing: -.5px;
+      line-height: 1.4;
+      margin: 10px 0;
+      max-width: 650px;
+    }
+
+    .central-question p {
+      color: #d0dcd3;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 17px;
+    }
+
+    .workflow-step {
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 100px;
+    }
+
+    .workflow-step span {
+      display: block;
+      color: #b8d0bf;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      margin-bottom: 8px;
+    }
+
+    .workflow-step strong {
+      display: block;
+      color: white;
+      font-size: 12px;
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+
+    .workflow-step small {
+      display: block;
+      color: #c5d2c9;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .pillar-intro {
+      color: var(--rq-muted);
+      font-size: 12px;
+      line-height: 1.7;
+      margin: -4px 0 15px;
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .pillar-card {
+      background: white;
+      border: 1px solid var(--rq-border);
+      border-radius: 16px;
+      padding: 17px;
+    }
+
+    .pillar-card .number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 25px;
+      height: 25px;
+      border-radius: 8px;
+      background: var(--rq-green-light);
+      color: var(--rq-green);
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 11px;
+    }
+
+    .pillar-card h3 {
+      color: var(--rq-ink);
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .pillar-card p {
+      color: #657168;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .pillar-card .prompt {
+      border-top: 1px solid var(--rq-border);
+      margin-top: 11px;
+      padding-top: 10px;
+      color: var(--rq-green);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .pillar-card.passion {
+      grid-column: 1 / -1;
+      background: var(--rq-amber-light);
+      border-color: #eee3d2;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .pillar-card.passion .number {
+      background: #efe1ca;
+      color: var(--rq-amber);
+    }
+
+    .pillar-card.passion .prompt {
+      color: var(--rq-amber);
+      border-color: #e9dcc8;
+    }
+
+    .literature-panel {
+      background: var(--rq-blue-light);
+      border: 1px solid #dfe7f1;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .literature-panel h3 {
+      color: #435c7b;
+      font-size: 15px;
+      margin-bottom: 7px;
+    }
+
+    .literature-panel > p {
+      color: #65758b;
+      font-size: 11px;
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    .literature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .literature-card {
+      background: white;
+      border-radius: 13px;
+      padding: 15px;
+    }
+
+    .literature-card span {
+      color: var(--rq-blue);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .literature-card h4 {
+      color: #354c67;
+      font-size: 13px;
+      margin: 7px 0;
+    }
+
+    .literature-card p {
+      color: #6b7889;
+      font-size: 10px;
+      line-height: 1.65;
+    }
+
+    .literature-bottom {
+      color: #536b87;
+      font-size: 10px;
+      line-height: 1.65;
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid #d9e3ef;
+    }
+
+    .abstraction-panel {
+      background: white;
+      border: 1px solid var(--rq-border);
+      border-radius: 19px;
+      padding: 21px;
+    }
+
+    .abstraction-panel > p {
+      color: #68746d;
+      font-size: 12px;
+      line-height: 1.7;
+      margin-bottom: 17px;
+    }
+
+    .ladder {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-width: 590px;
+      margin: 0 auto;
+    }
+
+    .ladder-step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 11px;
+      align-items: center;
+      border-radius: 11px;
+      padding: 12px 14px;
+      border: 1px solid var(--rq-border);
+    }
+
+    .ladder-step:nth-child(1) {
+      width: 100%;
+      background: #f1f5f2;
+      border-color: #dce8df;
+    }
+
+    .ladder-step:nth-child(2) {
+      width: 92%;
+      background: #f4f6f4;
+      margin-left: 4%;
+    }
+
+    .ladder-step:nth-child(3) {
+      width: 84%;
+      background: #f7f7f4;
+      margin-left: 8%;
+    }
+
+    .ladder-step:nth-child(4) {
+      width: 76%;
+      background: #faf6ef;
+      border-color: #eee4d4;
+      margin-left: 12%;
+    }
+
+    .ladder-step:nth-child(5) {
+      width: 68%;
+      background: var(--rq-amber-light);
+      border-color: #eee3d2;
+      margin-left: 16%;
+    }
+
+    .ladder-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 29px;
+      height: 29px;
+      border-radius: 9px;
+      background: white;
+      color: var(--rq-green);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .ladder-step:nth-child(4) .ladder-number,
+    .ladder-step:nth-child(5) .ladder-number {
+      color: var(--rq-amber);
+    }
+
+    .ladder-step strong {
+      display: block;
+      color: var(--rq-ink);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    .ladder-step small {
+      color: #77827a;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .ladder-direction {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 0 0;
+      color: var(--rq-muted);
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+
+    .tradeoff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .tradeoff-card {
+      border-radius: 13px;
+      padding: 14px;
+      background: var(--rq-green-light);
+    }
+
+    .tradeoff-card:last-child {
+      background: var(--rq-amber-light);
+    }
+
+    .tradeoff-card h4 {
+      font-size: 12px;
+      color: var(--rq-ink);
+      margin-bottom: 5px;
+    }
+
+    .tradeoff-card p {
+      color: #69756e;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .concept-card {
+      background: white;
+      border: 1px solid var(--rq-border);
+      border-radius: 13px;
+      padding: 14px;
+    }
+
+    .concept-card h3 {
+      color: var(--rq-ink);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .concept-card p {
+      color: #68746d;
+      font-size: 10px;
+      line-height: 1.65;
+    }
+
+    .concept-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .question-types {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .question-type {
+      background: white;
+      border: 1px solid var(--rq-border);
+      border-radius: 13px;
+      padding: 14px;
+    }
+
+    .question-type span {
+      display: block;
+      color: var(--rq-purple);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .6px;
+      margin-bottom: 7px;
+    }
+
+    .question-type h3 {
+      color: var(--rq-ink);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .question-type p {
+      color: #6b766e;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .research-test {
+      background: var(--rq-purple-light);
+      border: 1px solid #e5dfef;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .research-test h3 {
+      color: #625579;
+      font-size: 15px;
+      margin-bottom: 7px;
+    }
+
+    .research-test p {
+      color: #716781;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .test-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .test-item {
+      display: flex;
+      gap: 9px;
+      align-items: start;
+      background: white;
+      border-radius: 11px;
+      padding: 11px;
+    }
+
+    .test-item span {
+      color: var(--rq-purple);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .test-item p {
+      color: #615a70;
+      font-size: 10px;
+      line-height: 1.55;
+    }
+
+    .takeaway {
+      background: var(--rq-ink);
+      border-radius: 19px;
+      padding: 22px;
+      margin: 30px 0;
+    }
+
+    .takeaway .section-kicker {
+      color: #b8d0bf;
+    }
+
+    .takeaway h2 {
+      color: white;
+      font-size: 19px;
+      margin: 8px 0 10px;
+    }
+
+    .takeaway p {
+      color: #d0dcd3;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .takeaway strong {
+      color: white;
+    }
+
+    .source-footer {
+      border-top: 1px solid var(--rq-border);
+      padding: 17px 0 45px;
+      color: var(--rq-muted);
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .source-footer a {
+      color: var(--rq-green);
+    }
+
+    @media(max-width: 850px) {
+      .reading-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .reading-sidebar {
+        position: static;
+      }
+
+      .reading-sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+      }
+
+      .reading-sidebar a {
+        margin: 0;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .pillar-grid,
+      .literature-grid,
+      .tradeoff-grid,
+      .concept-grid,
+      .test-list {
+        grid-template-columns: 1fr;
+      }
+
+      .pillar-card.passion,
+      .concept-card.wide {
+        grid-column: auto;
+      }
+
+      .workflow {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .question-types {
+        grid-template-columns: 1fr;
+      }
+
+      .ladder-step:nth-child(2) { width: 96%; margin-left: 2%; }
+      .ladder-step:nth-child(3) { width: 92%; margin-left: 4%; }
+      .ladder-step:nth-child(4) { width: 88%; margin-left: 6%; }
+      .ladder-step:nth-child(5) { width: 84%; margin-left: 8%; }
+
+      .overview-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-icon">✳</span>
+      <span>my notebook</span>
+    </a>
+
+    <nav class="navigation">
+      <a href="../../../index.html">Home</a>
+      <a class="active" href="../index.html">Course</a>
+      <a href="../cheat-sheet.html">Cheat Sheet</a>
+      <a href="../syllabus.html">Syllabus</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <header class="reading-header">
+      <p class="reading-kicker">WEEK 01 / RESEARCH FOUNDATIONS</p>
+      <h1>From Questions to Research Projects</h1>
+      <p class="reading-subtitle">
+        How empirical observations, theoretical tensions and real-world
+        problems become clear, relevant and researchable questions.
+      </p>
+
+      <div class="reading-meta">
+        <span class="meta-pill">Adam McCauley & Andrea Ruggeri</span>
+        <span class="meta-pill">2020</span>
+        <span class="meta-pill">SAGE Handbook · Chapter 2</span>
+      </div>
+    </header>
+
+    <div class="reading-layout">
+
+      <aside class="reading-sidebar">
+        <p>ON THIS PAGE</p>
+        <nav>
+          <a href="#overview">Overview</a>
+          <a href="#workflow">The research journey</a>
+          <a href="#pillars">Five pillars</a>
+          <a href="#literature">Literature reviews</a>
+          <a href="#abstraction">Sartori's ladder</a>
+          <a href="#concepts">Core concepts</a>
+          <a href="#question-types">Research questions</a>
+          <a href="#test">Testing the question</a>
+          <a href="#takeaway">Central takeaway</a>
+        </nav>
+      </aside>
+
+      <article class="reading-content">
+
+        <!-- OVERVIEW -->
+        <section class="content-section" id="overview">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE ARGUMENT</p>
+              <h2>Overview</h2>
+            </div>
+            <span class="section-index">01</span>
+          </div>
+
+          <div class="overview-card">
+            <p>
+              McCauley and Ruggeri approach research-question construction
+              as a craft rather than a mechanical first step in scientific
+              inquiry. Strong research projects begin with a question that
+              is clear, relevant and capable of making a contribution to
+              an existing field of knowledge. Yet reaching that question
+              is usually an iterative process involving repeated
+              reformulation.
+            </p>
+            <p>
+              Research questions can emerge from empirical puzzles,
+              contradictions in existing scholarship, gaps in theoretical
+              understanding or pressing real-world problems. A researcher
+              must then assess whether the question is sufficiently
+              interesting and significant, whether it can be investigated
+              rigorously, and whether the available evidence and methods
+              make it feasible.
+            </p>
+            <p>
+              The authors also emphasise the importance of abstraction.
+              Researchers should be able to move from a specific
+              observation towards a more general analytical question
+              without losing sight of the empirical phenomenon that
+              motivated the inquiry. A good research question therefore
+              connects a particular puzzle to a broader intellectual
+              contribution.
+            </p>
+          </div>
+        </section>
+
+        <!-- RESEARCH JOURNEY -->
+        <section class="content-section" id="workflow">
+          <div class="central-question">
+            <p class="section-kicker">THE STARTING POINT</p>
+            <h2>What are you going to study, and why should anyone care?</h2>
+            <p>
+              The research question must establish what the project seeks
+              to explain, why the inquiry matters and what its potential
+              contribution could be.
+            </p>
+
+            <div class="workflow">
+              <div class="workflow-step">
+                <span>01 / OBSERVE</span>
+                <strong>Something catches your attention</strong>
+                <small>An event, pattern, contradiction or unexpected outcome.</small>
+              </div>
+              <div class="workflow-step">
+                <span>02 / QUESTION</span>
+                <strong>Turn it into a puzzle</strong>
+                <small>Identify what is unclear or inadequately explained.</small>
+              </div>
+              <div class="workflow-step">
+                <span>03 / POSITION</span>
+                <strong>Establish its significance</strong>
+                <small>Connect the puzzle to scholarship and wider relevance.</small>
+              </div>
+              <div class="workflow-step">
+                <span>04 / DESIGN</span>
+                <strong>Make it researchable</strong>
+                <small>Clarify scope, evidence, methods and limitations.</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FIVE PILLARS -->
+        <section class="content-section" id="pillars">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">WHAT MAKES A QUESTION WORTH ASKING?</p>
+              <h2>The five pillars</h2>
+            </div>
+            <span class="section-index">02</span>
+          </div>
+
+          <p class="pillar-intro">
+            The authors identify four principal considerations for
+            framing and motivating a research question, while adding
+            passion as a fifth, often overlooked condition.
+          </p>
+
+          <div class="pillar-grid">
+
+            <div class="pillar-card">
+              <span class="number">01</span>
+              <h3>The puzzle</h3>
+              <p>
+                A puzzle gives research its intellectual starting point.
+                It may involve contradictory findings, an unexplained
+                outcome or a question that is puzzling in itself.
+              </p>
+              <div class="prompt">
+                Are there contradictory findings? What outcome remains
+                unexplained?
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <span class="number">02</span>
+              <h3>Filling a gap</h3>
+              <p>
+                Research should identify something existing scholarship
+                has overlooked, inadequately explained or taken for
+                granted. This may involve challenging assumptions,
+                reconsidering agency or shifting the level of analysis.
+              </p>
+              <div class="prompt">
+                What do we already know, and what remains missing or
+                insufficiently understood?
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <span class="number">03</span>
+              <h3>Real-world relevance</h3>
+              <p>
+                A question gains significance when it connects to
+                meaningful social or political problems. Its relevance
+                may extend beyond academic debate to public audiences
+                and policy implications.
+              </p>
+              <div class="prompt">
+                Would someone outside academia care about the answer?
+                Could it inform policy?
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <span class="number">04</span>
+              <h3>Methodological rigour</h3>
+              <p>
+                A question must be answerable through a defensible
+                research design. Consider scope, data availability,
+                methodological choices and the limits of causal
+                identification.
+              </p>
+              <div class="prompt">
+                Can the question actually be answered, and how?
+              </div>
+            </div>
+
+            <div class="pillar-card passion">
+              <span class="number">05</span>
+              <div>
+                <h3>Passion for the topic</h3>
+                <p>
+                  Research requires sustained intellectual commitment.
+                  Curiosity and genuine interest help researchers
+                  persevere through the lengthy and iterative process
+                  of developing a project.
+                </p>
+                <div class="prompt">
+                  Will the topic sustain your interest throughout the
+                  research process?
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- LITERATURE REVIEWS -->
+        <section class="content-section" id="literature">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">POSITIONING THE PROJECT</p>
+              <h2>Two functions of the literature review</h2>
+            </div>
+            <span class="section-index">03</span>
+          </div>
+
+          <div class="literature-panel">
+            <h3>Exploration versus explanation</h3>
+            <p>
+              The authors distinguish between the literature review
+              researchers use to develop their ideas and the literature
+              review they present to situate the finished project.
+            </p>
+
+            <div class="literature-grid">
+              <div class="literature-card">
+                <span>During research development</span>
+                <h4>Private literature review</h4>
+                <p>
+                  An exploratory and relatively unedited review used
+                  to map theoretical assumptions, identify contradictions
+                  and discover gaps. Its purpose is exploration.
+                </p>
+              </div>
+
+              <div class="literature-card">
+                <span>In the final research project</span>
+                <h4>Public literature review</h4>
+                <p>
+                  A selective and structured presentation of the
+                  scholarship needed to establish the research puzzle,
+                  justify the inquiry and explain its contribution.
+                </p>
+              </div>
+            </div>
+
+            <div class="literature-bottom">
+              <strong>Key distinction:</strong> The private review helps
+              the researcher discover what is worth asking. The public
+              review demonstrates to the reader why the resulting
+              question matters.
+            </div>
+          </div>
+        </section>
+
+        <!-- SARTORI -->
+        <section class="content-section" id="abstraction">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">FROM PARTICULAR TO GENERAL</p>
+              <h2>Sartori's ladder of abstraction</h2>
+            </div>
+            <span class="section-index">04</span>
+          </div>
+
+          <div class="abstraction-panel">
+            <p>
+              A research question should not remain trapped in the
+              particularities of one event or individual case. Sartori's
+              ladder illustrates how researchers can move towards
+              broader conceptual categories and questions.
+            </p>
+
+            <div class="ladder">
+
+              <div class="ladder-step">
+                <span class="ladder-number">05</span>
+                <div>
+                  <strong>Broad analytical question</strong>
+                  <small>Why do dictators decide to go to war?</small>
+                </div>
+              </div>
+
+              <div class="ladder-step">
+                <span class="ladder-number">04</span>
+                <div>
+                  <strong>Generalised actor and condition</strong>
+                  <small>Dictators facing military threats.</small>
+                </div>
+              </div>
+
+              <div class="ladder-step">
+                <span class="ladder-number">03</span>
+                <div>
+                  <strong>Remove unnecessary context</strong>
+                  <small>Move beyond specific geographical and temporal dependencies.</small>
+                </div>
+              </div>
+
+              <div class="ladder-step">
+                <span class="ladder-number">02</span>
+                <div>
+                  <strong>Replace proper nouns with categories</strong>
+                  <small>Specific individuals and places become general analytical concepts.</small>
+                </div>
+              </div>
+
+              <div class="ladder-step">
+                <span class="ladder-number">01</span>
+                <div>
+                  <strong>Specific empirical observation</strong>
+                  <small>Why did dictator Mr Green in Blueland decide not to go to war in 1975?</small>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="ladder-direction">
+              <span>Specificity · High intension</span>
+              <span>Generality · High extension</span>
+            </div>
+
+            <div class="tradeoff-grid">
+              <div class="tradeoff-card">
+                <h4>Intension</h4>
+                <p>
+                  The defining attributes or characteristics contained
+                  within a concept. More specific concepts have greater
+                  intension.
+                </p>
+              </div>
+              <div class="tradeoff-card">
+                <h4>Extension</h4>
+                <p>
+                  The range of cases to which a concept applies. More
+                  general concepts have greater extension.
+                </p>
+              </div>
+            </div>
+
+            <p style="margin-top:15px; font-size:11px;">
+              <strong>Analytical purpose:</strong> Abstraction makes it
+              possible to connect a particular empirical observation
+              to a wider theoretical debate. Context should not simply
+              disappear, however. It can be reintroduced through
+              scope conditions or contextual explanations.
+            </p>
+          </div>
+        </section>
+
+        <!-- CORE CONCEPTS -->
+        <section class="content-section" id="concepts">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CONCEPTUAL TOOLKIT</p>
+              <h2>Core concepts</h2>
+            </div>
+            <span class="section-index">05</span>
+          </div>
+
+          <div class="concept-grid">
+
+            <div class="concept-card">
+              <h3>Research puzzle</h3>
+              <p>
+                An empirical or theoretical tension that motivates
+                investigation, such as contradictory findings or an
+                unexpected outcome.
+              </p>
+            </div>
+
+            <div class="concept-card">
+              <h3>Research gap</h3>
+              <p>
+                An unresolved issue, omission or limitation in existing
+                scholarship that a new project seeks to address.
+              </p>
+            </div>
+
+            <div class="concept-card">
+              <h3>Explanandum (Y)</h3>
+              <p>
+                The phenomenon or outcome that the research seeks
+                to explain.
+              </p>
+            </div>
+
+            <div class="concept-card">
+              <h3>Explanans (X)</h3>
+              <p>
+                The factor or set of factors proposed to explain
+                the phenomenon under investigation.
+              </p>
+            </div>
+
+            <div class="concept-card">
+              <h3>Scope conditions</h3>
+              <p>
+                The conditions or contexts within which an argument
+                or proposed explanation is expected to apply.
+              </p>
+            </div>
+
+            <div class="concept-card">
+              <h3>Causal identification</h3>
+              <p>
+                Establishing whether and how a proposed explanatory
+                factor produces or contributes to an outcome.
+              </p>
+            </div>
+
+            <div class="concept-card wide">
+              <h3>Occam's Razor in research design</h3>
+              <p>
+                Begin with simple premises and basic causal logic
+                before introducing unnecessary theoretical or
+                methodological complexity. Simplicity should clarify
+                the question, not erase relevant complexity.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- QUESTION TYPES -->
+        <section class="content-section" id="question-types">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">WHAT ARE YOU TRYING TO FIND OUT?</p>
+              <h2>Different research ambitions</h2>
+            </div>
+            <span class="section-index">06</span>
+          </div>
+
+          <div class="question-types">
+
+            <div class="question-type">
+              <span>DESCRIPTIVE</span>
+              <h3>What is happening?</h3>
+              <p>
+                Establishes the characteristics, distribution or
+                development of a phenomenon.
+              </p>
+            </div>
+
+            <div class="question-type">
+              <span>EXPLANATORY</span>
+              <h3>Why is it happening?</h3>
+              <p>
+                Investigates factors and processes that account
+                for an observed outcome.
+              </p>
+            </div>
+
+            <div class="question-type">
+              <span>CONDITIONAL</span>
+              <h3>Under what conditions?</h3>
+              <p>
+                Explores when, where or for whom an explanation
+                is expected to hold.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="overview-card" style="margin-top:12px;">
+            <p>
+              Research questions can also differ in their orientation
+              towards causation. An effects-of-causes approach typically
+              asks what effect a particular factor has across a wider
+              population. A causes-of-effects approach starts with an
+              outcome and investigates the factors and combinations
+              that produced it. The choice should reflect the
+              intellectual ambition of the project.
+            </p>
+          </div>
+        </section>
+
+        <!-- RESEARCH TEST -->
+        <section class="content-section" id="test">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">BEFORE COMMITTING TO THE PROJECT</p>
+              <h2>Putting the question to the test</h2>
+            </div>
+            <span class="section-index">07</span>
+          </div>
+
+          <div class="research-test">
+            <h3>Can this question carry a research project?</h3>
+            <p>
+              A promising question needs more than an interesting
+              subject. It must connect a clearly defined problem to
+              a plausible research strategy and a meaningful
+              contribution.
+            </p>
+
+            <div class="test-list">
+              <div class="test-item">
+                <span>01</span>
+                <p><strong>Clarity:</strong> Is the central question explicit and understandable?</p>
+              </div>
+              <div class="test-item">
+                <span>02</span>
+                <p><strong>Contribution:</strong> Does it advance an existing debate or address a meaningful gap?</p>
+              </div>
+              <div class="test-item">
+                <span>03</span>
+                <p><strong>Relevance:</strong> Is the inquiry intellectually or socially significant?</p>
+              </div>
+              <div class="test-item">
+                <span>04</span>
+                <p><strong>Feasibility:</strong> Can the necessary evidence be accessed and analysed?</p>
+              </div>
+              <div class="test-item">
+                <span>05</span>
+                <p><strong>Scope:</strong> Is the question sufficiently focused without becoming trivial?</p>
+              </div>
+              <div class="test-item">
+                <span>06</span>
+                <p><strong>Rigour:</strong> Can the proposed design support defensible conclusions?</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAKEAWAY -->
+        <section class="takeaway" id="takeaway">
+          <p class="section-kicker">CENTRAL TAKEAWAY</p>
+          <h2>A research project begins with a puzzle, not merely a topic.</h2>
+          <p>
+            The challenge is to transform an observation into a
+            question that is theoretically meaningful, relevant and
+            methodologically answerable. This requires moving between
+            empirical specificity and conceptual abstraction, engaging
+            critically with existing scholarship and continually
+            refining the scope of the inquiry. A strong question is
+            therefore not simply discovered. It is constructed.
+          </p>
+        </section>
+
+        <footer class="source-footer">
+          <strong>Source</strong><br>
+          McCauley, A. & Ruggeri, A. (2020). “From Questions and Puzzles
+          to Research Project.” In <em>The SAGE Handbook of Research
+          Methods in Political Science and International Relations</em>,
+          Chapter 2.
+          <br><br>
+          <a href="../index.html">← Back to course readings</a>
+        </footer>
+
+      </article>
+    </div>
+  </main>
+</body>
+</html>
