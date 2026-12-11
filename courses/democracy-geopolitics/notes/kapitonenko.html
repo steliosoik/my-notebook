@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapitonenko (2025) | My Notes</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+
+  <style>
+    .reading-page { max-width:1120px; margin:0 auto; padding:38px 0 70px; }
+    .back-link { display:inline-block; color:var(--muted); font-size:13px; margin-bottom:28px; }
+    .reading-header { margin-bottom:30px; }
+    .eyebrow { color:#718a79; font-size:10px; font-weight:700; letter-spacing:1.3px; margin-bottom:12px; }
+    .reading-header h1 { font-size:clamp(29px,5vw,43px); line-height:1.15; max-width:900px; }
+    .subtitle { color:var(--muted); margin-top:12px; font-size:15px; max-width:850px; }
+    .author-line { color:var(--muted); font-size:12px; margin-top:15px; }
+    .reading-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:17px; }
+    .reading-tags span { background:#edf3ef; color:#587562; padding:6px 10px; border-radius:20px; font-size:10px; }
+    .central-argument { background:#edf3ef; border:1px solid #dce8df; border-radius:22px; padding:25px 28px; margin:28px 0 36px; }
+    .central-argument .eyebrow { margin-bottom:9px; }
+    .central-argument p:last-child { color:#405b49; font-size:16px; line-height:1.75; max-width:950px; }
+
+    .section { margin:42px 0; }
+    .section-heading { font-size:22px; margin-bottom:10px; }
+    .section-intro { color:var(--muted); font-size:13px; line-height:1.7; max-width:900px; margin-bottom:20px; }
+
+    .concept-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .concept-card { background:white; border:1px solid var(--border); border-radius:17px; padding:18px; }
+    .concept-card h3 { font-size:14px; margin:7px 0; }
+    .concept-card p { color:var(--muted); font-size:12px; line-height:1.7; }
+    .concept-tag { color:#78917e; font-size:9px; font-weight:800; letter-spacing:.9px; }
+
+    .timeline { display:grid; grid-template-columns:repeat(5,1fr); gap:9px; }
+    .timeline-card { border-radius:17px; padding:17px 15px; min-height:210px; position:relative; }
+    .timeline-card .period { font-size:10px; font-weight:800; letter-spacing:.5px; opacity:.75; }
+    .timeline-card h3 { font-size:15px; margin:11px 0 8px; line-height:1.3; }
+    .timeline-card p { font-size:11px; line-height:1.65; color:#5f6c7a; }
+    .timeline-card .phase { display:inline-block; margin-top:13px; padding:5px 8px; background:rgba(255,255,255,.65); border-radius:20px; font-size:9px; font-weight:700; }
+    .phase-one { background:#edf1f7; }
+    .phase-two { background:#eaf0fa; }
+    .phase-three { background:#f4eee5; }
+    .phase-four { background:#f4eae7; }
+    .phase-five { background:#e8f0e9; }
+
+    .timeline-note { background:#f4f5f6; border:1px solid var(--border); border-radius:16px; padding:17px 20px; margin-top:12px; }
+    .timeline-note p { color:var(--muted); font-size:12px; line-height:1.7; }
+
+    .strategy-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:13px; }
+    .strategy-card { background:white; border:1px solid var(--border); border-radius:18px; padding:22px; }
+    .strategy-card .period { color:#78917e; font-size:10px; font-weight:800; letter-spacing:.8px; }
+    .strategy-card h3 { font-size:17px; margin:9px 0; }
+    .strategy-card p { color:var(--muted); font-size:12px; line-height:1.75; }
+    .strategy-card .limitation { margin-top:14px; padding-top:12px; border-top:1px solid var(--border); }
+    .strategy-card .limitation strong { color:#8a695e; font-size:10px; text-transform:uppercase; letter-spacing:.7px; }
+
+    .bucharest { background:#f5eee5; border:1px solid #eee2d2; border-radius:19px; padding:22px 24px; margin-top:14px; }
+    .bucharest h3 { font-size:17px; margin-bottom:8px; }
+    .bucharest p { color:#6c6259; font-size:12px; line-height:1.75; }
+    .bucharest .distinction { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:15px; }
+    .distinction div { background:rgba(255,255,255,.6); border-radius:13px; padding:13px; }
+    .distinction strong { display:block; font-size:12px; margin-bottom:5px; }
+    .distinction span { color:#6c6259; font-size:11px; line-height:1.6; }
+
+    .constraint-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .constraint-card { background:#f3f4f6; border-radius:17px; padding:19px; }
+    .constraint-card h3 { font-size:14px; margin-bottom:7px; }
+    .constraint-card p { color:var(--muted); font-size:12px; line-height:1.7; }
+
+    .agency-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    .agency-card { border-radius:19px; padding:23px; }
+    .agency-card.gains { background:#e8f0e9; }
+    .agency-card.limits { background:#f5eae7; }
+    .agency-card h3 { font-size:17px; margin-bottom:9px; }
+    .agency-card p { color:#657083; font-size:12px; line-height:1.75; }
+    .agency-card ul { margin:10px 0 0 17px; color:#657083; font-size:12px; line-height:1.8; }
+
+    .paradox { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+    .paradox-card { background:#f1f3f7; border-radius:17px; padding:19px; }
+    .paradox-card h3 { font-size:14px; margin-bottom:7px; }
+    .paradox-card p { color:var(--muted); font-size:12px; line-height:1.7; }
+
+    .takeaway { background:#e9eff9; border-radius:21px; padding:25px 27px; margin-top:38px; }
+    .takeaway .eyebrow { color:#647b9b; }
+    .takeaway h2 { font-size:20px; margin-bottom:9px; }
+    .takeaway p { color:#52647d; font-size:14px; line-height:1.75; }
+
+    .reading-footer { display:flex; justify-content:space-between; gap:15px; border-top:1px solid var(--border); padding-top:20px; margin-top:35px; }
+    .reading-footer a { color:#64816e; font-size:12px; }
+
+    @media(max-width:900px) {
+      .timeline { grid-template-columns:repeat(3,1fr); }
+      .constraint-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:650px) {
+      .concept-grid,.strategy-grid,.agency-grid,.paradox { grid-template-columns:1fr; }
+      .timeline { grid-template-columns:1fr 1fr; }
+      .bucharest .distinction { grid-template-columns:1fr; }
+    }
+    @media(max-width:480px) {
+      .timeline,.constraint-grid { grid-template-columns:1fr; }
+      .reading-page { padding-top:25px; }
+      .central-argument { padding:21px; }
+      .reading-footer { flex-direction:column; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-icon">✳</span>
+      <span>my notebook</span>
+    </a>
+    <nav class="navigation">
+      <a href="../../../index.html">Home</a>
+      <a href="../index.html">Course</a>
+      <a class="active" href="../notes.html">Notes</a>
+      <a href="../syllabus.html">Syllabus</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <article class="reading-page">
+
+      <a class="back-link" href="../notes.html">← Back to reading library</a>
+
+      <header class="reading-header">
+        <p class="eyebrow">DEMOCRACY & GEOPOLITICS / UKRAINE</p>
+        <h1>Ukraine’s Geostrategic Responses to the Challenges of Geopolitical “Inbetweenness”</h1>
+        <p class="subtitle">From multivectorism to (under)balancing and fighting the war of independence.</p>
+        <p class="author-line">Mykola Kapitonenko (2025) · <em>European Security</em>, 34(4), 646–669</p>
+        <div class="reading-tags">
+          <span>Geopolitical inbetweenness</span>
+          <span>Foreign policy strategy</span>
+          <span>Underbalancing</span>
+          <span>Strategic agency</span>
+          <span>Ukraine</span>
+        </div>
+      </header>
+
+      <section class="central-argument">
+        <p class="eyebrow">CENTRAL ARGUMENT</p>
+        <p>Ukraine’s position between Russia and the West created both strategic opportunities and serious vulnerabilities. Its foreign policy evolved from multivectorism towards Western alignment, underbalancing and active defence. Kapitonenko argues that Ukraine’s agency and resilience have challenged geopolitical determinism, even as military asymmetry and dependence on external assistance continue to constrain its strategic sovereignty.</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">Core concepts</h2>
+        <p class="section-intro">The article uses strategic concepts to explain how Ukraine attempted to manage its position between competing powers.</p>
+
+        <div class="concept-grid">
+          <div class="concept-card">
+            <p class="concept-tag">STRUCTURAL POSITION</p>
+            <h3>Geopolitical inbetweenness</h3>
+            <p>A position between competing geopolitical powers, creating both opportunities for manoeuvre and exposure to external pressure.</p>
+          </div>
+          <div class="concept-card">
+            <p class="concept-tag">FOREIGN POLICY</p>
+            <h3>Multivectorism</h3>
+            <p>Maintaining relations with multiple competing powers rather than committing exclusively to one strategic direction.</p>
+          </div>
+          <div class="concept-card">
+            <p class="concept-tag">STRATEGIC RESPONSE</p>
+            <h3>Hedging</h3>
+            <p>Diversifying relationships, cooperating selectively and avoiding commitments that eliminate strategic flexibility.</p>
+          </div>
+          <div class="concept-card">
+            <p class="concept-tag">INSUFFICIENT RESPONSE</p>
+            <h3>Underbalancing</h3>
+            <p>An inadequate response to a threatening power, where balancing efforts do not match the scale of the external challenge.</p>
+          </div>
+          <div class="concept-card">
+            <p class="concept-tag">SIGNALLING</p>
+            <h3>Hassling</h3>
+            <p>Limited acts of resistance intended to signal resolve and defend sovereignty without necessarily escalating into full confrontation.</p>
+          </div>
+          <div class="concept-card">
+            <p class="concept-tag">POLITICAL CAPACITY</p>
+            <h3>Strategic agency</h3>
+            <p>The ability to make consequential choices and influence international outcomes despite structural and material constraints.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">Ukraine’s changing strategic posture</h2>
+        <p class="section-intro">Kapitonenko traces a sequence of strategic adaptations. The phases overlap historically, but each captures a shift in how Ukraine approached Russia and the West.</p>
+
+        <div class="timeline">
+          <div class="timeline-card phase-one">
+            <p class="period">1990s – EARLY 2000s</p>
+            <h3>Multivectorism</h3>
+            <p>Manoeuvring between Russia and the West to preserve flexibility and secure economic and political benefits from both.</p>
+            <span class="phase">Hedging</span>
+          </div>
+          <div class="timeline-card phase-two">
+            <p class="period">2004 – 2010</p>
+            <h3>Westward realignment</h3>
+            <p>After the Orange Revolution, Ukraine pursued EU and NATO integration under Yushchenko.</p>
+            <span class="phase">Alignment</span>
+          </div>
+          <div class="timeline-card phase-three">
+            <p class="period">2010 – 2014</p>
+            <h3>Non-alignment</h3>
+            <p>Under Yanukovych, Ukraine adopted a non-bloc status and moved towards closer relations with Russia.</p>
+            <span class="phase">Non-bloc status</span>
+          </div>
+          <div class="timeline-card phase-four">
+            <p class="period">2014 – 2021</p>
+            <h3>Underbalancing and resistance</h3>
+            <p>After Russia's aggression, Ukraine resisted while facing military asymmetry and limited Western commitment.</p>
+            <span class="phase">Defensive resistance</span>
+          </div>
+          <div class="timeline-card phase-five">
+            <p class="period">2022 ONWARDS</p>
+            <h3>Active defence</h3>
+            <p>Full-scale invasion, national resistance, international coalition-building and increased diplomatic agency.</p>
+            <span class="phase">Warfighting</span>
+          </div>
+        </div>
+
+        <div class="timeline-note">
+          <p><strong>Underlying movement:</strong> Ukraine's strategy shifted from attempting to benefit from competing relationships towards defending sovereignty against an openly revisionist Russia. The shift was driven by both changing external conditions and domestic political developments.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">Why the earlier strategies became inadequate</h2>
+        <p class="section-intro">The central problem was not simply that Ukraine chose the wrong strategy. Its geopolitical environment changed, while its strategic responses often adapted too slowly or lacked sufficient support.</p>
+
+        <div class="strategy-grid">
+          <div class="strategy-card">
+            <p class="period">1990s – EARLY 2000s</p>
+            <h3>The limits of multivectorism</h3>
+            <p>Multivectorism allowed Ukraine to relieve external pressure and maintain favourable arrangements with both Russia and the West. It was also domestically useful because political camps supported different orientations.</p>
+            <div class="limitation">
+              <strong>Strategic weakness</strong>
+              <p>Repeated shifts between Russia and the West stalled sustainable progress in either direction. The strategy became increasingly insensitive to Russia's changing posture.</p>
+            </div>
+          </div>
+
+          <div class="strategy-card">
+            <p class="period">2004 – 2010</p>
+            <h3>The limits of Western alignment</h3>
+            <p>The Orange Revolution enabled a strategic turn towards the EU and NATO. Ukraine formally incorporated Euro-Atlantic integration into its foreign and security priorities.</p>
+            <div class="limitation">
+              <strong>Strategic weakness</strong>
+              <p>Western alignment did not produce a credible security guarantee. Ukraine's aspirations advanced further than the willingness of Western governments to commit to its defence.</p>
+            </div>
+          </div>
+
+          <div class="strategy-card">
+            <p class="period">2010 – 2014</p>
+            <h3>The non-alignment reversal</h3>
+            <p>Yanukovych introduced non-bloc status and pursued closer relations with Russia, reversing elements of the previous strategic direction.</p>
+            <div class="limitation">
+              <strong>Strategic weakness</strong>
+              <p>Non-alignment did not resolve Ukraine's vulnerability to Russian influence. Euromaidan and the subsequent Russian intervention transformed the strategic environment.</p>
+            </div>
+          </div>
+
+          <div class="strategy-card">
+            <p class="period">2014 – 2021</p>
+            <h3>The limits of underbalancing</h3>
+            <p>Ukraine resisted Russia's aggression and increasingly aligned with Western partners, while building institutional and societal resilience.</p>
+            <div class="limitation">
+              <strong>Strategic weakness</strong>
+              <p>Military asymmetry, the ambiguity of hybrid warfare and Western reluctance to confront Russia constrained Ukraine's ability to deter further aggression.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">The Bucharest dilemma: alignment without assurance</h2>
+        <div class="bucharest">
+          <h3>NATO's 2008 summit and the missing security guarantee</h3>
+          <p>At the Bucharest summit, NATO declared that Ukraine and Georgia would eventually become members, but did not grant either country a Membership Action Plan (MAP). Kapitonenko describes the resulting position as particularly risky: Ukraine received an ambiguous political promise without the protection of membership.</p>
+          <div class="distinction">
+            <div>
+              <strong>What Ukraine received</strong>
+              <span>A declared future membership perspective and continued cooperation with NATO.</span>
+            </div>
+            <div>
+              <strong>What Ukraine did not receive</strong>
+              <span>A MAP, NATO membership or the collective-defence guarantee associated with Article 5.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">The constraints on Ukrainian agency</h2>
+        <p class="section-intro">Even when Ukraine sought to exercise strategic agency, its room for manoeuvre was shaped by three persistent vulnerabilities.</p>
+
+        <div class="constraint-grid">
+          <div class="constraint-card">
+            <h3>Military asymmetry</h3>
+            <p>Russia's material superiority limited Ukraine's ability to deter aggression or balance independently.</p>
+          </div>
+          <div class="constraint-card">
+            <h3>Hybrid ambiguity</h3>
+            <p>Covert and irregular aggression blurred the distinction between peace and war, complicating Ukraine's response and international mobilisation.</p>
+          </div>
+          <div class="constraint-card">
+            <h3>Western reluctance</h3>
+            <p>Western governments often sought to avoid direct confrontation with Russia, limiting the credibility and consistency of support.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">2022 onwards: agency through resistance</h2>
+        <p class="section-intro">The full-scale invasion intensified Ukraine's dependence on external assistance, but resistance also strengthened its international position.</p>
+
+        <div class="agency-grid">
+          <div class="agency-card gains">
+            <h3>What Ukraine gained</h3>
+            <p>Resistance and diplomatic mobilisation helped Ukraine move beyond its previous position as a geopolitical buffer.</p>
+            <ul>
+              <li>Greater international visibility and diplomatic influence.</li>
+              <li>Stronger links with EU and Euro-Atlantic structures.</li>
+              <li>New coalitions and sustained international assistance.</li>
+              <li>Normative leverage through the defence of sovereignty, democracy and international law.</li>
+              <li>Greater recognition of Ukrainian military capacity and national resilience.</li>
+            </ul>
+          </div>
+          <div class="agency-card limits">
+            <h3>What remained constrained</h3>
+            <p>Greater agency did not mean complete strategic independence.</p>
+            <ul>
+              <li>Continued dependence on foreign military and economic assistance.</li>
+              <li>Exposure to decisions made by external partners.</li>
+              <li>Persistent military asymmetry with Russia.</li>
+              <li>Uncertainty over the credibility and durability of Western support.</li>
+              <li>Limited room for manoeuvre in a war of national survival.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="paradox">
+          <div class="paradox-card">
+            <h3>Agency increased</h3>
+            <p>Ukraine's resistance, international diplomacy and strategic adaptation strengthened its ability to shape international debate and mobilise support.</p>
+          </div>
+          <div class="paradox-card">
+            <h3>Dependence remained</h3>
+            <p>Its capacity to sustain the war continued to rely heavily on external assistance and decisions made by other states.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="takeaway">
+        <p class="eyebrow">EXAM TAKEAWAY</p>
+        <h2>Inbetweenness constrains agency, but does not eliminate it.</h2>
+        <p>Ukraine's trajectory demonstrates both the dangers of an unstable geopolitical position and the possibility of strategic adaptation. Its resistance has challenged the assumption that great powers determine the fate of smaller states. Yet the limits of its strategic sovereignty remain visible in its dependence on external support.</p>
+      </section>
+
+      <div class="reading-footer">
+        <a href="moisio.html">← Previous: Moisio (2022)</a>
+        <a href="../notes.html">Back to reading library →</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
