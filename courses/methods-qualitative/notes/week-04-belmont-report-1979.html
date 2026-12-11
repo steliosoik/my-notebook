@@ -1,0 +1,956 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Belmont Report | My Notebook</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <style>
+    :root {
+      --ink:#303748;
+      --muted:#788092;
+      --border:#e7e9ed;
+      --blue:#7089ad;
+      --blue-bg:#eef2f8;
+      --green:#668b7d;
+      --green-bg:#edf4f0;
+      --gold:#b28a5d;
+      --gold-bg:#f8f2e9;
+      --purple:#8978a8;
+      --purple-bg:#f2eff7;
+      --red:#b87575;
+      --red-bg:#f8eeee;
+    }
+    .reading-header { margin:42px 0 28px; }
+    .reading-kicker,.section-kicker {
+      color:var(--blue);font-size:10px;font-weight:800;
+      letter-spacing:1.4px;text-transform:uppercase;
+    }
+    .reading-header h1 {
+      font-size:clamp(32px,5vw,45px);letter-spacing:-1.6px;
+      line-height:1.08;margin:12px 0;
+    }
+    .reading-subtitle {
+      color:var(--muted);font-size:14px;line-height:1.7;max-width:740px;
+    }
+    .reading-meta { display:flex;flex-wrap:wrap;gap:8px;margin-top:18px; }
+    .meta-pill {
+      padding:6px 11px;border-radius:20px;background:var(--blue-bg);
+      color:#647d9f;font-size:10px;font-weight:700;
+    }
+    .reading-layout {
+      display:grid;grid-template-columns:190px minmax(0,1fr);
+      gap:27px;align-items:start;
+    }
+    .reading-sidebar {
+      position:sticky;top:20px;background:white;border:1px solid var(--border);
+      border-radius:18px;padding:17px;
+    }
+    .reading-sidebar p {
+      color:var(--muted);font-size:9px;font-weight:800;
+      letter-spacing:1px;margin-bottom:10px;
+    }
+    .reading-sidebar a {
+      display:block;padding:8px 9px;margin:2px 0;border-radius:9px;
+      color:#697386;font-size:11px;line-height:1.4;
+    }
+    .reading-sidebar a:hover { background:var(--blue-bg);color:var(--blue); }
+    .reading-content { min-width:0; }
+    .content-section { margin-bottom:33px;scroll-margin-top:24px; }
+    .section-heading {
+      display:flex;justify-content:space-between;align-items:end;
+      gap:12px;margin-bottom:14px;
+    }
+    .section-heading h2 {
+      color:var(--ink);font-size:22px;letter-spacing:-.5px;margin-top:5px;
+    }
+    .section-index { color:#a1a7b2;font-size:10px;font-weight:750; }
+    .card {
+      background:white;border:1px solid var(--border);
+      border-radius:19px;padding:22px 24px;
+    }
+    .card p {
+      color:#5f6878;font-size:13px;line-height:1.8;margin-bottom:11px;
+    }
+    .card p:last-child { margin-bottom:0; }
+    .dark-panel {
+      background:var(--ink);border-radius:20px;padding:24px;
+      color:white;margin:20px 0 28px;
+    }
+    .dark-panel .section-kicker { color:#c4d2e4; }
+    .dark-panel h2 {
+      color:white;font-size:22px;line-height:1.4;margin:9px 0;
+    }
+    .dark-panel p { color:#d3d8e2;font-size:12px;line-height:1.75; }
+    .architecture {
+      display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;
+      gap:5px;align-items:center;margin-top:20px;
+    }
+    .arch-node {
+      min-height:105px;border-radius:13px;padding:14px 10px;
+      background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.14);text-align:center;
+    }
+    .arch-node span {
+      display:block;color:#bdcce0;font-size:9px;
+      font-weight:800;letter-spacing:1px;
+    }
+    .arch-node strong {
+      display:block;color:white;font-size:13px;margin:8px 0 5px;
+    }
+    .arch-node p { font-size:10px;line-height:1.5; }
+    .arch-arrow { color:#bdcce0;text-align:center;font-size:18px; }
+    .arch-caption {
+      margin-top:12px;color:#cbd5e1;font-size:10px;
+      text-align:center;line-height:1.6;
+    }
+    .distinction-grid {
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px;
+    }
+    .distinction {
+      border:1px solid var(--border);border-radius:15px;
+      padding:17px;background:white;
+    }
+    .distinction .tag {
+      color:var(--blue);font-size:9px;font-weight:800;letter-spacing:1px;
+    }
+    .distinction h3 { color:var(--ink);font-size:14px;margin:7px 0; }
+    .distinction p { color:#6b7584;font-size:11px;line-height:1.7; }
+    .principle-stack { display:grid;gap:12px; }
+    .principle-card {
+      background:white;border:1px solid var(--border);
+      border-radius:18px;overflow:hidden;
+    }
+    .principle-top {
+      display:grid;grid-template-columns:55px 1fr auto;
+      gap:13px;align-items:center;padding:17px 19px;
+    }
+    .principle-number {
+      width:43px;height:43px;border-radius:13px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:13px;font-weight:850;
+    }
+    .respect .principle-number { background:var(--blue-bg);color:var(--blue); }
+    .beneficence .principle-number { background:var(--green-bg);color:var(--green); }
+    .justice .principle-number { background:var(--gold-bg);color:var(--gold); }
+    .principle-top h3 { color:var(--ink);font-size:16px;margin-bottom:4px; }
+    .principle-top p { color:#778191;font-size:10px;line-height:1.5; }
+    .principle-tag {
+      padding:5px 9px;border-radius:20px;font-size:9px;font-weight:800;
+    }
+    .respect .principle-tag { color:var(--blue);background:var(--blue-bg); }
+    .beneficence .principle-tag { color:var(--green);background:var(--green-bg); }
+    .justice .principle-tag { color:var(--gold);background:var(--gold-bg); }
+    .principle-body {
+      border-top:1px solid var(--border);padding:16px 19px 19px;
+    }
+    .principle-body p {
+      color:#5f6878;font-size:12px;line-height:1.75;margin-bottom:10px;
+    }
+    .principle-body p:last-child { margin-bottom:0; }
+    .principle-rules {
+      display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;
+    }
+    .rule {
+      background:#f7f8f9;border-radius:11px;padding:12px;
+    }
+    .rule strong {
+      display:block;color:var(--ink);font-size:11px;margin-bottom:4px;
+    }
+    .rule span {
+      display:block;color:#6b7584;font-size:10px;line-height:1.6;
+    }
+    .translation-note {
+      background:var(--blue-bg);border-radius:15px;
+      padding:17px 19px;margin:15px 0;
+    }
+    .translation-note p {
+      color:#62748e;font-size:11px;line-height:1.7;
+    }
+    .translation-note strong { color:#506b91; }
+    .application-grid { display:grid;gap:12px; }
+    .application {
+      background:white;border:1px solid var(--border);
+      border-radius:17px;padding:19px;
+    }
+    .application-head {
+      display:flex;align-items:center;gap:11px;margin-bottom:11px;
+    }
+    .application-icon {
+      width:36px;height:36px;border-radius:11px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:14px;font-weight:850;
+    }
+    .app-consent .application-icon { background:var(--blue-bg);color:var(--blue); }
+    .app-risk .application-icon { background:var(--green-bg);color:var(--green); }
+    .app-selection .application-icon { background:var(--gold-bg);color:var(--gold); }
+    .application-head h3 { color:var(--ink);font-size:15px; }
+    .application-head span {
+      display:block;color:#8a93a0;font-size:9px;
+      font-weight:800;letter-spacing:.8px;margin-top:3px;
+    }
+    .application > p {
+      color:#667181;font-size:11px;line-height:1.75;margin-bottom:11px;
+    }
+    .application-points {
+      display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+    }
+    .app-point {
+      background:#f7f8f9;border-radius:11px;padding:11px;
+    }
+    .app-point strong {
+      display:block;color:var(--ink);font-size:10px;margin-bottom:4px;
+    }
+    .app-point span {
+      color:#6d7786;font-size:9px;line-height:1.6;
+    }
+    .mapping {
+      background:white;border:1px solid var(--border);
+      border-radius:17px;padding:19px;
+    }
+    .mapping h3 { color:var(--ink);font-size:13px;margin-bottom:5px; }
+    .mapping > p {
+      color:#778191;font-size:10px;line-height:1.6;margin-bottom:13px;
+    }
+    .map-row {
+      display:grid;grid-template-columns:1fr 25px 1fr;
+      gap:7px;align-items:center;padding:9px 0;
+      border-top:1px solid var(--border);
+    }
+    .map-principle {
+      font-size:11px;font-weight:800;color:var(--ink);
+    }
+    .map-principle small {
+      display:block;font-size:9px;font-weight:500;
+      color:#8a93a0;margin-top:3px;
+    }
+    .map-arrow { color:#9aa3b0;text-align:center; }
+    .map-application {
+      padding:9px 11px;border-radius:10px;
+      background:#f7f8f9;color:#657080;font-size:10px;line-height:1.5;
+    }
+    .reflection-grid {
+      display:grid;grid-template-columns:1fr 1fr;gap:11px;
+    }
+    .reflection {
+      background:white;border:1px solid var(--border);
+      border-radius:14px;padding:15px;
+    }
+    .reflection strong {
+      display:block;color:var(--ink);font-size:11px;margin-bottom:6px;
+    }
+    .reflection p { color:#6b7584;font-size:10px;line-height:1.7; }
+    .concept-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+    .concept {
+      background:white;border:1px solid var(--border);
+      border-radius:13px;padding:14px;
+    }
+    .concept h3 { color:var(--ink);font-size:11px;margin-bottom:5px; }
+    .concept p { color:#6c7685;font-size:10px;line-height:1.65; }
+    .takeaway {
+      background:var(--ink);border-radius:19px;padding:23px;margin:30px 0;
+    }
+    .takeaway .section-kicker { color:#c4d2e4; }
+    .takeaway h2 { color:white;font-size:20px;margin:8px 0 10px; }
+    .takeaway p { color:#d3d8e2;font-size:12px;line-height:1.75; }
+    .source-footer {
+      border-top:1px solid var(--border);padding:17px 0 45px;
+      color:var(--muted);font-size:10px;line-height:1.7;
+    }
+    .source-footer a { color:var(--blue); }
+    @media(max-width:850px) {
+      .reading-layout { grid-template-columns:1fr; }
+      .reading-sidebar { position:static; }
+      .reading-sidebar nav { display:flex;flex-wrap:wrap;gap:3px; }
+      .reading-sidebar a { margin:0; }
+    }
+    @media(max-width:620px) {
+      .distinction-grid,.reflection-grid,.concept-grid { grid-template-columns:1fr; }
+      .architecture { grid-template-columns:1fr; }
+      .arch-arrow { transform:rotate(90deg); }
+      .principle-top { grid-template-columns:45px 1fr; }
+      .principle-tag { grid-column:2;justify-self:start; }
+      .principle-rules,.application-points { grid-template-columns:1fr; }
+      .map-row { grid-template-columns:1fr 18px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-icon">✳</span>
+      <span>my notebook</span>
+    </a>
+    <nav class="navigation">
+      <a href="../../../index.html">Home</a>
+      <a class="active" href="../index.html">Course</a>
+      <a href="../cheat-sheet.html">Cheat Sheet</a>
+      <a href="../syllabus.html">Syllabus</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <header class="reading-header">
+      <p class="reading-kicker">WEEK 04 / RESEARCH ETHICS</p>
+      <h1>The Belmont Report</h1>
+      <p class="reading-subtitle">
+        Ethical principles and guidelines for the
+        protection of human subjects of research.
+        The report establishes three fundamental
+        principles and translates them into practical
+        requirements for researchers and institutions.
+      </p>
+      <div class="reading-meta">
+        <span class="meta-pill">National Commission</span>
+        <span class="meta-pill">1979</span>
+        <span class="meta-pill">Research ethics</span>
+        <span class="meta-pill">Human subjects</span>
+      </div>
+    </header>
+
+    <div class="reading-layout">
+      <aside class="reading-sidebar">
+        <p>ON THIS PAGE</p>
+        <nav>
+          <a href="#overview">Overview</a>
+          <a href="#boundaries">Research vs practice</a>
+          <a href="#principles">Three principles</a>
+          <a href="#applications">Practical applications</a>
+          <a href="#mapping">Principle-to-practice map</a>
+          <a href="#tensions">Ethical tensions</a>
+          <a href="#concepts">Core concepts</a>
+          <a href="#takeaway">Takeaway</a>
+        </nav>
+      </aside>
+
+      <article class="reading-content">
+        <section class="content-section" id="overview">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE ARGUMENT</p>
+              <h2>Overview</h2>
+            </div>
+            <span class="section-index">01</span>
+          </div>
+          <div class="card">
+            <p>
+              The Belmont Report was published by the
+              National Commission for the Protection
+              of Human Subjects of Biomedical and
+              Behavioral Research in 1979. It sought
+              to identify basic ethical principles
+              that should guide research involving
+              human subjects and provide a framework
+              for addressing ethical problems.
+            </p>
+            <p>
+              The report emerged from the National
+              Research Act of 1974, which established
+              the Commission and tasked it with
+              examining the boundaries between
+              research and medical practice, risk
+              and benefit assessment, the selection
+              of research subjects and informed consent.
+            </p>
+            <p>
+              Its central contribution is an analytical
+              framework built around three principles:
+              respect for persons, beneficence and
+              justice. These are not merely abstract
+              moral commitments. Each principle
+              generates practical requirements that
+              shape how research is designed,
+              participants are recruited and risks
+              are evaluated.
+            </p>
+          </div>
+
+          <div class="dark-panel">
+            <p class="section-kicker">THE REPORT'S ARCHITECTURE</p>
+            <h2>From ethical foundations to research practice</h2>
+            <p>
+              The report moves from defining the
+              ethical problem to establishing general
+              principles, then applying those
+              principles to concrete research decisions.
+            </p>
+            <div class="architecture">
+              <div class="arch-node">
+                <span>FOUNDATION</span>
+                <strong>Ethical principles</strong>
+                <p>What obligations do researchers have?</p>
+              </div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node">
+                <span>TRANSLATION</span>
+                <strong>Practical requirements</strong>
+                <p>How should those obligations be implemented?</p>
+              </div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node">
+                <span>RESEARCH PRACTICE</span>
+                <strong>Ethical decisions</strong>
+                <p>How should participants be treated?</p>
+              </div>
+            </div>
+            <div class="arch-caption">
+              The principles provide the ethical basis for concrete research procedures.
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="boundaries">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">PART A</p>
+              <h2>Where does research begin?</h2>
+            </div>
+            <span class="section-index">02</span>
+          </div>
+          <div class="card">
+            <p>
+              The report begins by distinguishing
+              research from the accepted and routine
+              practice of medicine and other forms
+              of professional practice. Practice
+              generally refers to interventions
+              designed to enhance the well-being
+              of a particular individual or group,
+              with a reasonable expectation of success.
+            </p>
+            <p>
+              Research, by contrast, is an activity
+              designed to test a hypothesis, draw
+              conclusions and contribute to
+              generalisable knowledge. Research
+              often involves procedures that are
+              not necessary for the immediate
+              well-being of the individual participant.
+            </p>
+            <p>
+              The distinction matters because an
+              activity undertaken for research
+              purposes requires ethical scrutiny
+              even when it resembles ordinary
+              professional practice. Research
+              procedures that involve human
+              participants must be assessed
+              according to their purpose and design,
+              not simply their outward appearance.
+            </p>
+          </div>
+          <div class="distinction-grid">
+            <div class="distinction">
+              <span class="tag">PRACTICE</span>
+              <h3>Individual well-being</h3>
+              <p>
+                Interventions designed to enhance
+                the well-being of a particular
+                individual or group, with a
+                reasonable expectation of success.
+              </p>
+            </div>
+            <div class="distinction">
+              <span class="tag">RESEARCH</span>
+              <h3>Generalisable knowledge</h3>
+              <p>
+                Activities designed to test
+                hypotheses, draw conclusions
+                and contribute to knowledge
+                beyond the immediate case.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="principles">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">PART B</p>
+              <h2>Three basic ethical principles</h2>
+            </div>
+            <span class="section-index">03</span>
+          </div>
+          <div class="card" style="margin-bottom:14px;">
+            <p>
+              The report identifies three principles
+              that provide a general framework for
+              evaluating the ethics of research.
+              They address different dimensions
+              of the relationship between researchers,
+              participants and society.
+            </p>
+          </div>
+
+          <div class="principle-stack">
+            <div class="principle-card respect">
+              <div class="principle-top">
+                <div class="principle-number">01</div>
+                <div>
+                  <h3>Respect for persons</h3>
+                  <p>Recognise autonomy and protect diminished autonomy.</p>
+                </div>
+                <span class="principle-tag">AUTONOMY</span>
+              </div>
+              <div class="principle-body">
+                <p>
+                  Respect for persons incorporates two
+                  ethical convictions. Individuals
+                  should be treated as autonomous
+                  agents, while persons with diminished
+                  autonomy are entitled to protection.
+                  Researchers must recognise people's
+                  considered choices and avoid
+                  withholding information necessary
+                  for informed decisions.
+                </p>
+                <div class="principle-rules">
+                  <div class="rule">
+                    <strong>Acknowledge autonomy</strong>
+                    <span>Give weight to individuals' considered opinions and choices.</span>
+                  </div>
+                  <div class="rule">
+                    <strong>Provide protection</strong>
+                    <span>Safeguard those whose capacity for autonomous decision-making is diminished.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="principle-card beneficence">
+              <div class="principle-top">
+                <div class="principle-number">02</div>
+                <div>
+                  <h3>Beneficence</h3>
+                  <p>Secure well-being by preventing harm and maximising benefits.</p>
+                </div>
+                <span class="principle-tag">WELL-BEING</span>
+              </div>
+              <div class="principle-body">
+                <p>
+                  Beneficence is understood as an
+                  obligation, not simply an act of
+                  kindness. Researchers must protect
+                  participants from harm and take
+                  positive steps to secure their
+                  well-being. The report formulates
+                  two complementary rules.
+                </p>
+                <div class="principle-rules">
+                  <div class="rule">
+                    <strong>Do not harm</strong>
+                    <span>Avoid unnecessary injury, exploitation or exposure to risk.</span>
+                  </div>
+                  <div class="rule">
+                    <strong>Maximise benefits, minimise harms</strong>
+                    <span>Systematically consider possible benefits and reduce avoidable risks.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="principle-card justice">
+              <div class="principle-top">
+                <div class="principle-number">03</div>
+                <div>
+                  <h3>Justice</h3>
+                  <p>Distribute the burdens and benefits of research fairly.</p>
+                </div>
+                <span class="principle-tag">FAIRNESS</span>
+              </div>
+              <div class="principle-body">
+                <p>
+                  Justice concerns who receives the
+                  benefits of research and who bears
+                  its burdens. The report rejects
+                  arrangements in which certain
+                  groups are systematically selected
+                  for risky research because they are
+                  readily available, disadvantaged
+                  or easier to manipulate.
+                </p>
+                <div class="principle-rules">
+                  <div class="rule">
+                    <strong>Fair distribution</strong>
+                    <span>Research benefits and burdens should not be allocated arbitrarily.</span>
+                  </div>
+                  <div class="rule">
+                    <strong>Equal treatment where appropriate</strong>
+                    <span>Distinctions require justification rather than prejudice or convenience.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="applications">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">PART C</p>
+              <h2>Three practical applications</h2>
+            </div>
+            <span class="section-index">04</span>
+          </div>
+          <div class="translation-note">
+            <p>
+              <strong>The key move:</strong> the report
+              translates abstract ethical principles
+              into concrete standards for research.
+              Respect for persons informs consent,
+              beneficence informs risk and benefit
+              assessment, and justice informs
+              the selection of research subjects.
+            </p>
+          </div>
+
+          <div class="application-grid">
+            <div class="application app-consent">
+              <div class="application-head">
+                <div class="application-icon">01</div>
+                <div>
+                  <h3>Informed consent</h3>
+                  <span>RESPECT FOR PERSONS</span>
+                </div>
+              </div>
+              <p>
+                Participants should have the opportunity
+                to decide whether or not to participate.
+                The report identifies three elements
+                that must be present in an adequate
+                consent process.
+              </p>
+              <div class="application-points">
+                <div class="app-point">
+                  <strong>Information</strong>
+                  <span>Participants should receive relevant information about procedures, purposes, risks, benefits and withdrawal.</span>
+                </div>
+                <div class="app-point">
+                  <strong>Comprehension</strong>
+                  <span>Information must be communicated in a way that participants can understand.</span>
+                </div>
+                <div class="app-point">
+                  <strong>Voluntariness</strong>
+                  <span>Consent must be freely given, without coercion or undue influence.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="application app-risk">
+              <div class="application-head">
+                <div class="application-icon">02</div>
+                <div>
+                  <h3>Assessment of risks and benefits</h3>
+                  <span>BENEFICENCE</span>
+                </div>
+              </div>
+              <p>
+                Research must be justified through
+                systematic assessment of possible
+                harms and anticipated benefits.
+                Researchers and review committees
+                share responsibility for evaluating
+                whether the research is properly
+                designed and whether the risks
+                are justified.
+              </p>
+              <div class="application-points">
+                <div class="app-point">
+                  <strong>Identify risks</strong>
+                  <span>Consider the probability and magnitude of possible harm.</span>
+                </div>
+                <div class="app-point">
+                  <strong>Reduce exposure</strong>
+                  <span>Limit risks to those necessary to achieve the research objective.</span>
+                </div>
+                <div class="app-point">
+                  <strong>Justify the design</strong>
+                  <span>Assess whether human subjects are necessary and whether expected benefits justify risks.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="application app-selection">
+              <div class="application-head">
+                <div class="application-icon">03</div>
+                <div>
+                  <h3>Selection of research subjects</h3>
+                  <span>JUSTICE</span>
+                </div>
+              </div>
+              <p>
+                The selection of participants must
+                be fair both at the individual and
+                social levels. Researchers should
+                not select participants simply
+                because they are convenient,
+                disadvantaged or easily manipulated.
+              </p>
+              <div class="application-points">
+                <div class="app-point">
+                  <strong>Individual justice</strong>
+                  <span>Do not unfairly offer benefits to favoured groups or assign risks to undesirable groups.</span>
+                </div>
+                <div class="app-point">
+                  <strong>Social justice</strong>
+                  <span>Consider whether particular classes of people should bear additional research burdens.</span>
+                </div>
+                <div class="app-point">
+                  <strong>Fair procedures</strong>
+                  <span>Selection criteria should be connected to the research problem and ethically justified.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="mapping">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE REPORT'S INTERNAL LOGIC</p>
+              <h2>Principle to practical requirement</h2>
+            </div>
+            <span class="section-index">05</span>
+          </div>
+          <div class="mapping">
+            <h3>How the framework translates into research decisions</h3>
+            <p>
+              Each application is grounded in a
+              corresponding ethical principle.
+            </p>
+            <div class="map-row">
+              <div class="map-principle">
+                Respect for persons
+                <small>Autonomy and protection</small>
+              </div>
+              <div class="map-arrow">→</div>
+              <div class="map-application">Informed consent</div>
+            </div>
+            <div class="map-row">
+              <div class="map-principle">
+                Beneficence
+                <small>Do no harm and promote well-being</small>
+              </div>
+              <div class="map-arrow">→</div>
+              <div class="map-application">Assessment of risks and benefits</div>
+            </div>
+            <div class="map-row">
+              <div class="map-principle">
+                Justice
+                <small>Fair distribution</small>
+              </div>
+              <div class="map-arrow">→</div>
+              <div class="map-application">Selection of research subjects</div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:13px;">
+            <p>
+              This mapping is the report's central
+              organising logic. It gives researchers
+              a way to move from broad moral
+              commitments to identifiable decisions
+              about how research should be conducted.
+              The principles are interconnected,
+              but each highlights a different
+              ethical problem that must be addressed.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section" id="tensions">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">ETHICAL JUDGEMENT</p>
+              <h2>Why principles do not eliminate dilemmas</h2>
+            </div>
+            <span class="section-index">06</span>
+          </div>
+          <div class="card">
+            <p>
+              The Belmont Report does not present
+              its principles as a mechanical formula
+              that automatically resolves every
+              ethical problem. The principles can
+              generate competing obligations, and
+              difficult cases require judgement.
+            </p>
+            <p>
+              Respect for persons illustrates this
+              tension. Autonomy suggests that
+              individuals should be free to volunteer
+              for research. Yet people with diminished
+              autonomy may require protection from
+              coercion or undue influence. The
+              example of prisoners captures this
+              dilemma: excluding them from research
+              may deny their autonomy, while allowing
+              participation without safeguards may
+              expose them to exploitation.
+            </p>
+            <p>
+              Beneficence also involves difficult
+              judgements. Risks cannot always be
+              eliminated, and research may promise
+              substantial benefits while exposing
+              participants to possible harm. The
+              report therefore calls for systematic
+              assessment rather than assuming that
+              either all risk is unacceptable or
+              anticipated benefits automatically
+              justify exposure.
+            </p>
+          </div>
+          <div class="reflection-grid" style="margin-top:13px;">
+            <div class="reflection">
+              <strong>Autonomy versus protection</strong>
+              <p>
+                When does protecting a participant
+                become an unjustified restriction
+                of their ability to choose?
+              </p>
+            </div>
+            <div class="reflection">
+              <strong>Knowledge versus harm</strong>
+              <p>
+                What level of risk can be justified
+                by the potential value of research?
+              </p>
+            </div>
+            <div class="reflection">
+              <strong>Fairness versus convenience</strong>
+              <p>
+                Are participants selected because
+                they are relevant to the research,
+                or because they are easy to recruit?
+              </p>
+            </div>
+            <div class="reflection">
+              <strong>Individual versus social justice</strong>
+              <p>
+                Can individually fair treatment
+                still reproduce broader inequalities
+                in the distribution of research burdens?
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="concepts">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">CONCEPTUAL TOOLKIT</p>
+              <h2>Core concepts</h2>
+            </div>
+            <span class="section-index">07</span>
+          </div>
+          <div class="concept-grid">
+            <div class="concept">
+              <h3>Respect for persons</h3>
+              <p>
+                The obligation to recognise individuals
+                as autonomous agents and protect
+                those with diminished autonomy.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Beneficence</h3>
+              <p>
+                The obligation to avoid harm and
+                maximise possible benefits while
+                minimising possible harms.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Justice</h3>
+              <p>
+                Fairness in the distribution of
+                research burdens and benefits.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Informed consent</h3>
+              <p>
+                A process based on information,
+                comprehension and voluntariness.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Coercion</h3>
+              <p>
+                Pressure or threats that undermine
+                a person's freedom to decide
+                whether to participate.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Undue influence</h3>
+              <p>
+                Excessive or inappropriate inducement
+                that compromises voluntary choice.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Risk-benefit assessment</h3>
+              <p>
+                Systematic evaluation of the
+                probability and magnitude of
+                possible harms and anticipated benefits.
+              </p>
+            </div>
+            <div class="concept">
+              <h3>Individual and social justice</h3>
+              <p>
+                Fairness in the treatment of
+                individual participants and in
+                the distribution of burdens
+                across social groups.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="takeaway" id="takeaway">
+          <p class="section-kicker">THE CENTRAL TAKEAWAY</p>
+          <h2>Ethical research requires more than obtaining permission.</h2>
+          <p>
+            The Belmont Report establishes a
+            framework for thinking about the
+            responsibilities researchers owe
+            to human participants. Respect for
+            persons requires meaningful autonomy
+            and protection. Beneficence requires
+            researchers to minimise harm and
+            justify risks. Justice requires fair
+            selection and distribution of research
+            burdens and benefits. Together, the
+            principles connect the ethics of
+            individual participation to the wider
+            social consequences of knowledge
+            production. Ethical research is
+            therefore not simply a procedural
+            requirement, but a question of how
+            research relationships and their
+            consequences are organised.
+          </p>
+        </section>
+
+        <footer class="source-footer">
+          <strong>Source</strong><br>
+          National Commission for the Protection of Human
+          Subjects of Biomedical and Behavioral Research.
+          (1979). <em>The Belmont Report: Ethical Principles
+          and Guidelines for the Protection of Human Subjects
+          of Research.</em>
+          <br><br>
+          Official text:
+          <a href="https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html" target="_blank" rel="noopener noreferrer">U.S. Department of Health and Human Services</a>.
+          <br><br>
+          <a href="../index.html">← Back to course readings</a>
+        </footer>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
