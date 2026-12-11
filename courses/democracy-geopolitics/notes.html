@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,7 +25,29 @@
     .reading-arrow { color:#64816e; font-size:19px; }
     .reading-card:hover { border-color:#cbdacf; transform:translateY(-2px); }
     .reading-card { transition:transform .2s,border-color .2s; }
-    .note-count { background:#edf3ef; color:#587562; border-radius:20px; padding:5px 10px; font-size:10px; white-space:nowrap; }
+    .reading-card.grimm { border-color:#d5e2d8; background:#fbfdfb; }
+    .reading-card.grimm .reading-arrow { color:#64816e; }
+    .reading-connection {
+      margin:10px 0 18px;
+      padding:15px 18px;
+      background:#edf3ef;
+      border-radius:14px;
+      border:1px solid #e0e9e2;
+    }
+    .reading-connection .connection-label {
+      color:#587562;
+      font-size:9px;
+      font-weight:800;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      margin-bottom:6px;
+    }
+    .reading-connection p {
+      color:#52675a;
+      font-size:12px;
+      line-height:1.65;
+      margin:0;
+    }
     .library-note { background:#e8effa; border-radius:18px; padding:20px; margin-bottom:30px; }
     .library-note p { color:#60718b; font-size:13px; }
     @media(max-width:750px) {
@@ -65,7 +86,6 @@
       <aside class="notes-sidebar">
         <p>JUMP TO SECTION</p>
         <nav>
-          <a href="cheat-sheet.html">Cheat Sheet</a>
           <a href="#foundations">Foundations</a>
           <a href="#historical">Historical legacies</a>
           <a href="#divides">Political divides</a>
@@ -78,24 +98,38 @@
       </aside>
 
       <div>
-        <a class="reading-card" href="cheat-sheet.html">
-          <div>
-            <h3>Cheat Sheet</h3>
-            <p>Course-wide revision guide</p>
-          </div>
-          <span class="reading-arrow">↗</span>
-        </a>
-
         <section class="week-section" id="foundations">
-          <div class="week-heading"><h2>Foundations</h2><span class="week-label">Sessions 1–2</span></div>
+          <div class="week-heading">
+            <h2>Foundations</h2>
+            <span class="week-label">Sessions 1–2</span>
+          </div>
 
           <a class="reading-card" href="notes/levitsky-way.html">
-            <div><h3>Levitsky & Way (2006)</h3><p>Linkage, leverage and regime change</p></div>
+            <div>
+              <h3>Levitsky & Way (2006)</h3>
+              <p>Linkage, leverage and regime change</p>
+            </div>
+            <span class="reading-arrow">↗</span>
+          </a>
+
+          <div class="reading-connection">
+            <p class="connection-label">A conceptual extension</p>
+            <p>Grimm & Weiffen build on the linkage–leverage debate by bringing domestic elites and their agency into the analysis. External influence is not simply imposed: domestic actors can negotiate, reshape and resist reform, while also influencing external actors themselves.</p>
+          </div>
+
+          <a class="reading-card grimm" href="notes/grimm-weiffen.html">
+            <div>
+              <h3>Grimm & Weiffen (2018)</h3>
+              <p>Domestic elites, external actors and the dynamics of post-conflict democratisation</p>
+            </div>
             <span class="reading-arrow">↗</span>
           </a>
 
           <a class="reading-card" href="notes/mead.html">
-            <div><h3>Mead (2014)</h3><p>The return of geopolitics and revisionist powers</p></div>
+            <div>
+              <h3>Mead (2014)</h3>
+              <p>The return of geopolitics and revisionist powers</p>
+            </div>
             <span class="reading-arrow">↗</span>
           </a>
         </section>
