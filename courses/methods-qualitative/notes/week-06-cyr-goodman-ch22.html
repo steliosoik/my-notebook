@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kim | Locating and Working with Historical Data</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" href="../../../favicon.svg">
+  <style>
+    :root {
+      --page: #f4f5f2;
+      --card: #fff;
+      --ink: #252b29;
+      --muted: #737c77;
+      --line: #e6eae5;
+      --green: #668c78;
+      --green-soft: #edf4ef;
+      --blue: #718ba9;
+      --blue-soft: #eef3f8;
+      --purple: #927ca8;
+      --purple-soft: #f3eff7;
+      --amber: #b28a52;
+      --amber-soft: #f8f2e8;
+      --red: #b87570;
+      --red-soft: #f8eeee;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+
+    .nav { display: flex; gap: 19px; flex-wrap: wrap; }
+
+    .nav a {
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav a:hover { color: var(--green); }
+
+    main {
+      max-width: 900px;
+      margin: 42px auto 80px;
+      padding: 0 24px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 45px);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      margin: 0 0 12px;
+    }
+
+    .subtitle { color: var(--muted); font-size: 15px; margin: 0; }
+
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 22px 0 29px;
+    }
+
+    .pill {
+      background: #e9ede8;
+      color: #5d6961;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #edf4ef, #eef3f8 65%, #f5f0f7);
+      border: 1px solid #e6ebe6;
+      border-radius: 24px;
+      padding: 29px;
+      margin-bottom: 22px;
+    }
+
+    .hero-label, .small-label {
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .11em;
+      margin-bottom: 9px;
+    }
+
+    .hero h2 {
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      margin: 0 0 10px;
+      max-width: 720px;
+    }
+
+    .hero p { color: #59645d; font-size: 14px; margin: 0; }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin: 18px 0;
+      box-shadow: 0 5px 18px rgba(31,45,35,.025);
+    }
+
+    .section h2 {
+      font-size: 19px;
+      letter-spacing: -.025em;
+      margin: 0 0 12px;
+    }
+
+    .section h3 { font-size: 14px; margin: 18px 0 7px; }
+
+    p { font-size: 13.5px; color: #4e5852; margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    .question-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-top: 16px;
+    }
+
+    .question {
+      padding: 18px;
+      border-radius: 15px;
+      background: var(--blue-soft);
+      border: 1px solid #e0e9f1;
+    }
+
+    .question:nth-child(2) {
+      background: var(--purple-soft);
+      border-color: #e9e1ef;
+    }
+
+    .question strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .question p { font-size: 12px; margin: 0; }
+
+    .archive-types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-top: 16px;
+    }
+
+    .archive-type {
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 17px;
+      background: #fafaf9;
+    }
+
+    .archive-type h3 { margin: 0 0 7px; font-size: 13px; }
+    .archive-type p { font-size: 12px; margin: 0; }
+
+    .hierarchy {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .level {
+      text-align: center;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 750;
+      border: 1px solid;
+    }
+
+    .level.collection { width: 100%; background: #f0f4f0; border-color: #dfe8df; color: #587361; }
+    .level.fonds { width: 85%; background: var(--blue-soft); border-color: #e0e9f1; color: #627e9d; }
+    .level.series { width: 70%; background: var(--purple-soft); border-color: #e9e1ef; color: #806b96; }
+    .level.file { width: 55%; background: var(--amber-soft); border-color: #efe4d2; color: #98764a; }
+    .level.item { width: 40%; background: var(--green-soft); border-color: #dfe9e1; color: #56715f; }
+
+    .level span {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      margin-top: 2px;
+      opacity: .85;
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .workflow-step {
+      position: relative;
+      border: 1px solid var(--line);
+      background: #f8f9f7;
+      border-radius: 14px;
+      padding: 14px 11px;
+      text-align: center;
+    }
+
+    .workflow-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -12px;
+      top: 36%;
+      color: #94a097;
+      font-size: 15px;
+      z-index: 2;
+    }
+
+    .workflow-step strong { display: block; font-size: 11px; margin-bottom: 5px; }
+    .workflow-step span { display: block; font-size: 10px; color: var(--muted); line-height: 1.45; }
+
+    .bias-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-top: 16px;
+    }
+
+    .bias {
+      border-radius: 15px;
+      padding: 17px;
+      border: 1px solid;
+    }
+
+    .bias.source { background: var(--blue-soft); border-color: #e0e9f1; }
+    .bias.survival { background: var(--purple-soft); border-color: #e9e1ef; }
+    .bias.reinforcement { background: var(--amber-soft); border-color: #efe4d2; }
+    .bias.transfer { background: var(--red-soft); border-color: #f0dfdd; }
+    .bias.digitisation { background: var(--green-soft); border-color: #dfe9e1; }
+
+    .bias h3 { margin: 0 0 7px; font-size: 14px; }
+    .bias p { font-size: 12px; margin: 0 0 9px; }
+
+    .bias .stage {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      opacity: .8;
+    }
+
+    .bias:last-child { grid-column: 1 / -1; }
+
+    .bias-flow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .bias-flow span {
+      background: #f4f5f2;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 10px;
+      color: #66716a;
+      font-weight: 700;
+    }
+
+    .bias-flow b { color: #a0aaa2; font-size: 12px; }
+
+    .example {
+      background: #f8f9f7;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 15px;
+    }
+
+    .example h3 { margin: 0 0 8px; font-size: 14px; }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .example-cell {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .example-cell strong { display: block; font-size: 11px; margin-bottom: 5px; }
+    .example-cell p { font-size: 11px; margin: 0; }
+
+    .digital {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-top: 15px;
+    }
+
+    .digital-card {
+      border-radius: 15px;
+      padding: 17px;
+    }
+
+    .digital-card.promise { background: var(--green-soft); border: 1px solid #dfe9e1; }
+    .digital-card.pitfall { background: var(--amber-soft); border: 1px solid #efe4d2; }
+    .digital-card h3 { margin: 0 0 7px; font-size: 13px; }
+    .digital-card p { font-size: 12px; margin: 0; }
+
+    .concept-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 22px;
+    }
+
+    .concept {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .concept strong { display: block; color: #3e5948; font-size: 12px; margin-bottom: 3px; }
+    .concept span { display: block; color: #69736d; font-size: 11px; line-height: 1.5; }
+
+    .takeaway {
+      background: #293a31;
+      color: #f3f6f2;
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin-top: 20px;
+    }
+
+    .takeaway .small-label { color: #a9c5b3; }
+    .takeaway p { color: #e2eae4; font-size: 14px; line-height: 1.65; }
+
+    .source-note {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    @media (max-width: 650px) {
+      main { margin-top: 28px; padding: 0 15px; }
+      .topbar-inner { padding: 12px 15px; align-items: flex-start; }
+      .nav { gap: 10px; }
+      .nav a { font-size: 11px; }
+      .section { padding: 20px; }
+      .hero { padding: 23px; }
+      .question-pair, .archive-types, .bias-grid, .example-grid,
+      .digital, .concept-list { grid-template-columns: 1fr; }
+      .bias:last-child { grid-column: auto; }
+      .workflow { grid-template-columns: 1fr 1fr; }
+      .workflow-step:nth-child(2)::after { display: none; }
+      .level.collection { width: 100%; }
+      .level.fonds { width: 92%; }
+      .level.series { width: 84%; }
+      .level.file { width: 76%; }
+      .level.item { width: 68%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../index.html">My Notebook</a>
+      <nav class="nav">
+        <a href="../index.html">Course</a>
+        <a href="../cheat-sheet.html">Cheat Sheet</a>
+        <a href="../syllabus.html">Syllabus</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Methods in Political Science · Week 06</div>
+    <h1>Locating and Working with Historical Data</h1>
+    <p class="subtitle">Diana S. Kim · Chapter 22 · <em>Doing Good Qualitative Research</em> (2024)</p>
+
+    <div class="meta">
+      <span class="pill">Archival research</span>
+      <span class="pill">Historical evidence</span>
+      <span class="pill">Source criticism</span>
+      <span class="pill">Archival bias</span>
+    </div>
+
+    <section class="hero">
+      <div class="hero-label">The central argument</div>
+      <h2>An archive is not a neutral container of the past. It is the product of decisions about what was recorded, collected, classified and preserved.</h2>
+      <p>Historical data can reveal institutional behaviour, social relations and political processes that are difficult to observe directly. But archival records are partial and structured by the circumstances of their creation and preservation. Researchers must therefore understand the archive before interpreting its documents, and build a transparent analytical collection of their own.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">01 · The archive as a constructed record</div>
+      <h2>Two questions should accompany every document</h2>
+      <p>Kim begins by broadening what counts as an archive. It may be a physical repository, a digital collection or, in a more abstract sense, a form of collective memory. Archives can collect their own institutional records or serve as external repositories for records created elsewhere. They can also be official or informal.</p>
+
+      <div class="question-pair">
+        <div class="question">
+          <strong>Why was this record created?</strong>
+          <p>Who produced it, for what audience, under what institutional conditions and with what purpose?</p>
+        </div>
+        <div class="question">
+          <strong>Who decided to preserve it?</strong>
+          <p>Which institutions or individuals selected, classified, transferred and retained the record?</p>
+        </div>
+      </div>
+
+      <p style="margin-top:15px;">These questions matter because records are not simply transparent windows into past events. Their contents reflect the interests and purposes of their creators. Their survival reflects later decisions about what was worth keeping. An archive can preserve detailed accounts of people who rarely left written records, while simultaneously reproducing the perspective of the institution that documented them.</p>
+
+      <h3>Different kinds of archives</h3>
+      <div class="archive-types">
+        <div class="archive-type">
+          <h3>Institutional archive</h3>
+          <p>An organisation collects and preserves its own records, such as a company maintaining its internal correspondence and administrative files.</p>
+        </div>
+        <div class="archive-type">
+          <h3>External repository</h3>
+          <p>An institution receives and preserves records produced by other organisations, such as a national archive holding government agency records.</p>
+        </div>
+        <div class="archive-type">
+          <h3>Official archive</h3>
+          <p>Records produced and preserved through formal institutional arrangements, often organised by agencies and professional archivists.</p>
+        </div>
+        <div class="archive-type">
+          <h3>Informal archive</h3>
+          <p>Unmapped or non-systematised collections of materials kept by individuals and groups in the areas being studied.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">02 · Understanding archival structure</div>
+      <h2>Documents exist within a hierarchy</h2>
+      <p>Kim stresses the importance of understanding provenance and original order. Records are organised according to how they originated and how their creators arranged them, not necessarily in chronological, alphabetical or geographical order. A document's location within this structure is part of the evidence needed to interpret it.</p>
+
+      <div class="hierarchy">
+        <div class="level collection">Collection <span>A broad grouping of records</span></div>
+        <div class="level fonds">Fonds / Record group <span>Records sharing a common provenance</span></div>
+        <div class="level series">Series / Subseries <span>Groups of records organised by the creator</span></div>
+        <div class="level file">File <span>A folder or grouping of related records</span></div>
+        <div class="level item">Item <span>An individual archival record</span></div>
+      </div>
+
+      <p style="margin-top:16px;">The hierarchy helps researchers understand what an individual document represents and what surrounding records may exist. An item cannot always be interpreted independently of its file, series, fonds or collection. Removing it from that structure risks losing information about its production and institutional function.</p>
+
+      <div class="insight" style="background:#eef3f8;border-left-color:#718ba9;">Provenance preserves the relationship between records and their creator. Original order preserves the arrangement established by that creator. Both help researchers reconstruct the institutional context in which documents were produced.</div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">03 · Locating historical data</div>
+      <h2>Work backwards from existing scholarship</h2>
+      <p>Kim recommends beginning pragmatically. Rather than approaching an unfamiliar archive without a plan, researchers can use existing historical scholarship to identify relevant collections and repositories.</p>
+
+      <div class="workflow">
+        <div class="workflow-step">
+          <strong>Read widely</strong>
+          <span>Understand existing histories and historiographical debates.</span>
+        </div>
+        <div class="workflow-step">
+          <strong>Trace sources</strong>
+          <span>Inspect the primary sources cited by influential studies.</span>
+        </div>
+        <div class="workflow-step">
+          <strong>Locate records</strong>
+          <span>Identify repositories, collections, series and item references.</span>
+        </div>
+        <div class="workflow-step">
+          <strong>Investigate structure</strong>
+          <span>Establish the scope and organisation of the records.</span>
+        </div>
+      </div>
+
+      <p>Researchers should consult finding aids, indexes, archival catalogues and research guides. These tools provide information about the structure and contents of collections, although they must also be read critically: they are themselves products of archival classification and interpretation. Archivists and subject specialists can provide important knowledge about the collection's history and limitations.</p>
+
+      <h3>Why document sampling is difficult</h3>
+      <p>It is tempting to treat an archive as a population of documents from which a representative sample can simply be selected. Kim warns that this is difficult without knowing the record hierarchy and the temporal and geographical coverage of the relevant files, series and collections. A document that appears relevant may represent only a narrow part of a much larger record system.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">04 · Working with historical data</div>
+      <h2>Build an archive within the archive</h2>
+      <p>Researchers inevitably reorganise archival material to answer their own questions. Kim describes this as constructing an archive within an archive: selecting, recording and transforming documents into a form suitable for analysis. This process should preserve enough information about the original records to make the research traceable.</p>
+
+      <h3>Chronology as an analytical tool</h3>
+      <p>Kim illustrates this through research on colonial Burma and opium regulation. A researcher encounters records from different years, some relevant and others apparently unrelated. Rather than recording only the documents that support the argument, she logs all records consulted, including those that seem irrelevant. The notes identify dates, short descriptions, file numbers and series.</p>
+
+      <div class="example">
+        <h3>From archival record to research timeline</h3>
+        <div class="example-grid">
+          <div class="example-cell">
+            <strong>1889 and 1890</strong>
+            <p>Records concern territorial changes following the Third Anglo-Burman War. They are logged, even though they do not appear directly relevant to the research question.</p>
+          </div>
+          <div class="example-cell">
+            <strong>1906</strong>
+            <p>Correspondence concerns a proposed colony-wide policy restricting opium availability to Burmans. The researcher takes more detailed notes and may digitise the documents.</p>
+          </div>
+        </div>
+      </div>
+
+      <p>The timeline created by the researcher is not the same as the archive's own chronology. It is an analytical reconstruction that can be extended across periods or geographical locations. It can later support process tracing by helping establish the sequence of events and identify potential causal mechanisms.</p>
+
+      <h3>Record absences as well as discoveries</h3>
+      <p>Recording irrelevant documents and missing expected evidence helps guard against cherry-picking. An absence may be theoretically significant, but it may also reflect poor preservation, cataloguing decisions or an incomplete collection. Researchers should investigate before interpreting silence as evidence that an event did not occur.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">05 · The five archival biases</div>
+      <h2>Bias can enter at every stage</h2>
+      <p>Kim identifies five recurring forms of archival bias. They arise at different stages, from the creation of records to their eventual digitisation and use by researchers.</p>
+
+      <div class="bias-flow">
+        <span>Record creation</span><b>→</b>
+        <span>Preservation</span><b>→</b>
+        <span>Research selection</span><b>→</b>
+        <span>Transfer and cataloguing</span><b>→</b>
+        <span>Digitisation</span>
+      </div>
+
+      <div class="bias-grid">
+        <div class="bias source">
+          <div class="stage">Stage 01 · Creation</div>
+          <h3>Source bias</h3>
+          <p>Records reflect who has the power and resources to produce them. Governments and powerful organisations often generate more documentary material than marginalised groups.</p>
+        </div>
+        <div class="bias survival">
+          <div class="stage">Stage 02 · Preservation</div>
+          <h3>Survival bias</h3>
+          <p>Records are lost or destroyed in non-random ways. What survives may systematically overrepresent certain institutions, periods or actors.</p>
+        </div>
+        <div class="bias reinforcement">
+          <div class="stage">Stage 03 · Research</div>
+          <h3>Reinforcement bias</h3>
+          <p>Researchers collect records that confirm their expectations while neglecting other collections or material that might challenge their argument.</p>
+        </div>
+        <div class="bias transfer">
+          <div class="stage">Stage 04 · Acquisition</div>
+          <h3>Transfer bias</h3>
+          <p>Records acquired and catalogued by archives reflect unequal power, wealth and privilege, as well as the institutional interests of the archive itself.</p>
+        </div>
+        <div class="bias digitisation">
+          <div class="stage">Stage 05 · Digital access</div>
+          <h3>Digitisation bias</h3>
+          <p>Selective digitisation can amplify transfer bias. Records made available online may be mistaken for a comprehensive representation of the archive.</p>
+        </div>
+      </div>
+
+      <div class="insight">Archival bias is not a reason to dismiss historical records. It is a reason to contextualise them, identify the processes that produced their limitations and specify which inferences the surviving evidence can support.</div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">06 · The digital turn</div>
+      <h2>More access does not automatically mean better evidence</h2>
+      <p>Digitisation has transformed historical research. Remote access, full-text search and improved optical character recognition make it easier to locate records across multiple repositories, languages and geographical locations. These developments reduce the time and resources required to identify and collect historical material.</p>
+
+      <div class="digital">
+        <div class="digital-card promise">
+          <h3>The promise</h3>
+          <p>Remote access, searchable collections, easier comparison across repositories and the possibility of large-scale historical research.</p>
+        </div>
+        <div class="digital-card pitfall">
+          <h3>The pitfall</h3>
+          <p>Researchers may mistake searchable digital records for the whole archive, overlook institutional structure and reproduce biases in what was selected for digitisation.</p>
+        </div>
+      </div>
+
+      <p>Digital abundance can also encourage researchers to collect documents too quickly, without learning how the archive is organised. The ease of finding a document does not establish its representativeness, context or evidentiary value. Digital access should therefore supplement, not replace, archival source criticism.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">Core concepts</div>
+      <h2>Key terminology</h2>
+      <div class="concept-list">
+        <div class="concept">
+          <strong>Archive</strong>
+          <span>A physical, digital or more abstract repository of records and materials through which aspects of the past are preserved.</span>
+        </div>
+        <div class="concept">
+          <strong>Official archive</strong>
+          <span>A collection primarily produced and preserved through formal institutional arrangements.</span>
+        </div>
+        <div class="concept">
+          <strong>Informal archive</strong>
+          <span>An unmapped or non-systematised collection of materials kept by individuals or groups in the area being studied.</span>
+        </div>
+        <div class="concept">
+          <strong>Provenance</strong>
+          <span>The principle of maintaining the integrity of records by preserving their relationship to their original creator.</span>
+        </div>
+        <div class="concept">
+          <strong>Original order</strong>
+          <span>The arrangement of records established by their creator and maintained by the archive.</span>
+        </div>
+        <div class="concept">
+          <strong>Fonds</strong>
+          <span>A body of records sharing a common provenance, often corresponding to a particular creator or institution.</span>
+        </div>
+        <div class="concept">
+          <strong>Finding aid</strong>
+          <span>A descriptive tool that helps researchers understand and locate material within an archival collection.</span>
+        </div>
+        <div class="concept">
+          <strong>Archive within an archive</strong>
+          <span>The researcher's own curated collection of records selected and organised for a particular analytical purpose.</span>
+        </div>
+        <div class="concept">
+          <strong>Source bias</strong>
+          <span>Bias resulting from unequal capacities to produce records in the first place.</span>
+        </div>
+        <div class="concept">
+          <strong>Survival bias</strong>
+          <span>Bias resulting from non-random loss or destruction of records.</span>
+        </div>
+        <div class="concept">
+          <strong>Reinforcement bias</strong>
+          <span>Selective collection of records that confirm the researcher's expectations or hypotheses.</span>
+        </div>
+        <div class="concept">
+          <strong>Transfer bias</strong>
+          <span>Bias arising from unequal processes of acquisition and cataloguing by archival institutions.</span>
+        </div>
+        <div class="concept">
+          <strong>Digitisation bias</strong>
+          <span>Bias introduced or amplified by selective digitisation and unequal online availability.</span>
+        </div>
+        <div class="concept">
+          <strong>Archival silence</strong>
+          <span>An absence or omission in the historical record that may reflect power, record-keeping practices or preservation decisions.</span>
+        </div>
+        <div class="concept">
+          <strong>Negative evidence</strong>
+          <span>The absence of an expected record or event, which requires investigation before it can support an inference.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <div class="small-label">The takeaway</div>
+      <p>Archival research is not simply the collection of documents from the past. It is an analytical process of understanding how records were created, organised, preserved, transferred and made accessible. Researchers must learn the structure of the archive, maintain a transparent record of their own selection decisions, and distinguish meaningful absences from the consequences of archival bias. The objective is not to eliminate the limitations of historical data, but to understand them well enough to make defensible claims about the past.</p>
+    </section>
+
+    <div class="source-note">
+      Source: Diana S. Kim, “Locating and Working with Historical Data,” ch.22, in Jennifer Cyr and Sara Wallace Goodman (eds.), <em>Doing Good Qualitative Research</em> (Oxford University Press, 2024), pp. 256–263.
+    </div>
+  </main>
+</body>
+</html>
