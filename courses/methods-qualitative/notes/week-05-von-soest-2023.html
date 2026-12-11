@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Von Soest | Expert Interviews</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="icon" href="../../../favicon.svg">
+  <style>
+    :root {
+      --page: #f4f5f2;
+      --card: #fff;
+      --ink: #252b29;
+      --muted: #737c77;
+      --line: #e6eae5;
+      --green: #668c78;
+      --green-soft: #edf4ef;
+      --blue: #718ba9;
+      --blue-soft: #eef3f8;
+      --purple: #927ca8;
+      --purple-soft: #f3eff7;
+      --amber: #b28a52;
+      --amber-soft: #f8f2e8;
+      --red: #b87570;
+      --red-soft: #f8eeee;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+
+    .nav { display: flex; gap: 19px; flex-wrap: wrap; }
+
+    .nav a {
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav a:hover { color: var(--green); }
+
+    main {
+      max-width: 900px;
+      margin: 42px auto 80px;
+      padding: 0 24px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 45px);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      margin: 0 0 12px;
+    }
+
+    .subtitle { color: var(--muted); font-size: 15px; margin: 0; }
+
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 22px 0 29px;
+    }
+
+    .pill {
+      background: #e9ede8;
+      color: #5d6961;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #eaf2ec, #eef3f8 65%, #f5f0f7);
+      border: 1px solid #e6ebe6;
+      border-radius: 24px;
+      padding: 29px;
+      margin-bottom: 22px;
+    }
+
+    .hero-label, .small-label {
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .11em;
+      margin-bottom: 9px;
+    }
+
+    .hero h2 {
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      margin: 0 0 10px;
+      max-width: 700px;
+    }
+
+    .hero p { color: #59645d; font-size: 14px; margin: 0; }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin: 18px 0;
+      box-shadow: 0 5px 18px rgba(31,45,35,.025);
+    }
+
+    .section h2 {
+      font-size: 19px;
+      letter-spacing: -.025em;
+      margin: 0 0 12px;
+    }
+
+    .section h3 { font-size: 14px; margin: 18px 0 7px; }
+
+    p { font-size: 13.5px; color: #4e5852; margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    .expert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 17px;
+    }
+
+    .expert {
+      border-radius: 17px;
+      padding: 19px;
+    }
+
+    .expert.inside { background: var(--blue-soft); border: 1px solid #e0e9f1; }
+    .expert.outside { background: var(--purple-soft); border: 1px solid #e9e1ef; }
+
+    .expert .kind {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 7px;
+      color: #687d91;
+    }
+
+    .expert.outside .kind { color: #806b96; }
+
+    .expert h3 { margin: 0 0 8px; font-size: 17px; }
+    .expert p { font-size: 12px; margin: 0 0 10px; }
+
+    .expert ul {
+      padding-left: 17px;
+      margin: 8px 0 0;
+      color: #56616a;
+      font-size: 11px;
+    }
+
+    .expert li { margin: 4px 0; }
+
+    .bridge {
+      text-align: center;
+      margin: 13px auto 0;
+      color: #68736c;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .bridge span {
+      display: inline-block;
+      background: var(--green-soft);
+      border: 1px solid #e0eae2;
+      padding: 8px 13px;
+      border-radius: 999px;
+    }
+
+    .function-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .function {
+      background: #f8f9f7;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .function strong { display: block; font-size: 12px; margin-bottom: 5px; }
+    .function p { font-size: 12px; margin: 0; }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 19px 0 14px;
+    }
+
+    .pipeline-step {
+      text-align: center;
+      padding: 15px 10px;
+      background: #f7f8f6;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      position: relative;
+    }
+
+    .pipeline-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -12px;
+      top: 37%;
+      color: #94a097;
+      font-size: 16px;
+      z-index: 2;
+    }
+
+    .pipeline-step strong { display: block; font-size: 11px; margin-bottom: 4px; }
+    .pipeline-step span { display: block; font-size: 10px; color: var(--muted); line-height: 1.4; }
+
+    .bias-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-top: 15px;
+    }
+
+    .bias {
+      border-radius: 15px;
+      padding: 17px;
+    }
+
+    .bias.reactivity { background: var(--amber-soft); border: 1px solid #efe4d2; }
+    .bias.subjectivity { background: var(--red-soft); border: 1px solid #f0dfdd; }
+
+    .bias h3 { margin: 0 0 7px; font-size: 14px; }
+    .bias p { font-size: 12px; margin: 0; }
+
+    .response {
+      margin-top: 10px;
+      padding: 11px 13px;
+      background: rgba(255,255,255,.65);
+      border-radius: 10px;
+      font-size: 11px;
+      color: #655b4e;
+    }
+
+    .triangulation {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .triangulation-card {
+      background: #f7f8f6;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 17px;
+    }
+
+    .triangulation-card h3 { margin: 0 0 7px; font-size: 14px; }
+    .triangulation-card p { font-size: 12px; margin: 0; }
+
+    .quote-rule {
+      margin-top: 13px;
+      background: var(--green-soft);
+      border-left: 3px solid var(--green);
+      border-radius: 0 12px 12px 0;
+      padding: 13px 15px;
+      color: #4c6154;
+      font-size: 12px;
+    }
+
+    .method-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-top: 15px;
+    }
+
+    .method {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fafaf9;
+    }
+
+    .method strong { display: block; font-size: 12px; margin-bottom: 5px; }
+    .method p { font-size: 12px; margin: 0; }
+
+    .concept-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 22px;
+    }
+
+    .concept {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .concept strong { display: block; color: #3e5948; font-size: 12px; margin-bottom: 3px; }
+    .concept span { display: block; color: #69736d; font-size: 11px; line-height: 1.5; }
+
+    .takeaway {
+      background: #293a31;
+      color: #f3f6f2;
+      border-radius: 21px;
+      padding: 25px 27px;
+      margin-top: 20px;
+    }
+
+    .takeaway .small-label { color: #a9c5b3; }
+    .takeaway p { color: #e2eae4; font-size: 14px; line-height: 1.65; }
+
+    .source {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .source a { color: #64836f; text-decoration: none; }
+
+    @media (max-width: 650px) {
+      main { margin-top: 28px; padding: 0 15px; }
+      .topbar-inner { padding: 12px 15px; align-items: flex-start; }
+      .nav { gap: 10px; }
+      .nav a { font-size: 11px; }
+      .section { padding: 20px; }
+      .hero { padding: 23px; }
+      .expert-grid, .function-grid, .bias-grid, .triangulation,
+      .method-row, .concept-list { grid-template-columns: 1fr; }
+      .pipeline { grid-template-columns: 1fr 1fr; }
+      .pipeline-step:nth-child(2)::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../../index.html">My Notebook</a>
+      <nav class="nav">
+        <a href="../index.html">Course</a>
+        <a href="../cheat-sheet.html">Cheat Sheet</a>
+        <a href="../syllabus.html">Syllabus</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Methods in Political Science · Week 05</div>
+    <h1>Why Do We Speak to Experts?</h1>
+    <p class="subtitle">Christian von Soest · 2023 · Reviving the Strength of the Expert Interview Method</p>
+
+    <div class="meta">
+      <span class="pill">Expert interviews</span>
+      <span class="pill">Causal mechanisms</span>
+      <span class="pill">Evidence</span>
+      <span class="pill">Triangulation</span>
+    </div>
+
+    <section class="hero">
+      <div class="hero-label">The central argument</div>
+      <h2>Expert interviews are valuable not because experts automatically tell the truth, but because systematically selected and compared perspectives can reveal political processes that are otherwise difficult to observe.</h2>
+      <p>Von Soest defends the role of qualitative expert interviews in a discipline increasingly focused on causal inference. Interviews can uncover decision-making processes, connect macro-level structures with micro-level actions and provide context-specific knowledge. Their evidentiary value, however, depends on careful expert selection, reflexivity, bias management and systematic triangulation.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">01 · The architecture of expertise</div>
+      <h2>Inside experts and outside experts</h2>
+      <p>Von Soest proposes an encompassing understanding of expertise based on specialised knowledge or experience, rather than restricting the category to senior political elites. The crucial distinction is between those directly involved in a process and those who analyse it from outside.</p>
+
+      <div class="expert-grid">
+        <div class="expert inside">
+          <div class="kind">Inside expert · Actor</div>
+          <h3>Direct involvement</h3>
+          <p>People who participated in the political or institutional process under investigation.</p>
+          <ul>
+            <li>Policymakers and political elites</li>
+            <li>Administrators and civil servants</li>
+            <li>Campaigners, activists and other participants</li>
+            <li>Mid-level and lower-level officials</li>
+          </ul>
+          <p><strong>Strength:</strong> First-hand accounts, detailed knowledge and access to information not publicly available.</p>
+          <p><strong>Limitation:</strong> Memory lapses, self-protection, distortion and incentives to shape accounts of their own role.</p>
+        </div>
+
+        <div class="expert outside">
+          <div class="kind">Outside expert · Analyst</div>
+          <h3>Analytical distance</h3>
+          <p>People who study, assess or interpret the process without directly making the decisions in question.</p>
+          <ul>
+            <li>Academic researchers</li>
+            <li>Policy analysts</li>
+            <li>Specialist observers</li>
+            <li>Country or sector experts</li>
+          </ul>
+          <p><strong>Strength:</strong> Broader perspective, prior reflection and the ability to aggregate information from multiple sources.</p>
+          <p><strong>Limitation:</strong> Distance from the actual decision-making process and reliance on potentially distorted secondary accounts.</p>
+        </div>
+      </div>
+
+      <div class="bridge"><span>Combine both perspectives in one analytical framework</span></div>
+
+      <p style="margin-top:16px;">The distinction is heuristic, not absolute. Experts may occupy different positions over time, and their knowledge varies with their proximity to the process. Von Soest particularly warns against overlooking mid-level and lower-level insiders, who may possess detailed knowledge of implementation that senior officials lack.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">02 · What expert interviews do</div>
+      <h2>Four functions of expert knowledge</h2>
+      <p>Expert interviews can serve different analytical purposes. The appropriate selection of interviewees depends on what the research needs to establish.</p>
+
+      <div class="function-grid">
+        <div class="function">
+          <strong>Assessment</strong>
+          <p>Reconstruct and evaluate events, decisions or political processes, including how and why they unfolded.</p>
+        </div>
+        <div class="function">
+          <strong>Aggregation</strong>
+          <p>Combine fragmented information and weigh different sources to construct a broader account.</p>
+        </div>
+        <div class="function">
+          <strong>Anticipation</strong>
+          <p>Use specialised knowledge to assess likely developments and possible future trajectories.</p>
+        </div>
+        <div class="function">
+          <strong>Affirmation</strong>
+          <p>Confirm, qualify or challenge findings derived from other sources and research methods.</p>
+        </div>
+      </div>
+
+      <div class="quote-rule">These functions overlap. The point is to make the purpose of each interview explicit, rather than treating every expert conversation as an interchangeable source of information.</div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">03 · Constructing the evidence base</div>
+      <h2>From research question to interview corpus</h2>
+      <p>Expert interviews are generally based on purposive selection rather than random sampling. Researchers should identify the knowledge needed to answer the research question and then select people whose experience or expertise can provide it.</p>
+
+      <div class="pipeline">
+        <div class="pipeline-step">
+          <strong>Research question</strong>
+          <span>Identify the process and knowledge gaps</span>
+        </div>
+        <div class="pipeline-step">
+          <strong>Expert selection</strong>
+          <span>Map insiders, outsiders and different levels</span>
+        </div>
+        <div class="pipeline-step">
+          <strong>Interview design</strong>
+          <span>Use semi-structured themes and probes</span>
+        </div>
+        <div class="pipeline-step">
+          <strong>Evidence assessment</strong>
+          <span>Compare accounts and triangulate</span>
+        </div>
+      </div>
+
+      <h3>Why interview lower-level insiders?</h3>
+      <p>Institutional rank does not necessarily correspond to informational value. A senior policymaker may know the formal decision, while a mid-level administrator or campaign worker may know how it was implemented. A broader selection strategy reduces the risk of treating elite accounts as the complete story.</p>
+
+      <h3>Snowball sampling</h3>
+      <p>Recommendations from existing interviewees can help identify further relevant experts. This is particularly useful when the population of knowledgeable actors is difficult to identify in advance. However, researchers should remain attentive to the networks and perspectives that such referrals may systematically exclude.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">04 · The interview situation</div>
+      <h2>Two sources of bias</h2>
+      <p>Von Soest stresses that interview evidence is produced through an interaction. The researcher and interviewee influence the exchange, while the interviewee's account is shaped by their own interests, experiences and cognitive limitations.</p>
+
+      <div class="bias-grid">
+        <div class="bias reactivity">
+          <h3>Reactivity</h3>
+          <p>Interviewees may alter their statements or behaviour because they are participating in an interview. The researcher's identity, position, questions and relationship with the interviewee can affect what is disclosed.</p>
+          <div class="response"><strong>Response:</strong> Reflect on the relational nature of the interview, disclose positionality and consider how the interaction shaped the account.</div>
+        </div>
+        <div class="bias subjectivity">
+          <h3>Subjectivity</h3>
+          <p>Experts' accounts are shaped by worldviews, interests, employment status, memory and cognitive abilities. They may intentionally or unintentionally misrepresent information.</p>
+          <div class="response"><strong>Response:</strong> Compare perspectives, assess incentives and avoid treating any individual account as an objective record.</div>
+        </div>
+      </div>
+
+      <h3>The Rashomon problem</h3>
+      <p>Different participants may provide conflicting accounts of the same event. This is not necessarily a reason to discard the interviews. Disagreement can reveal differences in access, institutional position, interpretation or interest. Researchers must investigate why accounts diverge rather than simply choosing the version that best fits their argument.</p>
+
+      <h3>Semi-structured interviewing</h3>
+      <p>Von Soest favours semi-structured interviews organised around defined topics, keywords and preformulated questions, while allowing follow-up questions and probes. This balances comparability across interviews with sensitivity to context and unexpected information.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">05 · Evaluating what experts say</div>
+      <h2>Triangulation and systematic evidence</h2>
+      <p>Interview material should be assessed in relation to other accounts and independent sources. Von Soest distinguishes two complementary forms of triangulation.</p>
+
+      <div class="triangulation">
+        <div class="triangulation-card">
+          <h3>Internal triangulation</h3>
+          <p>Compare different interviewees within the interview corpus. This includes insiders and outsiders, people at different institutional levels and experts with different perspectives.</p>
+        </div>
+        <div class="triangulation-card">
+          <h3>External triangulation</h3>
+          <p>Compare interview accounts with independent evidence, such as documents, reports, official records, statistics and other data sources.</p>
+        </div>
+      </div>
+
+      <h3>Situating quotations</h3>
+      <p>A quotation should not be presented as representative simply because it is compelling. Researchers should explain how it relates to the wider interview corpus, whether other experts shared the view and whether external evidence supports or challenges it.</p>
+
+      <div class="quote-rule">A strong qualitative claim situates an individual quotation within the broader pattern of evidence. It makes clear whether the account is widely shared, contested or unusual.</div>
+
+      <h3>List experiments</h3>
+      <p>For sensitive topics, list experiments can help reduce social-desirability bias. Respondents report how many statements they agree with rather than directly identifying their position on a sensitive item. Von Soest discusses this as a possible way to assess preferences that interviewees might otherwise be reluctant to disclose. The method requires a sufficiently large number of respondents for meaningful statistical comparison.</p>
+    </section>
+
+    <section class="section">
+      <div class="small-label">06 · Practical adaptation</div>
+      <h2>Online interviewing as a supplement</h2>
+      <p>Von Soest recognises that in-person interviews may be difficult or unsafe, particularly in authoritarian and post-conflict environments, or where access is restricted. Synchronous online interviews can supplement or, where necessary, replace face-to-face meetings.</p>
+
+      <div class="method-row">
+        <div class="method">
+          <strong>Potential advantages</strong>
+          <p>Greater geographical reach, reduced travel constraints and an alternative when security or access conditions make in-person interviews impractical.</p>
+        </div>
+        <div class="method">
+          <strong>Methodological limitations</strong>
+          <p>Online interaction can affect rapport, trust, access and the researcher's ability to observe non-verbal cues and the wider interview setting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="small-label">Core concepts</div>
+      <h2>Key terminology</h2>
+      <div class="concept-list">
+        <div class="concept">
+          <strong>Expert interview</strong>
+          <span>A qualitative interview with someone possessing specialised knowledge of, or experience in, the process under investigation.</span>
+        </div>
+        <div class="concept">
+          <strong>Inside expert</strong>
+          <span>An actor directly involved in the political or institutional process being studied.</span>
+        </div>
+        <div class="concept">
+          <strong>Outside expert</strong>
+          <span>An analyst or observer who studies the process without directly participating in it.</span>
+        </div>
+        <div class="concept">
+          <strong>Purposive selection</strong>
+          <span>Choosing interviewees because their knowledge and experience are relevant to the research question.</span>
+        </div>
+        <div class="concept">
+          <strong>Snowball sampling</strong>
+          <span>Identifying further interviewees through recommendations from existing contacts or participants.</span>
+        </div>
+        <div class="concept">
+          <strong>Reactivity</strong>
+          <span>Changes in interviewees' statements or behaviour resulting from the interview situation and their interaction with the researcher.</span>
+        </div>
+        <div class="concept">
+          <strong>Subjectivity</strong>
+          <span>The influence of interests, beliefs, memories and cognitive limitations on an expert's account.</span>
+        </div>
+        <div class="concept">
+          <strong>Rashomon effect</strong>
+          <span>The production of different or conflicting accounts of the same event by different observers or participants.</span>
+        </div>
+        <div class="concept">
+          <strong>Internal triangulation</strong>
+          <span>Comparing interview accounts across different types and positions of experts.</span>
+        </div>
+        <div class="concept">
+          <strong>External triangulation</strong>
+          <span>Comparing interview evidence with independent data sources and other forms of evidence.</span>
+        </div>
+        <div class="concept">
+          <strong>Inter-expert agreement</strong>
+          <span>The extent to which experts share or converge on particular assessments or accounts.</span>
+        </div>
+        <div class="concept">
+          <strong>List experiment</strong>
+          <span>An indirect survey technique designed to estimate responses to sensitive statements while reducing pressure to disclose individual preferences.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <div class="small-label">The takeaway</div>
+      <p>Expert interviews provide access to political processes that are often hidden from public view. Their strength lies in combining specialised knowledge, first-hand experience and broader analytical perspectives. But experts are not neutral instruments of information. Their accounts are shaped by position, memory, incentives and interaction with the researcher. The methodological task is therefore to construct an evidence base that compares perspectives, makes the interview process transparent, situates quotations and triangulates claims against other sources.</p>
+    </section>
+
+    <div class="source">
+      Source: Christian von Soest (2023), “Why Do We Speak to Experts? Reviving the Strength of the Expert Interview Method,”
+      <em>Perspectives on Politics</em>, 21(1), 277–287.
+      <br>
+      DOI: <a href="https://doi.org/10.1017/S1537592722001116" target="_blank" rel="noopener">10.1017/S1537592722001116</a>
+    </div>
+  </main>
+</body>
+</html>
