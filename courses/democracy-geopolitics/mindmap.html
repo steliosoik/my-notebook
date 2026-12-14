@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive course mind map for Democracy and Geopolitics.">
+<title>Course Mind Map | Democracy & Geopolitics</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+.page-intro{margin:42px 0 25px}.page-intro h1{font-size:clamp(32px,5vw,44px)}.page-intro p{color:var(--muted);margin-top:10px;max-width:760px}
+.map-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:24px 0 18px}.map-tools p{font-size:12px;color:var(--muted)}
+.search{width:min(330px,100%);border:1px solid var(--border);background:#fff;border-radius:13px;padding:11px 14px;font:inherit;font-size:13px;outline:none}.search:focus{border-color:#9bb6a2;box-shadow:0 0 0 3px #e6efe8}
+.map-key{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.key{font-size:10px;color:#66716b;background:#fff;border:1px solid var(--border);border-radius:20px;padding:6px 10px}
+.core{background:#e5efe8;border:1px solid #d5e4d9;border-radius:22px;padding:24px;text-align:center;margin:0 auto 24px;max-width:780px}.core .eyebrow{margin-bottom:5px}.core h2{font-size:clamp(19px,3vw,26px);letter-spacing:-.5px}.core p{font-size:12px;color:#617468;margin:8px auto 0;max-width:620px}
+.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.branch{background:#fff;border:1px solid var(--border);border-radius:20px;padding:20px;min-width:0;box-shadow:0 4px 16px rgba(30,40,50,.025)}.branch-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}.branch-num{flex:0 0 30px;height:30px;border-radius:10px;background:#edf3ef;color:#587562;display:grid;place-items:center;font-size:11px;font-weight:800}.branch h2{font-size:17px;line-height:1.3;letter-spacing:-.3px}.branch-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.subbranch{border-top:1px solid #f0f1f3;padding-top:12px;margin-top:12px}.subbranch h3{font-size:12px;color:#53645a;margin-bottom:8px}.nodes{display:flex;flex-wrap:wrap;gap:7px}.node{position:relative;display:inline-flex;align-items:center;gap:5px;border:1px solid #e8ece9;background:#f8faf8;color:#35443a;border-radius:10px;padding:7px 10px;font:inherit;font-size:11px;line-height:1.35;cursor:help;text-align:left;transition:background .15s,border-color .15s,transform .15s}.node:after{content:'i';font-family:Georgia,serif;font-style:italic;font-size:10px;color:#8a9b8e;border:1px solid #cbd8ce;border-radius:50%;width:13px;height:13px;display:grid;place-items:center;flex:0 0 13px}.node:hover,.node:focus-visible,.node.pinned{background:#eaf2ec;border-color:#b9cdbf;outline:none}.node:focus-visible{box-shadow:0 0 0 3px #e6efe8}.node[hidden]{display:none}
+.tip{position:fixed;z-index:20;display:none;width:min(310px,calc(100vw - 28px));background:#252d29;color:#fff;padding:12px 14px;border-radius:12px;box-shadow:0 12px 35px rgba(0,0,0,.2);font-size:12px;line-height:1.55;pointer-events:none}.tip strong{display:block;color:#d9eadf;font-size:11px;margin-bottom:4px}.tip.show{display:block}
+.branch[hidden]{display:none}.no-results{display:none;background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;color:var(--muted);font-size:13px}.no-results.show{display:block}
+.map-footer{margin:22px 0 0;padding:16px 18px;background:#f0f3f8;border-radius:15px;color:#65738a;font-size:12px;line-height:1.6}.map-footer strong{color:#4d5e76}
+@media(max-width:760px){.map-grid{grid-template-columns:1fr}.branch{padding:17px}.core{padding:20px}.map-tools{align-items:stretch}.search{width:100%;order:-1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../index.html"><span class="brand-icon">✳</span><span>my notebook</span></a>
+  <nav class="navigation"><a href="../../index.html">Home</a><a href="index.html">Course</a><a href="notes.html">Notes</a><a href="syllabus.html">Syllabus</a></nav>
+</header>
+<main class="container">
+  <div class="page-intro">
+    <p class="eyebrow">DEMOCRACY & GEOPOLITICS / REVISION</p>
+    <h1>Course mind map</h1>
+    <p>One connected overview of the course: the geopolitical environment, domestic structures, external influence, state agency and democratic outcomes. Hover over or tap any concept to see its definition.</p>
+  </div>
+  <div class="map-tools">
+    <p>Explore the branches · Select a concept for its definition</p>
+    <input class="search" id="mapSearch" type="search" placeholder="Find a concept, author or case…" aria-label="Search the mind map">
+  </div>
+  <div class="map-key"><span class="key">CONCEPT · definition on hover/tap</span><span class="key">AUTHOR · associated course reading</span><span class="key">CASE · empirical application</span></div>
+  <section class="core">
+    <p class="eyebrow">THE CENTRAL COURSE QUESTION</p>
+    <h2>How does geopolitical competition shape democratic development?</h2>
+    <p>Why do similar external pressures produce different outcomes across states? The answer lies in the interaction between external actors, domestic power structures, political agency and institutions.</p>
+  </section>
+  <div class="map-grid" id="mapGrid">
+    <section class="branch">
+      <div class="branch-head"><span class="branch-num">01</span><div><h2>Geopolitical environment</h2><p class="branch-sub">External pressures, opportunities and influence</p></div></div>
+      <div class="subbranch"><h3>Competing geopolitical projects</h3><div class="nodes">
+        <button class="node" data-title="European Union" data-definition="A regional political and economic integration project. In the course, EU influence operates through market access, institutional rules, political conditionality and the prospect of closer integration.">European Union</button>
+        <button class="node" data-title="Russian influence" data-definition="Russia's capacity to shape neighbouring states through political, economic, informational and security relationships, including pressure intended to constrain their external orientation.">Russian influence</button>
+        <button class="node" data-title="Geopolitical contestation" data-definition="Competition between external actors over political order, strategic alignment and influence in states situated between or alongside rival centres of power.">Geopolitical contestation</button>
+        <button class="node" data-title="Return of geopolitics · Mead" data-definition="Mead's account emphasises the renewed importance of geography, national interest and revisionist powers in challenging the liberal international order.">Mead · return of geopolitics</button>
+      </div></div>
+      <div class="subbranch"><h3>External influence: linkage and leverage</h3><div class="nodes">
+        <button class="node" data-title="Linkage · Levitsky & Way" data-definition="The density of a country's cross-border ties to the West: economic, social, communication, organisational and intergovernmental connections. Greater linkage can expose domestic actors to external information, resources and norms.">Linkage</button>
+        <button class="node" data-title="Leverage · Levitsky & Way" data-definition="A state's vulnerability to external pressure. Leverage tends to be greater when a country is small, economically weak or strategically less important to powerful external actors.">Leverage</button>
+        <button class="node" data-title="Western leverage" data-definition="The ability of Western actors to impose costs or offer incentives through aid, diplomatic pressure, sanctions or other forms of influence. Its effectiveness depends on the target state's vulnerability and the credibility of pressure.">Western leverage</button>
+        <button class="node" data-title="Linkage–leverage interaction" data-definition="Levitsky and Way argue that linkage and leverage jointly shape the prospects for democratisation. Neither should be treated as a sufficient cause on its own.">Linkage + leverage</button>
+      </div></div>
+    </section>
+
+    <section class="branch">
+      <div class="branch-head"><span class="branch-num">02</span><div><h2>Domestic structures and power</h2><p class="branch-sub">Who controls institutions, resources and political access?</p></div></div>
+      <div class="subbranch"><h3>Formal and informal institutions</h3><div class="nodes">
+        <button class="node" data-title="Formal institutions" data-definition="Official rules and organisations, such as constitutions, legislatures, courts, electoral systems and public agencies. Their democratic effect depends partly on how they operate in practice.">Formal institutions</button>
+        <button class="node" data-title="Informal institutions" data-definition="Socially shared rules and practices that are not formally codified or enforced through official channels, but nevertheless shape political behaviour and access to power.">Informal institutions</button>
+        <button class="node" data-title="Patronal politics · Hale" data-definition="A political order organised around personal networks and patron–client relationships. Political expectations about who will dominate can coordinate elite behaviour and sustain power networks.">Patronal politics</button>
+        <button class="node" data-title="Historical legacies" data-definition="Inherited institutions, practices, networks and social divisions that constrain or enable later political development. Legacies shape choices but do not mechanically determine outcomes.">Historical legacies</button>
+      </div></div>
+      <div class="subbranch"><h3>Elite power and regime organisation</h3><div class="nodes">
+        <button class="node" data-title="Oligarchic influence" data-definition="The conversion of concentrated private wealth into political influence, for example through party finance, media ownership, lobbying, patronage or control over strategic economic resources.">Oligarchic influence</button>
+        <button class="node" data-title="State capture" data-definition="A situation in which powerful private or political networks shape public institutions and policy for particularistic interests, weakening impartial governance and accountability.">State capture</button>
+        <button class="node" data-title="Patronal networks" data-definition="Personalised networks connecting political leaders, business actors and other elites through loyalty, exchange and access to resources, often operating alongside formal institutions.">Patronal networks</button>
+        <button class="node" data-title="Hybrid regimes" data-definition="Political systems combining formally democratic institutions with authoritarian practices that undermine meaningful competition, accountability or civil liberties.">Hybrid regimes</button>
+        <button class="node" data-title="Electoral authoritarianism · Schedler" data-definition="A regime in which multiparty elections exist but incumbents manipulate the playing field so extensively that electoral competition is systematically unfair.">Electoral authoritarianism</button>
+        <button class="node" data-title="Magyar & Madlovics" data-definition="Their framework analyses post-communist regimes through the interaction of formal and informal power relations, distinguishing institutional appearances from the actual organisation of political control.">Magyar & Madlovics</button>
+      </div></div>
+    </section>
+
+    <section class="branch">
+      <div class="branch-head"><span class="branch-num">03</span><div><h2>Society, identity and political agency</h2><p class="branch-sub">How divisions become politically consequential</p></div></div>
+      <div class="subbranch"><h3>Cleavages and political mobilisation</h3><div class="nodes">
+        <button class="node" data-title="Social cleavage" data-definition="A durable social division that becomes politically organised and consequential. Social differences alone do not automatically constitute political cleavages; political actors and institutions help shape their expression.">Social cleavage</button>
+        <button class="node" data-title="Cleavage formation · Enyedi" data-definition="Enyedi emphasises that political cleavages are constructed and activated through political competition, framing, party strategies and institutional contexts rather than simply reflecting pre-existing social divisions.">Cleavage formation</button>
+        <button class="node" data-title="Cultural cleavage · Wheatley" data-definition="A political division structured around competing cultural orientations and identities. Wheatley's analysis of Georgia considers how cultural integration and demarcation shape political competition.">Cultural cleavage</button>
+        <button class="node" data-title="GAL–TAN" data-definition="A political dimension contrasting Green/Alternative/Libertarian positions with Traditional/Authoritarian/Nationalist positions. It can help describe cultural and value-based competition, but should not replace country-specific analysis.">GAL–TAN</button>
+        <button class="node" data-title="Political entrepreneurs" data-definition="Actors who frame social differences, mobilise identities and turn potential divisions into politically meaningful cleavages or coalitions.">Political entrepreneurs</button>
+      </div></div>
+      <div class="subbranch"><h3>Plurality and resilience</h3><div class="nodes">
+        <button class="node" data-title="Societal plurality" data-definition="The coexistence of multiple linguistic, regional, cultural or political identities. Plurality does not necessarily produce conflict; its political consequences depend on institutions and mobilisation.">Societal plurality</button>
+        <button class="node" data-title="Democratic resilience" data-definition="The capacity of democratic institutions and actors to withstand, adapt to and recover from challenges or attempts at democratic erosion.">Democratic resilience</button>
+        <button class="node" data-title="Democratic resistance" data-definition="Active efforts by political, social or institutional actors to oppose and prevent democratic erosion, rather than merely the passive survival of institutions.">Democratic resistance</button>
+        <button class="node" data-title="Riedl et al." data-definition="The course uses this work to distinguish the capacity of democratic systems to endure threats from the active forms of resistance that can defend democratic institutions and practices.">Riedl et al.</button>
+      </div></div>
+    </section>
+
+    <section class="branch">
+      <div class="branch-head"><span class="branch-num">04</span><div><h2>Europeanisation and democratisation</h2><p class="branch-sub">How external rules translate—or fail to translate—into domestic change</p></div></div>
+      <div class="subbranch"><h3>Two distinct processes</h3><div class="nodes">
+        <button class="node" data-title="Europeanisation" data-definition="The process through which European rules, norms, policies and practices are adopted, adapted or incorporated into domestic institutions and political systems.">Europeanisation</button>
+        <button class="node" data-title="Democratisation" data-definition="A process of movement towards a more democratic political system, involving meaningful political competition, participation, accountability, rights and constraints on executive power.">Democratisation</button>
+        <button class="node" data-title="Decoupling" data-definition="Europeanisation and democratisation can diverge: governments may adopt EU-compatible laws or institutions without establishing effective accountability, pluralism or democratic practice.">Europeanisation ≠ democratisation</button>
+      </div></div>
+      <div class="subbranch"><h3>Conditionality and bargaining</h3><div class="nodes">
+        <button class="node" data-title="EU conditionality" data-definition="The EU offers rewards or closer integration in return for compliance with specified political, legal or economic conditions. Its influence depends on the credibility of rewards, clarity of conditions and domestic adoption costs.">EU conditionality</button>
+        <button class="node" data-title="External incentives model · Schimmelfennig & Scholtz" data-definition="The effectiveness of EU conditionality depends on the credibility and size of rewards, the clarity of conditions and the domestic costs of adopting the required rules.">External incentives model</button>
+        <button class="node" data-title="Domestic adoption costs" data-definition="The political, economic and institutional costs that domestic actors expect to incur when complying with external conditions. High costs can encourage resistance, delay or selective implementation.">Domestic adoption costs</button>
+        <button class="node" data-title="Triangular mechanism · Grimm & Weiffen" data-definition="Democratisation is shaped by interaction among external actors, domestic governing elites and domestic third parties. External pressure is mediated by domestic bargaining, support and resistance.">Triangular mechanism</button>
+        <button class="node" data-title="Policy cycle" data-definition="The stages through which external influence and domestic interaction can operate: agenda-setting, formulation, adoption, implementation and evaluation. Formal adoption does not guarantee implementation.">Policy cycle</button>
+        <button class="node" data-title="Negotiated democracy promotion" data-definition="Democracy promotion is not simply imposed from outside. Domestic actors bargain over, reinterpret, selectively implement or resist external demands.">Negotiated democracy promotion</button>
+      </div></div>
+    </section>
+
+    <section class="branch">
+      <div class="branch-head"><span class="branch-num">05</span><div><h2>Geopolitical inbetweenness and state agency</h2><p class="branch-sub">How states navigate competing external powers</p></div></div>
+      <div class="subbranch"><h3>Structural position and agency</h3><div class="nodes">
+        <button class="node" data-title="Geopolitical inbetweenness" data-definition="A condition in which a state is situated between competing geopolitical projects or centres of power. This position can create both strategic opportunities and structural vulnerabilities.">Geopolitical inbetweenness</button>
+        <button class="node" data-title="State agency" data-definition="The capacity of political actors and state institutions to make strategic choices and shape outcomes despite external constraints. Agency is not the same as full independence or freedom from pressure.">State agency</button>
+        <button class="node" data-title="Leverage and vulnerability" data-definition="Inbetweenness can provide a state with bargaining opportunities, but it can also expose it to coercion, competition and instability. The same position can therefore be both an asset and a liability.">Leverage + vulnerability</button>
+        <button class="node" data-title="Alignment ≠ security" data-definition="Choosing or declaring an external alignment does not automatically produce protection, stability or security. Outcomes depend on the credibility and capacity of partners and the wider strategic environment.">Alignment ≠ security</button>
+        <button class="node" data-title="Agency ≠ independence" data-definition="States can exercise meaningful strategic agency while remaining constrained by geography, economic dependence, military asymmetry and external pressure.">Agency ≠ independence</button>
+        <button class="node" data-title="Tyushka & German" data-definition="Their account treats geostrategic inbetweenness as both opportunity and vulnerability, emphasising adaptive strategies and the distinction between agency, alignment and independence.">Tyushka & German</button>
+      </div></div>
+      <div class="subbranch"><h3>Strategic responses</h3><div class="nodes">
+        <button class="node" data-title="Hedging" data-definition="A strategy of avoiding an exclusive commitment to one power while maintaining relationships with multiple actors to manage uncertainty and preserve options.">Hedging</button>
+        <button class="node" data-title="Balancing" data-definition="A strategy of countering a threatening or dominant power, often by building capabilities or cooperating with other states.">Balancing</button>
+        <button class="node" data-title="Bandwagoning" data-definition="A strategy of aligning with a stronger or dominant power, often to gain protection or benefits or to accommodate its influence.">Bandwagoning</button>
+        <button class="node" data-title="Multivectorism" data-definition="A foreign-policy approach that seeks to maintain relationships with several external powers rather than committing exclusively to one geopolitical bloc.">Multivectorism</button>
+        <button class="node" data-title="Underbalancing" data-definition="A state's failure to respond adequately to an external threat, often because domestic political constraints, elite interests or divisions obstruct effective balancing.">Underbalancing</button>
+        <button class="node" data-title="Moldovan strategic manoeuvring · Baltag & Eaglestone" data-definition="The course uses Moldova to examine changing strategies for managing geopolitical pressure, including hedging, selective alignment and forms of contestation between external actors.">Moldova · strategic manoeuvring</button>
+      </div></div>
+    </section>
+
+    <section class="branch">
+      <div class="branch-head"><span class="branch-num">06</span><div><h2>Comparative country cases</h2><p class="branch-sub">Apply the same analytical framework to different trajectories</p></div></div>
+      <div class="subbranch"><h3>Georgia</h3><div class="nodes">
+        <button class="node" data-title="Georgia · external environment" data-definition="Analyse the interaction between Russian influence, Western engagement and Georgia's contested geopolitical orientation. Avoid assuming that a declared Western orientation automatically produces democratic consolidation.">External environment</button>
+        <button class="node" data-title="Georgia · domestic structures" data-definition="Examine informal power, elite interests, oligarchic influence and the organisation of political competition. These domestic structures mediate the effects of external democracy support.">Domestic structures</button>
+        <button class="node" data-title="Georgia · social divisions" data-definition="Wheatley's work examines cultural and political divisions, including competing orientations towards cultural integration and demarcation.">Societal cleavages</button>
+        <button class="node" data-title="Georgia · readings" data-definition="Relevant course materials include Burkadze, Wheatley and Godfrey & Youngs. Consult the individual notes for each author's precise argument and evidence.">Burkadze · Wheatley · Godfrey & Youngs</button>
+      </div></div>
+      <div class="subbranch"><h3>Moldova</h3><div class="nodes">
+        <button class="node" data-title="Moldova · external environment" data-definition="Moldova faces competing EU and Russian influence and significant geopolitical vulnerability. Its external orientation is shaped by both domestic contestation and strategic constraints.">External environment</button>
+        <button class="node" data-title="Moldova · domestic structures" data-definition="Analyse oligarchic influence, state capture and hybrid political arrangements to understand why formal reform and democratic practice may diverge.">Domestic structures</button>
+        <button class="node" data-title="Moldova · societal plurality" data-definition="Moldova's linguistic, regional and identity plurality complicates simple accounts of a unified pro-European versus pro-Russian political divide.">Societal plurality</button>
+        <button class="node" data-title="Moldova · readings" data-definition="Relevant course materials include Marandici, Knott (2018 and 2025), and Baltag & Eaglestone. Use the reading notes to distinguish their individual contributions.">Marandici · Knott · Baltag & Eaglestone</button>
+      </div></div>
+      <div class="subbranch"><h3>Ukraine</h3><div class="nodes">
+        <button class="node" data-title="Ukraine · external environment" data-definition="Ukraine's trajectory is shaped by Russian aggression and its relationship with European and Western institutions. Security and sovereignty are central to its geopolitical position.">External environment</button>
+        <button class="node" data-title="Ukraine · domestic structures" data-definition="Consider the legacy of oligarchic influence and informal power, alongside the institutional and political effects of wartime centralisation.">Domestic structures</button>
+        <button class="node" data-title="Ukraine · strategic agency" data-definition="Ukraine's strategic choices can be analysed through debates about multivectorism, underbalancing, alignment, resistance and the constraints imposed by an existential security threat.">Strategic agency</button>
+        <button class="node" data-title="Ukraine · readings" data-definition="Moisio and Kapitonenko are central course readings for analysing geopolitics, strategic choice and Ukraine's position. Consult their notes for the exact distinctions and arguments.">Moisio · Kapitonenko</button>
+      </div></div>
+    </section>
+
+    <section class="branch">
+      <div class="branch-head"><span class="branch-num">07</span><div><h2>Democratic outcomes</h2><p class="branch-sub">The results of external and domestic interaction</p></div></div>
+      <div class="subbranch"><h3>Regime trajectories</h3><div class="nodes">
+        <button class="node" data-title="Democratic consolidation" data-definition="A process through which democratic institutions and practices become stable, legitimate and widely accepted, with meaningful competition and effective constraints on power.">Democratic consolidation</button>
+        <button class="node" data-title="Democratic stagnation" data-definition="A condition in which democratic development stalls: formal institutions may persist, but competition, accountability or institutional effectiveness remain weak.">Democratic stagnation</button>
+        <button class="node" data-title="Democratic backsliding" data-definition="The gradual weakening or erosion of democratic institutions, norms and practices, often through actions taken by elected incumbents.">Democratic backsliding</button>
+        <button class="node" data-title="Hybrid equilibrium" data-definition="A relatively durable arrangement in which democratic forms coexist with authoritarian practices and unequal political competition, rather than necessarily representing a temporary transition.">Hybrid equilibrium</button>
+      </div></div>
+      <div class="subbranch"><h3>What explains variation?</h3><div class="nodes">
+        <button class="node" data-title="External incentives and pressure" data-definition="The opportunities, rewards, sanctions and coercive pressures generated by external actors. Their effects depend on credibility, resources and domestic reception.">External incentives</button>
+        <button class="node" data-title="Elite interests" data-definition="The preferences, resources and survival strategies of governing and economic elites. Reforms that threaten entrenched interests may be blocked, diluted or selectively implemented.">Elite interests</button>
+        <button class="node" data-title="Institutional capacity" data-definition="The ability of state institutions to implement rules, enforce decisions and provide public authority. Formal adoption without implementation capacity may produce limited change.">Institutional capacity</button>
+        <button class="node" data-title="Societal mobilisation" data-definition="The capacity of citizens, parties, civil society and social movements to organise, contest power and defend or demand political change.">Societal mobilisation</button>
+        <button class="node" data-title="Domestic mediation" data-definition="The process through which domestic actors and institutions filter, reinterpret, resist or enable external pressures, shaping their eventual political consequences.">Domestic mediation</button>
+      </div></div>
+    </section>
+
+    <section class="branch">
+      <div class="branch-head"><span class="branch-num">08</span><div><h2>Exam application</h2><p class="branch-sub">Turn the map into a structured analytical answer</p></div></div>
+      <div class="subbranch"><h3>Standard analytical sequence</h3><div class="nodes">
+        <button class="node" data-title="1 · Establish the external context" data-definition="Identify the relevant external actors, their interests, the geopolitical setting and the forms of influence or pressure at work.">1. External context</button>
+        <button class="node" data-title="2 · Identify domestic structures" data-definition="Establish which domestic actors matter, how power is organised, and which formal and informal institutions shape their incentives.">2. Domestic structures</button>
+        <button class="node" data-title="3 · Trace the mechanism" data-definition="Explain the causal process connecting external pressure to domestic political outcomes. Identify bargaining, adoption costs, elite incentives, mobilisation or resistance rather than merely asserting a correlation.">3. Causal mechanism</button>
+        <button class="node" data-title="4 · Assess agency and strategy" data-definition="Explain the choices available to state actors, the strategy they pursue and the constraints that limit their autonomy.">4. State agency</button>
+        <button class="node" data-title="5 · Compare cases" data-definition="Use the same analytical dimensions across countries. Explain why differences in domestic structures, external relationships or agency produce different outcomes.">5. Comparative analysis</button>
+        <button class="node" data-title="6 · Evaluate democratic outcomes" data-definition="Assess whether the result is consolidation, stagnation, hybrid rule or backsliding. Distinguish formal institutional change from actual democratic practice and evaluate limitations in the explanation.">6. Democratic outcome</button>
+      </div></div>
+      <div class="subbranch"><h3>Critical distinctions to preserve</h3><div class="nodes">
+        <button class="node" data-title="Europeanisation is not democratisation" data-definition="Adopting European rules does not necessarily produce political pluralism, accountability or constraints on executive power.">Europeanisation ≠ democratisation</button>
+        <button class="node" data-title="Alignment is not security" data-definition="A geopolitical choice does not automatically deliver protection or stability; security depends on capabilities, credible commitments and strategic context.">Alignment ≠ security</button>
+        <button class="node" data-title="Agency is not independence" data-definition="A state can manoeuvre strategically while remaining structurally constrained by geography, power asymmetries and dependence.">Agency ≠ independence</button>
+        <button class="node" data-title="Formal rules are not actual practice" data-definition="The existence of democratic laws and institutions does not establish that they operate impartially or constrain powerful actors in practice.">Formal rules ≠ practice</button>
+        <button class="node" data-title="Correlation is not mechanism" data-definition="An analytical answer should explain how and under what conditions one factor produces an outcome, not merely note that two developments occur together.">Correlation ≠ mechanism</button>
+      </div></div>
+    </section>
+  </div>
+  <p class="no-results" id="noResults">No matching concepts. Try another search term.</p>
+  <div class="map-footer"><strong>How to read this map:</strong> The branches are analytical dimensions, not independent explanations. The course's central task is to connect them: external competition is mediated by domestic structures and political agency, producing different regime trajectories. Definitions are concise revision prompts; consult the linked reading notes for full arguments, evidence and qualifications.</div>
+  <footer><a href="index.html">← Back to Democracy & Geopolitics</a><span>COURSE MIND MAP</span></footer>
+</main>
+<div class="tip" id="tip" role="status" aria-live="polite"><strong id="tipTitle"></strong><span id="tipText"></span></div>
+<script>
+(() => {
+  const nodes = [...document.querySelectorAll('.node')];
+  const tip = document.getElementById('tip');
+  const tipTitle = document.getElementById('tipTitle');
+  const tipText = document.getElementById('tipText');
+  const search = document.getElementById('mapSearch');
+  const noResults = document.getElementById('noResults');
+  let pinned = null;
+
+  function show(node) {
+    if (!node) return;
+    tipTitle.textContent = node.dataset.title || node.textContent.trim();
+    tipText.textContent = node.dataset.definition || '';
+    tip.classList.add('show');
+    const r = node.getBoundingClientRect();
+    const width = Math.min(310, window.innerWidth - 28);
+    let left = Math.min(Math.max(14, r.left), window.innerWidth - width - 14);
+    let top = r.bottom + 9;
+    if (top + tip.offsetHeight > window.innerHeight - 12) top = Math.max(12, r.top - tip.offsetHeight - 9);
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+  function hide() { tip.classList.remove('show'); }
+  nodes.forEach(node => {
+    node.addEventListener('mouseenter', () => { if (!pinned) show(node); });
+    node.addEventListener('mouseleave', () => { if (!pinned) hide(); });
+    node.addEventListener('focus', () => { if (!pinned) show(node); });
+    node.addEventListener('blur', () => { if (!pinned) hide(); });
+    node.addEventListener('click', () => {
+      if (pinned === node) {
+        pinned.classList.remove('pinned'); pinned = null; hide();
+      } else {
+        if (pinned) pinned.classList.remove('pinned');
+        pinned = node; pinned.classList.add('pinned'); show(node);
+      }
+    });
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.node') && pinned) {
+      pinned.classList.remove('pinned'); pinned = null; hide();
+    }
+  });
+  window.addEventListener('scroll', () => { if (pinned) show(pinned); else hide(); }, {passive:true});
+  window.addEventListener('resize', () => { if (pinned) show(pinned); else hide(); });
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+    document.querySelectorAll('.branch').forEach(branch => {
+      let branchHasMatch = false;
+      branch.querySelectorAll('.node').forEach(node => {
+        const match = !q || (node.textContent + ' ' + node.dataset.title + ' ' + node.dataset.definition).toLowerCase().includes(q);
+        node.hidden = !match;
+        if (match) { visible++; branchHasMatch = true; }
+      });
+      branch.hidden = !branchHasMatch;
+    });
+    noResults.classList.toggle('show', visible === 0);
+    if (pinned && pinned.hidden) { pinned.classList.remove('pinned'); pinned = null; hide(); }
+  });
+})();
+</script>
+</body>
+</html>
