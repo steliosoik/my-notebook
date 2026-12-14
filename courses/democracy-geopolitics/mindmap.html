@@ -2,211 +2,150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Navigable visual mind map for Democracy and Geopolitics.">
 <title>Democracy & Geopolitics — Mind Map</title>
-<link rel="stylesheet" href="../../style.css">
-<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css"><link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <style>
-main.container{max-width:none!important;width:100%;padding:0 28px}
-.map-intro{padding:26px 0 12px}
-.map-intro h1{font-size:clamp(27px,4vw,39px);margin:5px 0;letter-spacing:-1px}
-.map-intro p:last-child{color:var(--muted);max-width:850px;font-size:13px;line-height:1.6}
-.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0}
-.toolbar input{flex:1;min-width:190px;max-width:360px;padding:10px 13px;border:1px solid var(--border);border-radius:12px;background:white;font:inherit;font-size:13px}
-.toolbar button{border:1px solid var(--border);background:white;border-radius:11px;padding:9px 12px;font:inherit;font-size:12px;cursor:pointer}
-.hint{font-size:11px;color:var(--muted);margin-left:auto}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 2px;color:var(--muted);font-size:10px}
-.legend span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:white;border:1px solid #cbd6ce}
-.legend .la:before{background:#f1eef9}
-.legend .lc:before{background:#fff3e5}
-.legend .lp:before{background:#eaf1f8}
-#viewport{height:min(86vh,1100px);min-height:680px;position:relative;overflow:hidden;border:1px solid var(--border);border-radius:20px;background:#fbfcfb;background-image:radial-gradient(#dce4de .8px,transparent .8px);background-size:22px 22px;cursor:grab;touch-action:none}
-#viewport.dragging{cursor:grabbing}
-#map{width:100%;height:100%;display:block;user-select:none}
-#world{transform-origin:0 0}
-.edge{fill:none;stroke:#cbd6ce;stroke-width:3;stroke-linecap:round}
-.branch-edge{stroke:#9eb4a3;stroke-width:5}
-.leaf-edge{stroke:#cbd6ce;stroke-width:2}
-.node{cursor:pointer}
-.node rect{stroke-width:1.5;transition:filter .15s,stroke-width .15s}
-.node text{font-family:inherit;pointer-events:none;text-anchor:middle;dominant-baseline:middle}
-.node .label{font-size:17px;font-weight:650;fill:#26342d}
-.node .sub{font-size:11px;fill:#738078}
-.node:hover rect,.node:focus rect{stroke-width:3;filter:drop-shadow(0 4px 7px #26342d20)}
-.node:focus{outline:none}
-.root rect{fill:#263c30;stroke:#263c30}
-.root .label{fill:white;font-size:25px}
-.root .sub{fill:#d6e3d9}
-.branch-node rect{fill:#e5efe8;stroke:#b7cbbb}
-.branch-node .label{fill:#345640;font-size:19px}
-.leaf-concept rect{fill:white;stroke:#d6dfd8}
-.leaf-author rect{fill:#f1eef9;stroke:#d9d0eb}
-.leaf-case rect{fill:#fff3e5;stroke:#ead8bd}
-.leaf-process rect{fill:#eaf1f8;stroke:#cbd9e8}
-.leaf-concept .label,.leaf-author .label,.leaf-case .label,.leaf-process .label{font-size:15px}
-.node.dim{opacity:.13}
-.node.match rect{stroke:#bc8b42;stroke-width:3}
-#detail{position:absolute;right:18px;bottom:18px;width:min(390px,calc(100% - 36px));max-height:45%;overflow-y:auto;background:#26342d;color:white;border-radius:16px;padding:18px 20px;box-shadow:0 12px 35px #15251c30;display:none;z-index:3}
+:root{--map-ink:#26342d;--map-muted:#78847c;--map-line:#cbd6ce;--map-green:#e5efe8;--map-green-ink:#41624c}
+main.container{max-width:none!important;width:100%;padding-left:clamp(16px,3vw,42px);padding-right:clamp(16px,3vw,42px)}
+.map-intro{padding:28px 0 16px}.map-intro h1{font-size:clamp(27px,4vw,39px);letter-spacing:-1.1px;margin:5px 0}.map-intro p:last-child{color:var(--muted);max-width:760px;font-size:13px}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0}.toolbar input{flex:1;min-width:190px;max-width:360px;padding:10px 13px;border:1px solid var(--border);border-radius:12px;background:white;font:inherit;font-size:13px}.toolbar button{border:1px solid var(--border);background:white;border-radius:11px;padding:9px 12px;font:inherit;font-size:12px;cursor:pointer;color:var(--text)}.toolbar button:hover{background:#edf3ef}.hint{font-size:11px;color:var(--muted);margin-left:auto}
+#viewport{height:min(86vh,1100px);min-height:680px;position:relative;overflow:hidden;border:1px solid var(--border);border-radius:20px;background-color:#fbfcfb;background-image:radial-gradient(#dce4de 0.8px,transparent 0.8px);background-size:22px 22px;cursor:grab;touch-action:none}#viewport.dragging{cursor:grabbing}#map{width:100%;height:100%;display:block;user-select:none}#world{transform-origin:0 0}
+.edge{fill:none;stroke:var(--map-line);stroke-width:3;stroke-linecap:round}.edge.leaf-edge{stroke-width:1.8;opacity:.9}.branch-edge{stroke:#9eb4a3;stroke-width:5}
+.node{cursor:pointer}.node rect{stroke-width:1.5;transition:filter .15s,stroke-width .15s}.node text{font-family:inherit;pointer-events:none;text-anchor:middle;dominant-baseline:middle}.node .label{font-size:17px;font-weight:650;fill:var(--map-ink)}.node .sub{font-size:11px;fill:#738078}.node:hover rect,.node:focus rect{stroke-width:3;filter:drop-shadow(0 4px 7px #26342d20)}.node:focus{outline:none}.root rect{fill:#263c30;stroke:#263c30}.root .label{fill:white;font-size:23px}.root .sub{fill:#d6e3d9}.branch-node rect{fill:#e5efe8;stroke:#b7cbbb}.branch-node .label{fill:#345640;font-size:19px}.leaf-concept .label,.leaf-author .label,.leaf-case .label,.leaf-process .label{font-size:15px}.leaf-concept rect{fill:white;stroke:#d6dfd8}.leaf-author rect{fill:#f1eef9;stroke:#d9d0eb}.leaf-case rect{fill:#fff3e5;stroke:#ead8bd}.leaf-process rect{fill:#eaf1f8;stroke:#cbd9e8}.node.dim{opacity:.13}.node.match rect{stroke:#bc8b42;stroke-width:3}.edge.dim{opacity:.08}
+
+/* EXPANDED HOVER CARD */
+#hovercard{position:absolute;z-index:4;width:min(430px,calc(100% - 24px));padding:16px 18px;background:#fff;border:1px solid #dce5de;border-radius:14px;box-shadow:0 12px 32px #15251c24;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s}
+#hovercard.show{opacity:1;visibility:visible}
+#hovercard .kind{font-size:9px;letter-spacing:1.1px;color:#63816b;font-weight:750;text-transform:uppercase}
+#hovercard h3{font-size:16px;color:#263c30;margin:6px 0 9px}
+#hovercard p{font-size:12.5px;line-height:1.62;color:#526057;margin:0;white-space:pre-line}
+
+/* CLICK-TO-PIN PANEL */
+#detail{position:absolute;right:16px;bottom:16px;width:min(410px,calc(100% - 32px));max-height:48%;overflow:auto;background:#26342d;color:white;border-radius:15px;padding:16px 18px;box-shadow:0 12px 35px #15251c30;display:none;z-index:3}
 #detail.show{display:block}
 #detail .kind{font-size:9px;letter-spacing:1.2px;color:#b9d1c0;font-weight:700}
-#detail h3{font-size:17px;margin:6px 24px 8px 0;color:white}
-#detail p{font-size:13px;line-height:1.65;color:#e0e8e2;margin:0}
-#detail button{position:absolute;right:10px;top:8px;border:0;background:transparent;color:white;font-size:21px;cursor:pointer}
-.map-note{font-size:11px;color:var(--muted);margin:12px 2px 24px}
-@media(max-width:650px){
- main.container{padding:0 14px}
- #viewport{height:78vh;min-height:600px}
- .hint{width:100%;margin-left:0}
-}
-</style>
-</head>
+#detail h3{font-size:16px;margin:5px 24px 7px 0;color:white}
+#detail p{font-size:12.5px;line-height:1.65;color:#e0e8e2;margin:0;white-space:pre-line}
+#detail button{position:absolute;right:10px;top:8px;border:0;background:transparent;color:white;font-size:20px;cursor:pointer}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 2px;color:var(--muted);font-size:10px}.legend span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:#fff;border:1px solid #cbd6ce}.legend .la:before{background:#f1eef9}.legend .lc:before{background:#fff3e5}.legend .lp:before{background:#eaf1f8}.map-note{font-size:11px;color:var(--muted);margin:10px 2px 24px}
+@media(max-width:650px){#viewport{height:78vh;min-height:600px}.hint{width:100%;margin-left:0}.map-intro{padding-top:20px}#detail{bottom:10px;right:10px}}
+</style></head>
 <body>
-<header class="topbar">
-<a class="brand" href="../../index.html"><span class="brand-icon">✳</span><span>my notebook</span></a>
-<nav class="navigation">
-<a href="../../index.html">Home</a>
-<a href="index.html">Course</a>
-<a href="notes.html">Notes</a>
-<a href="syllabus.html">Syllabus</a>
-</nav>
-</header>
+<header class="topbar"><a class="brand" href="../../index.html"><span class="brand-icon">✳</span><span>my notebook</span></a><nav class="navigation"><a href="../../index.html">Home</a><a href="index.html">Course</a><a href="notes.html">Notes</a><a href="syllabus.html">Syllabus</a></nav></header>
 <main class="container">
-<div class="map-intro">
-<p class="eyebrow">DEMOCRACY &amp; GEOPOLITICS / REVISION</p>
-<h1>The course, mapped</h1>
-<p>Explore the course as a hierarchical map. Start with the central question, open a theme, and follow its concepts, readings and applications. Select any node to reveal its explanation.</p>
-</div>
-<div class="toolbar">
-<input id="search" type="search" placeholder="Find a concept, author or case…" aria-label="Search map">
-<button id="expand">Expand all</button>
-<button id="collapse">Collapse branches</button>
-<button id="fit">Reset view</button>
-<span class="hint">Drag to pan · Scroll to zoom · Select a node for details</span>
-</div>
-<div class="legend">
-<span>Core concepts</span><span class="la">Authors / readings</span><span class="lc">Country cases</span><span class="lp">Mechanisms / analytical steps</span>
-</div>
-<div id="viewport" aria-label="Interactive mind map canvas">
-<svg id="map" role="img" aria-label="Navigable top-down mind map of Democracy and Geopolitics"><g id="world"></g></svg>
-<aside id="detail" aria-live="polite">
-<button id="close" aria-label="Close definition">×</button>
-<div class="kind" id="kind"></div>
-<h3 id="detailTitle"></h3>
-<p id="detailText"></p>
-</aside>
-</div>
-<p class="map-note">The map is a navigational overview, not a substitute for the full reading notes. Its branches connect external pressures, domestic structures, political agency and democratic outcomes.</p>
-<footer><a href="index.html">← Back to Democracy &amp; Geopolitics</a><span>COURSE MIND MAP</span></footer>
+ <div class="map-intro"><p class="eyebrow">DEMOCRACY &amp; GEOPOLITICS / REVISION</p><h1>The course, mapped</h1><p>Explore the course as a connected system. Open a branch, follow its concepts, and select any node to read its definition. Drag to move around; use the controls to zoom.</p></div>
+ <div class="toolbar"><input id="search" type="search" placeholder="Find a concept, author or case…" aria-label="Search map"><button id="expand">Expand all</button><button id="collapse">Collapse branches</button><button id="fit">Fit map</button><span class="hint">Drag to pan · Scroll to zoom · Hover for a short explanation · Select a node to pin it</span></div>
+ <div class="legend"><span>Core concepts</span><span class="la">Authors / readings</span><span class="lc">Country cases</span><span class="lp">Mechanisms / analytical steps</span></div>
+ <div id="viewport" aria-label="Interactive mind map canvas">
+  <svg id="map" role="img" aria-label="Navigable mind map of Democracy and Geopolitics"><g id="world"></g></svg>
+  <div id="hovercard" role="tooltip"><div class="kind" id="hoverKind"></div><h3 id="hoverTitle"></h3><p id="hoverText"></p></div>
+  <aside id="detail" aria-live="polite"><button id="close" aria-label="Close definition">×</button><div class="kind" id="kind"></div><h3 id="detailTitle"></h3><p id="detailText"></p></aside>
+ </div>
+ <p class="map-note">The map is a navigational overview, not a substitute for the full reading notes. Its branches connect external pressures, domestic structures, political agency and democratic outcomes.</p>
+ <footer><a href="index.html">← Back to Democracy &amp; Geopolitics</a><span>COURSE MIND MAP</span></footer>
 </main>
 <script>
 (()=>{
-const NS='http://www.w3.org/2000/svg';
-const world=document.getElementById('world');
-const view=document.getElementById('viewport');
-const C={x:2700,y:150};
-let scale=.48,tx=0,ty=0,drag=null;
-const expanded=new Set();
-
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('map'),world=document.getElementById('world'),view=document.getElementById('viewport');
+const C={x:2700,y:150};let scale=.48,tx=0,ty=0,drag=null,expanded=new Set();
 const branches=[
 {title:'Geopolitical environment',sub:'External pressures and influence',items:[
-['EU integration','concept','Rules, market access, political conditionality and the prospect of closer integration.'],
-['Russian influence','concept','Political, economic, informational and security relationships through which Russia seeks influence over neighbouring states.'],
-['Geopolitical contestation','concept','Competition between external actors over political order, strategic alignment and influence.'],
-['Linkage · Levitsky & Way','author','Cross-border economic, social, communication, organisational and intergovernmental connections.'],
-['Leverage · Levitsky & Way','author','A state’s vulnerability to external pressure, shaped by size, economic strength and strategic importance.'],
-['Return of geopolitics · Mead','author','The renewed importance of geography, national interest and revisionist challenges to the liberal international order.']
+['EU integration','concept',"European integration operates through more than membership negotiations. It includes market access, regulatory approximation, institutional cooperation, political dialogue and conditionality. These instruments can reshape domestic laws and administrative practices by attaching benefits to compliance.\n\nIts democratic effect is not automatic: adopting European rules may improve accountability and institutional standards, but implementation depends on domestic actors, state capacity and whether reforms alter the actual distribution of political power."],
+['Russian influence','concept',"Russian influence is exercised through a combination of economic dependencies, energy relationships, political networks, media and information operations, security pressure and unresolved territorial conflicts. These instruments can create leverage without requiring direct control of government.\n\nThe relevant question is how these channels interact with domestic vulnerabilities. External influence becomes politically consequential when local elites, institutions or social divisions provide routes through which it can be converted into policy or electoral advantage."],
+['Geopolitical contestation','concept',"Geopolitical contestation describes competition between external actors seeking to shape a state's orientation, institutions or strategic choices. In the course cases, the EU and Russia offer different forms of integration, influence and political order, while the United States and NATO also matter to the regional security environment.\n\nCompetition does not determine the outcome by itself. Domestic elites can exploit, resist or selectively accommodate external pressure, and societal preferences can constrain the options available to governments."],
+['Linkage · Levitsky & Way','author',"Linkage refers to the density of a country's connections with the West: economic ties, migration, communication, organisational links and intergovernmental relationships. These connections transmit information and norms, increase international visibility and create channels through which external actors can influence domestic politics.\n\nHigh linkage can make authoritarian practices more visible and costly, while supporting transnational civil society and democratic actors. Its effects depend on the character of the connections and on domestic political conditions."],
+['Leverage · Levitsky & Way','author',"Leverage is a state's vulnerability to external democratising pressure. It is shaped by factors such as country size, economic strength and strategic importance: powerful states may be less susceptible to pressure, while smaller or more dependent states can be more exposed.\n\nLeverage is not the same as linkage. A country can be highly connected to the West but still resist pressure if it has sufficient strategic importance or alternative sources of support. The two concepts should therefore be assessed separately."],
+['Return of geopolitics · Mead','author',"Mead's account emphasises the return of geopolitical rivalry and the continuing importance of geography, national interest and power politics. The liberal international order cannot be assumed to override the strategic ambitions of states or the conflicts generated by competing visions of international order.\n\nFor the course, this provides the wider setting in which the Eastern Partnership states make choices. Their domestic political development is affected by a regional environment in which external powers pursue strategic interests, not simply democracy promotion or economic cooperation."]
 ]},
 {title:'Domestic structures & power',sub:'Who controls institutions and resources?',items:[
-['Formal institutions','concept','Official rules and organisations: constitutions, legislatures, courts, elections and public agencies.'],
-['Informal institutions','concept','Uncodified but socially shared rules and practices that shape political behaviour and access to power.'],
-['Patronal politics · Hale','author','A political order organised around personal networks and patron–client relationships.'],
-['Oligarchic influence','concept','The conversion of concentrated economic resources into political access, media influence and control over public decisions.'],
-['State capture','concept','Private interests systematically shape public institutions and policy for particularistic benefit.'],
-['Historical legacies','concept','Inherited institutions, practices and divisions that constrain or enable later political development.'],
-['Magyar & Madlovics','author','Post-communist regime configurations and the interaction of formal institutions with informal power.']
+['Formal institutions','concept',"Formal institutions are the officially recognised rules and organisations of political life: constitutions, legislatures, executives, courts, electoral systems and public administrations. They allocate authority, establish procedures and define the legal limits of political action.\n\nThe course repeatedly distinguishes institutional form from political practice. Democratic-looking institutions may coexist with informal control, patronage or unequal competition, so analysis must ask who actually controls institutions and how rules operate in practice."],
+['Informal institutions','concept',"Informal institutions are socially shared rules and practices that operate outside, alongside or sometimes against formal law. They include patronage, clientelism, personal networks, informal bargains and expectations about loyalty or access to resources.\n\nThey matter because political power is not exercised only through official offices. Informal arrangements can determine who receives state resources, how decisions are made and whether formal checks constrain powerful actors. They may complement formal institutions or undermine their democratic purpose."],
+['Patronal politics · Hale','author',"Hale explains post-Soviet politics through patronal networks: personal relationships linking powerful patrons with followers who exchange loyalty, protection, resources and access. Political authority depends partly on expectations about which network will remain dominant, not simply on formal office or constitutional rules.\n\nThese networks can produce self-reinforcing power. Actors remain loyal when they expect a leader to prevail, while defections can accelerate when that expectation changes. This helps explain why formal institutions alone may give an incomplete picture of regime stability and political competition."],
+['Oligarchic influence','concept',"Oligarchic influence arises when individuals or business groups with concentrated economic resources convert wealth into political access and influence. They may shape parties, media, campaign finance, public procurement or policy, creating channels between private economic power and public decision-making.\n\nThe analytical issue is not simply whether wealthy people participate in politics. It is whether concentrated resources distort political competition, weaken institutional autonomy or allow private actors to exercise power without corresponding public accountability."],
+['State capture','concept',"State capture occurs when powerful private or political interests systematically shape public institutions, legislation and policy to serve particularistic goals. It goes beyond isolated bribery: the rules and institutions themselves may be organised to protect networks of power and extract resources.\n\nCapture can hollow out democracy while preserving its visible procedures. Elections, courts and regulatory bodies may continue to exist, but their autonomy and capacity to constrain incumbents are compromised. Moldova under Plahotniuc is a central course illustration."],
+['Historical legacies','concept',"Historical legacies are inherited political, economic and social arrangements that shape the opportunities and constraints facing later governments. They include state-building experiences, Soviet institutional practices, informal networks, territorial conflicts and durable societal divisions.\n\nLegacies should not be treated as destiny. Their effects are mediated by contemporary actors and institutions: political entrepreneurs can reproduce inherited divisions, while reforms and mobilisation can alter how historical structures shape present competition."],
+['Magyar & Madlovics','author',"Magyar and Madlovics analyse post-communist political systems by looking beyond formal constitutional arrangements to the informal power relations that organise them. Their framework draws attention to how patronal networks, elite interests and the concentration of political and economic power shape the operation of institutions.\n\nThe contribution is a way to diagnose the regime in practice rather than classify it only by its formal design. For comparative analysis, ask who controls resources, how institutions are used and whether political competition can genuinely constrain the governing network."]
 ]},
 {title:'Society, identity & agency',sub:'How divisions become political',items:[
-['Political cleavages · Enyedi','author','Social divisions become politically consequential through mobilisation, framing, party competition and institutional mediation.'],
-['Cultural cleavage · Wheatley','author','Political division structured around cultural integration, demarcation and competing orientations.'],
-['Identity and plurality · Knott','author','Moldovan political identities cannot be reduced to a simple pro-European versus pro-Russian binary.'],
-['Political entrepreneurs','concept','Actors who frame social differences, mobilise identities and turn divisions into organised political competition.'],
-['Democratic resilience','concept','Capacity to withstand democratic erosion through institutions, civil society and political mobilisation.'],
-['Resistance','concept','Active opposition to attempts to undermine democratic rules, institutions or political competition.']
+['Political cleavages · Enyedi','author',"Enyedi argues that political cleavages are not simply reflections of pre-existing social divisions. Parties and political entrepreneurs help construct them by framing differences, building coalitions and organising separate constituencies around a shared political identity.\n\nCleavage formation therefore results from the interaction of social structures, political agency and institutional constraints. The Hungarian Fidesz case illustrates how ideological repositioning and organisational expansion can change the political meaning of social characteristics and reshape party competition."],
+['Cultural cleavage · Wheatley','author',"Wheatley examines political division through competing orientations towards cultural integration and demarcation. Such divisions concern how communities understand identity, belonging and the relationship between national and cultural boundaries; they can become politically salient when actors mobilise them.\n\nThe concept helps explain why geopolitical orientation cannot always be reduced to material interests or a simple foreign-policy preference. Cultural understandings and identity narratives can structure political alignments, but their effects still depend on mobilisation and domestic political context."],
+['Identity and plurality · Knott','author',"Knott's work on Moldova stresses the plurality and complexity of identity. Political and geopolitical orientations cannot be inferred from a single ethnic, linguistic or cultural category, and individuals may hold overlapping or context-dependent identities.\n\nThis challenges binary accounts that divide society neatly into pro-European and pro-Russian camps. For analysis, distinguish identity categories from political preferences and examine how political actors frame, activate or combine identities in particular contexts."],
+['Political entrepreneurs','concept',"Political entrepreneurs are actors—often party leaders and organised political groups—who interpret social differences, construct political narratives and mobilise constituencies. They can turn existing divisions into durable political identities, but can also build coalitions across groups that were previously separate.\n\nEnyedi's account shows that agency is consequential but constrained. Entrepreneurs work with existing social attitudes and institutional incentives; they cannot simply invent identities at will. Their strategies help explain why similar social structures can produce different patterns of political competition."],
+['Democratic resilience','concept',"Democratic resilience is the capacity of democratic institutions, political actors and society to withstand pressure that would weaken pluralism, accountability or constitutional constraints. It can involve institutional checks, independent media, civil society, opposition organisation and public mobilisation.\n\nResilience is not just the survival of a government or state. It concerns whether democratic rules and meaningful political competition endure under stress, including external interference, security threats and attempts by incumbents to concentrate power."],
+['Resistance','concept',"Resistance refers to actions through which political actors or society oppose coercion, external domination or domestic attempts to undermine democratic rules. It may take institutional, electoral, civic, diplomatic or, in Ukraine's case, military forms.\n\nResistance can strengthen agency and international support, but it does not automatically produce democratic consolidation. Its longer-term effects depend on whether mobilisation is translated into accountable institutions, pluralism and constraints on executive power."]
 ]},
 {title:'Europeanisation & democracy',sub:'External incentives and domestic mediation',items:[
-['Europeanisation','concept','The adoption or adaptation of European rules, norms, policies and institutional practices.'],
-['Democratisation','concept','Movement towards meaningful competition, accountability, pluralism and constraints on executive power.'],
-['Conditionality · Schimmelfennig & Scholtz','author','External incentives model: credible rewards and clear conditions interact with domestic adoption costs.'],
-['Triangular mechanism · Grimm & Weiffen','author','External actors, domestic governments and domestic third parties interact across the policy process.'],
-['Negotiated democracy promotion · Poppe','author','Democracy promotion is mediated through bargaining, selective implementation, resistance and domestic negotiation.'],
-['Domestic mediation','concept','Domestic actors filter, reinterpret, enable or resist external pressures, shaping their political consequences.']
+['Europeanisation','concept',"Europeanisation describes the adoption, adaptation or internalisation of European rules, norms, policies and institutional practices within domestic political systems. It can occur through conditionality, legal approximation, administrative cooperation, socialisation and participation in European programmes.\n\nIt is not synonymous with democratisation. A government may adopt EU-compatible rules selectively or instrumentally while leaving informal power structures and unequal political competition intact. The key question is how far formal adaptation changes domestic political practice."],
+['Democratisation','concept',"Democratisation is a process through which political systems become more meaningfully competitive, accountable and pluralistic. It involves more than holding elections: opposition actors must be able to compete, rights must be protected and institutions must constrain the arbitrary exercise of executive power.\n\nDemocratisation can be uneven or reversible. It may advance in some policy areas while stagnating or deteriorating in others, and external alignment does not guarantee it. Assess actual institutional practice and the distribution of political power, not only declared commitments."],
+['Conditionality · Schimmelfennig & Scholtz','author',"The external incentives model explains EU influence through rewards offered in exchange for compliance with specified conditions. Its effectiveness depends on the credibility and size of the reward, the clarity of the conditions and the domestic adoption costs of the required reforms.\n\nConditionality is strongest when the promised benefit is valuable and attainable, while reform costs are manageable. It weakens when rewards are uncertain, conditions are ambiguous or domestic elites would lose important sources of power by complying."],
+['Triangular mechanism · Grimm & Weiffen','author',"Grimm and Weiffen frame democracy promotion as a triangular interaction between external actors, domestic governments and domestic third parties. External actors may pressure or incentivise governments, while domestic societal actors can support, contest or reshape both the reform process and its political meaning.\n\nThe mechanism highlights that external influence is mediated rather than transmitted directly. Outcomes depend on how governments respond, whether domestic actors can mobilise and how these relationships change across stages of policy adoption and implementation."],
+['Negotiated democracy promotion · Poppe','author',"Poppe treats democracy promotion as a negotiated process rather than a straightforward transfer of external norms. Domestic governments and political actors can bargain over reforms, selectively implement demands, resist particular conditions or use external engagement to strengthen their own positions.\n\nThis perspective explains why formal commitments may coexist with limited democratic change. To assess effectiveness, trace the negotiation between external promoters and domestic actors, and examine what is implemented, diluted, delayed or excluded."],
+['Domestic mediation','concept',"Domestic mediation describes the processes through which local institutions, elites, parties and societal actors filter external pressures. They may translate incentives into reform, selectively adopt rules, resist demands or redirect external resources towards existing political interests.\n\nThis is the causal bridge between geopolitics and domestic outcomes. Similar external pressure can produce different results because states differ in elite incentives, institutional capacity, societal mobilisation and the strength of informal power networks."]
 ]},
 {title:'Geopolitical inbetweenness',sub:'Constraints, opportunities and strategy',items:[
-['Inbetweenness · Tyushka & German','author','A structural position between competing geopolitical centres that creates both leverage and vulnerability.'],
-['State agency','concept','The capacity of state actors to make strategic choices within structural constraints. Agency does not mean independence.'],
-['Hedging','concept','Maintaining ambiguity and avoiding exclusive alignment to manage uncertainty and competing relationships.'],
-['Multivectorism','concept','Pursuing several external relationships or orientations rather than committing to one geopolitical centre.'],
-['Underbalancing · Kapitonenko','author','A state response that falls short of what structural threats would appear to require.'],
-['Moldovan strategies · Baltag & Eaglestone','author','Strategic silence, emulation, bandwagoning, wedging, contestation and hard balancing in Moldova’s external positioning.'],
-['Ukraine · Moisio','author','Geopolitical strategy, state agency and the relationship between external pressure and Ukraine’s security choices.']
+['Inbetweenness · Tyushka & German','author',"Geostrategic inbetweenness describes the position of states located between competing geopolitical centres. This position creates both leverage and vulnerability: external actors have incentives to court or pressure the state, while the state may gain room to manoeuvre from their competition.\n\nTyushka and German emphasise that strategies must adapt to changing conditions. Alignment does not automatically provide security, and agency does not equal independence. The concept rejects both geopolitical determinism and the assumption that smaller states can act without structural constraints."],
+['State agency','concept',"State agency is the capacity of political actors to make choices and influence outcomes despite structural constraints. It is visible in the strategies states adopt, the relationships they cultivate and their ability to exploit opportunities or resist external demands.\n\nAgency is relative, not absolute. A state may exercise meaningful diplomatic or strategic initiative while remaining dependent on stronger partners for security, finance or energy. Ukraine illustrates how resistance can increase international influence without removing material dependence."],
+['Hedging','concept',"Hedging is a strategy for managing uncertainty between competing powers without committing fully to one side. It can combine ambiguity, selective cooperation, limited resistance and the diversification of relationships, preserving room for manoeuvre while avoiding the costs of exclusive alignment.\n\nThe strategy is context-dependent and can become harder to sustain as rivalry intensifies. Baltag and Eaglestone show how Moldova's tactics changed across phases of EU–Russia relations, moving from ambiguity and manoeuvring towards more explicit contestation and European alignment after 2021."],
+['Multivectorism','concept',"Multivectorism means maintaining relationships with several competing external powers rather than choosing a single geopolitical orientation. It can provide economic benefits, diplomatic flexibility and domestic political room where elites or society are divided over foreign-policy direction.\n\nIt also carries risks: balancing incompatible relationships may delay strategic choices and leave a state exposed when rivalry becomes more confrontational. Kapitonenko's account of Ukraine and Baltag and Eaglestone's account of Moldova show how the viability of multivectorism changes with the external environment."],
+['Underbalancing · Kapitonenko','author',"Underbalancing describes a response to an external threat that falls short of what the scale of that threat would appear to require. In Kapitonenko's account, Ukraine's earlier strategies were constrained by military asymmetry, domestic political divisions and uncertainty about the willingness of Western partners to provide security commitments.\n\nThe concept directs attention to the gap between threat perception and strategic response. It should not be used as a simple accusation of irrationality: leaders operate under material limits, competing domestic priorities and uncertainty about external support."],
+['Moldovan strategies · Baltag & Eaglestone','author',"Baltag and Eaglestone trace Moldova's changing hedging tactics as EU–Russia relations moved from cooperation to competition and then conflict. They identify strategic silence, manifest emulation and bandwagoning in the earlier phase; wedging and multivectorism during competition; and contestation and hard balancing after 2021.\n\nThe case shows how geopolitical inbetweenness can create strategic opportunities as well as vulnerabilities. Moldova's European pivot has accelerated, but domestic polarisation, Russian interference, capacity gaps and unresolved territorial issues continue to complicate its consolidation."],
+['Ukraine · Moisio','author',"Moisio's discussion situates Ukraine within the geopolitical contest over European order and the country's changing relationship with Russia and the West. Ukraine's strategic orientation is shaped by external pressure, security concerns and the domestic political meaning of sovereignty and European integration.\n\nFor comparison, distinguish Ukraine's choices from the constraints imposed on them. Its agency cannot be reduced to great-power competition, but neither can its strategic options be understood without considering military asymmetry and the credibility of external security support."]
 ]},
 {title:'Comparative country cases',sub:'Apply the same framework across states',items:[
-['Georgia','case','Examine external contestation, Russian influence, Western engagement, informal power, party dominance and cultural cleavages.'],
-['Moldova','case','Examine EU integration, Russian influence, oligarchic capture, social plurality and strategic manoeuvring.'],
-['Ukraine','case','Examine Russian aggression, Western relationships, oligarchic legacies, strategic choices and wartime political conditions.'],
-['Compare domestic mediation','process','Ask how elite interests, institutions, societal mobilisation and state capacity filter similar external pressures.'],
-['Compare strategic agency','process','Identify each state’s options, chosen strategy and constraints; distinguish alignment from autonomy.']
+['Georgia','case',"Georgia illustrates how external competition can interact with domestic agency and public preferences. Burkadze contrasts Russian influence—through territorial conflicts, economic and energy dependencies, political networks and institutional arrangements—with Western support through assistance, integration and security cooperation.\n\nThe central mechanism is domestic translation: external resources mattered when Georgian political actors used them for reform, while popular support for Western integration constrained political choices. The case also raises the problem of dominant-party control and the erosion of fair political competition."],
+['Moldova','case',"Moldova is a case of geopolitical inbetweenness in which EU and Russian influence intersect with oligarchic networks, social plurality and unresolved territorial questions. Its elites have used different hedging tactics as the external environment shifted, while the post-2021 period brought a more decisive European orientation.\n\nThe central analytical question is whether external alignment can be consolidated domestically. Russian interference, polarisation, capacity constraints and the legacy of state capture complicate the relationship between European integration and democratic development."],
+['Ukraine','case',"Ukraine demonstrates how a state's strategic posture can change as the geopolitical environment becomes more threatening. Kapitonenko traces movement from multivectorism and periods of non-alignment towards Western alignment, resistance and active defence after Russia's aggression.\n\nResistance strengthened Ukraine's international visibility and diplomatic agency, but did not remove military asymmetry or dependence on external assistance. The case is especially useful for distinguishing strategic agency from full sovereignty and alignment from a credible security guarantee."],
+['Compare domestic mediation','process',"A comparison should identify how each country's domestic actors and institutions filter broadly similar external pressures. Examine elite interests, informal networks, party competition, state capacity, societal mobilisation and the ability of civil society or opposition groups to influence implementation.\n\nDo not treat external influence as a direct cause of regime outcomes. Explain the intervening mechanism: who responds to the pressure, what incentives they face, how institutions shape their choices and whose interests are strengthened or weakened."],
+['Compare strategic agency','process',"Compare what options were available to each state, which strategies its leaders pursued and how those strategies changed as the external environment shifted. Distinguish hedging, multivectorism, alignment, contestation, balancing and resistance rather than treating them as interchangeable labels.\n\nThen assess the limits of agency: dependence on external support, military and economic asymmetries, territorial conflicts and domestic political constraints. A state can act strategically without being independent of stronger powers."]
 ]},
 {title:'Democratic outcomes',sub:'What political trajectories emerge?',items:[
-['Democratic consolidation','concept','A durable order in which competition, accountability, rights and institutional constraints are effectively upheld.'],
-['Hybrid regime','concept','A political system combining democratic institutions with authoritarian practices and unequal competition.'],
-['Democratic stagnation','concept','Limited or arrested democratic development without necessarily producing a clear transition in either direction.'],
-['Democratic backsliding','concept','The gradual weakening of democratic institutions, norms and practices, often through elected incumbents.'],
-['External pressure × domestic interests','process','External incentives matter through the preferences, resources and survival strategies of domestic elites.'],
-['Institutional capacity','concept','The ability of state institutions to implement rules, enforce decisions and exercise public authority.']
+['Democratic consolidation','concept',"Democratic consolidation refers to the durability of democratic rules and practices: meaningful electoral competition, institutional accountability, civil and political rights, and acceptance of constitutional constraints by governing and opposition actors. Democracy becomes consolidated when these rules are not merely formal but structure political behaviour.\n\nExternal alignment or EU rule adoption is not sufficient evidence. Assess whether institutions can constrain incumbents, whether opposition can compete fairly and whether informal power networks remain able to override public rules."],
+['Hybrid regime','concept',"A hybrid regime combines formal democratic institutions with authoritarian or uneven practices. Elections and opposition parties may exist, but incumbents can enjoy systematic advantages through control of state resources, media, courts, administration or patronage networks.\n\nThe category draws attention to the gap between democratic form and democratic substance. It is useful where competition remains meaningful but is not sufficiently fair or open to produce genuine accountability and uncertainty over who governs."],
+['Democratic stagnation','concept',"Democratic stagnation describes a trajectory in which meaningful democratic development remains limited or arrested. Formal institutions may persist and some reforms may occur, but underlying constraints on competition, accountability or institutional independence are not substantially overcome.\n\nStagnation is analytically different from outright democratic collapse. It can reflect blocked reforms, entrenched informal power, weak state capacity or external and domestic pressures that prevent democratic advances from becoming self-sustaining."],
+['Democratic backsliding','concept',"Democratic backsliding is the incremental weakening of democratic institutions, rights and constraints, often carried out by elected incumbents using formally legal or procedurally legitimate means. It may involve attacks on judicial independence, media pluralism, electoral fairness, civil society or checks on executive authority.\n\nBecause erosion can be gradual, elections may continue while the playing field becomes increasingly unequal. Analysis should identify the specific institutional changes and the actors benefiting from them, rather than relying only on regime labels."],
+['External pressure × domestic interests','process',"External pressure produces political effects through its interaction with domestic interests. Governments may adopt reforms when external rewards support their goals, but resist or dilute them when compliance threatens elite survival, patronage or control over institutions.\n\nThis interaction explains why similar incentives can generate different outcomes across countries or over time. The key is to trace the mechanism linking external demands to domestic calculations, political bargaining and implementation."],
+['Institutional capacity','concept',"Institutional capacity is the ability of public organisations to formulate and implement policy, enforce rules, deliver services and exercise authority across the territory. It affects whether formal commitments can be translated into actual governance and reform.\n\nCapacity is not automatically democratic: capable institutions can also be used for authoritarian control. Its democratic significance depends on accountability, legal constraints and whether public authority is exercised impartially rather than captured by particularistic networks."]
 ]},
 {title:'Exam application',sub:'Build a causal, comparative answer',items:[
-['1 · External context','process','Identify external actors, their interests, geopolitical setting and forms of influence or pressure.'],
-['2 · Domestic structures','process','Identify relevant actors, formal and informal institutions, elite networks and distributions of power.'],
-['3 · Causal mechanism','process','Trace how external pressure is filtered through domestic bargaining, incentives, resistance or mobilisation.'],
-['4 · State agency','process','Assess available choices, strategies and constraints; do not equate agency with independence.'],
-['5 · Comparative analysis','process','Use consistent dimensions across cases and explain variation in outcomes.'],
-['6 · Democratic outcome','process','Evaluate actual political practice, not just formal alignment or institutional adoption.'],
-['Critical distinction','concept','Europeanisation is not automatically democratisation; alignment is not security; formal rules are not actual practice.']
+['1 · External context','process',"Begin by identifying the relevant external actors, their interests and the instruments through which they exert influence. Consider integration incentives, conditionality, economic and energy dependencies, security pressure, information channels and geopolitical rivalry.\n\nDo not assume that all external actors promote democracy or that their interests are consistent. Establish the strategic context before explaining its domestic effects."],
+['2 · Domestic structures','process',"Map the domestic actors and structures that shape political responses: governing elites, opposition parties, oligarchic networks, formal institutions, informal rules, civil society and societal cleavages. Identify who controls resources and who can block or implement change.\n\nThis step prevents an overly external explanation. Domestic institutions and interests mediate geopolitical pressure and help explain why outcomes differ between cases."],
+['3 · Causal mechanism','process',"Specify the sequence connecting external pressure to a political outcome. For example: an external actor offers incentives; domestic elites assess the costs of compliance; parties or societal actors mobilise; institutions filter implementation; and the resulting reforms alter—or leave intact—the distribution of power.\n\nA strong answer names the actors, incentives and intervening processes rather than jumping from an external event directly to democratisation or backsliding."],
+['4 · State agency','process',"Assess the choices available to state leaders and the strategies they actually pursue. Consider whether they hedge, align, balance, resist, accommodate or exploit competition between external powers. Explain how the strategy adapts as the geopolitical environment changes.\n\nThen identify the limits: military and economic asymmetry, dependence on partners, domestic divisions and institutional capacity. Agency is meaningful choice under constraints, not complete autonomy."],
+['5 · Comparative analysis','process',"Use the same analytical dimensions across cases: external pressures, domestic structures, societal preferences, state strategies, institutional mediation and democratic outcomes. This allows you to identify both common mechanisms and meaningful variation.\n\nAvoid simply describing three countries in turn. Explain why the same type of pressure has different effects, or why different strategies produce different consequences, using evidence from the readings."],
+['6 · Democratic outcome','process',"Evaluate what happened to political competition, accountability, rights and institutional constraints. Distinguish the adoption of external rules from their implementation, and distinguish international alignment from domestic democratisation.\n\nState whether the evidence points to consolidation, stagnation, hybridisation or backsliding, and justify the classification through concrete institutional and political practices rather than labels alone."],
+['Critical distinction','concept',"Keep the course's central distinctions visible: Europeanisation is not automatically democratisation; linkage is not leverage; formal institutions are not the same as informal power; and geopolitical alignment does not guarantee security.\n\nLikewise, agency is not independence, and social divisions do not automatically become political cleavages. Strong answers explain the mechanisms that connect these concepts instead of treating them as synonyms."]
 ]}
 ];
 
-function el(tag,attrs={},parent=world){
- const e=document.createElementNS(NS,tag);
- Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
- parent.appendChild(e);
- return e;
+function el(tag,attrs={},parent=world){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.appendChild(e);return e}
+function text(parent,x,y,str,cls){const t=el('text',{x,y,class:cls},parent);t.textContent=str;return t}
+function wrap(s,n=34){const a=s.split(' '),out=[];let line='';for(const w of a){if((line+' '+w).trim().length>n){out.push(line);line=w}else line=(line+' '+w).trim()}if(line)out.push(line);return out.slice(0,3)}
+function edge(x1,y1,x2,y2,cls=''){return el('path',{d:`M${x1},${y1} C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}`,class:'edge '+cls})}
+function kindLabel(kind){return kind==='author'?'AUTHOR / READING':kind==='case'?'COUNTRY CASE':kind==='process'?'MECHANISM / APPLICATION':kind==='branch'?'COURSE THEME':kind==='root'?'CENTRAL QUESTION':'CORE CONCEPT'}
+function showHover(kind,title,definition,event){
+ const card=document.getElementById('hovercard');
+ document.getElementById('hoverKind').textContent=kindLabel(kind);
+ document.getElementById('hoverTitle').textContent=title;
+ document.getElementById('hoverText').textContent=definition;
+ card.classList.add('show');
+ moveHover(event);
 }
-function addText(parent,x,y,str,cls){
- const t=el('text',{x,y,class:cls},parent);
- t.textContent=str;
- return t;
+function moveHover(event){
+ const card=document.getElementById('hovercard');
+ if(!card.classList.contains('show'))return;
+ const r=view.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight;
+ let x=event.clientX-r.left+18,y=event.clientY-r.top+18;
+ if(x+w>r.width-12)x=event.clientX-r.left-w-18;
+ if(y+h>r.height-12)y=r.height-h-12;
+ card.style.left=Math.max(12,x)+'px';
+ card.style.top=Math.max(12,y)+'px';
 }
-function wrap(s,n=34){
- const words=s.split(' '),out=[];
- let line='';
- for(const w of words){
-  if((line+' '+w).trim().length>n){out.push(line);line=w}
-  else line=(line+' '+w).trim();
- }
- if(line)out.push(line);
- return out.slice(0,3);
-}
-function edge(x1,y1,x2,y2,cls=''){
- return el('path',{d:`M${x1},${y1} C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}`,class:'edge '+cls});
-}
+function hideHover(){document.getElementById('hovercard').classList.remove('show')}
 function showDetail(kind,title,definition){
- document.getElementById('kind').textContent=
- kind==='author'?'AUTHOR / READING':
- kind==='case'?'COUNTRY CASE':
- kind==='process'?'MECHANISM / APPLICATION':
- kind==='branch'?'COURSE THEME':'CORE CONCEPT';
+ hideHover();
+ document.getElementById('kind').textContent=kindLabel(kind);
  document.getElementById('detailTitle').textContent=title;
  document.getElementById('detailText').textContent=definition;
  document.getElementById('detail').classList.add('show');
@@ -216,154 +155,54 @@ function roundedNode(x,y,w,h,cls,title,sub,kind,definition,id){
  el('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:16},g);
  const lines=wrap(title,cls==='branch-node'?35:39);
  const start=y-(lines.length-1)*11-(sub?8:0);
- lines.forEach((v,i)=>addText(g,x,start+i*22,v,'label'));
- if(sub)addText(g,x,y+h/2-17,sub,'sub');
- g.addEventListener('click',e=>{
-  e.stopPropagation();
-  if(kind==='branch')toggle(id);
-  else showDetail(kind,title,definition);
- });
- g.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new Event('click'))}
- });
- g.__title=title;
- g.__definition=definition;
- return g;
+ lines.forEach((v,i)=>text(g,x,start+i*22,v,'label'));
+ if(sub)text(g,x,y+h/2-17,sub,'sub');
+ g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')showHover(kind,title,definition,e)});
+ g.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')moveHover(e)});
+ g.addEventListener('pointerleave',hideHover);
+ g.addEventListener('click',e=>{e.stopPropagation();if(kind==='branch')toggle(id);else showDetail(kind,title,definition)});
+ g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new Event('click'))}});
+ g.__title=title;g.__definition=definition;return g;
 }
-
-/* SPACIOUS TOP-DOWN GEOMETRY */
-const X0=420;
-const COL=650;
-const BRANCH_Y=570;
-const BRANCH_W=480;
-const BRANCH_H=116;
-const LEAF_W=460;
-const LEAF_H=112;
-const LEAF_GAP=158;
-
+const X0=420,COL=650,BRANCH_Y=570,BRANCH_W=480,BRANCH_H=116,LEAF_W=460,LEAF_H=112,LEAF_GAP=158;
 function draw(){
  world.innerHTML='';
-
- roundedNode(C.x,C.y,650,150,'root',
- 'DEMOCRACY & GEOPOLITICS',
- 'How does geopolitical competition shape democracy?',
- 'root',
- 'The course examines how external geopolitical pressures interact with domestic political structures, societal divisions and state agency to produce different political and democratic outcomes.',
- 'root');
-
+ roundedNode(C.x,C.y,650,150,'root','DEMOCRACY & GEOPOLITICS','How does geopolitical competition shape democracy?','root','The course examines how external geopolitical pressures interact with domestic political structures, societal divisions and state agency to produce different political and democratic outcomes.','root');
  branches.forEach((b,i)=>{
-  const x=X0+i*COL;
-  const y=BRANCH_Y;
-  const bid='b'+i;
-
+  const x=X0+i*COL,y=BRANCH_Y,bid='b'+i;
   edge(C.x,C.y+75,x,y-BRANCH_H/2,'branch-edge');
-
-  roundedNode(x,y,BRANCH_W,BRANCH_H,'branch-node',
-   b.title,b.sub,'branch',
-   'This theme contains '+b.items.length+' connected concepts, readings and analytical applications.',
-   bid);
-
+  roundedNode(x,y,BRANCH_W,BRANCH_H,'branch-node',b.title,b.sub,'branch','This theme contains '+b.items.length+' connected concepts, readings and analytical applications.',bid);
   if(!expanded.has(bid))return;
-
-  // One vertical stack per branch.
-  const stemY=y+BRANCH_H/2;
-  const lastY=stemY+45+b.items.length*LEAF_GAP;
+  const stemY=y+BRANCH_H/2,lastY=y+BRANCH_H/2+45+b.items.length*LEAF_GAP;
   edge(x,stemY,x,lastY,'leaf-edge');
-
   b.items.forEach((it,j)=>{
-   const ny=stemY+55+j*LEAF_GAP;
-   const cls='leaf-'+(
-    it[1]==='author'?'author':
-    it[1]==='case'?'case':
-    it[1]==='process'?'process':'concept'
-   );
-   roundedNode(x,ny,LEAF_W,LEAF_H,cls,
-    it[0],'',it[1],it[2],bid+'-'+j);
+   const ny=y+BRANCH_H/2+55+j*LEAF_GAP;
+   const cls='leaf-'+(it[1]==='author'?'author':it[1]==='case'?'case':it[1]==='process'?'process':'concept');
+   roundedNode(x,ny,LEAF_W,LEAF_H,cls,it[0],'',it[1],it[2],bid+'-'+j);
   });
  });
 }
-
-function toggle(id){
- if(expanded.has(id))expanded.delete(id);
- else expanded.add(id);
- draw();
-}
-function apply(){
- world.setAttribute('transform',`translate(${tx} ${ty}) scale(${scale})`);
-}
-function fit(){
- const r=view.getBoundingClientRect();
- scale=r.width<700?.38:.5;
- tx=r.width/2-C.x*scale;
- ty=28;
- apply();
-}
-function zoom(f,cx=view.clientWidth/2,cy=view.clientHeight/2){
- const ns=Math.max(.12,Math.min(1.5,scale*f));
- tx=cx-(cx-tx)*(ns/scale);
- ty=cy-(cy-ty)*(ns/scale);
- scale=ns;
- apply();
-}
-
-/* DRAG TO PAN */
-view.addEventListener('pointerdown',e=>{
- if(e.target.closest('.node'))return;
- drag={x:e.clientX,y:e.clientY,tx,ty};
- view.setPointerCapture(e.pointerId);
- view.classList.add('dragging');
-});
-view.addEventListener('pointermove',e=>{
- if(drag){
-  tx=drag.tx+e.clientX-drag.x;
-  ty=drag.ty+e.clientY-drag.y;
-  apply();
- }
-});
-view.addEventListener('pointerup',()=>{
- drag=null;
- view.classList.remove('dragging');
-});
-view.addEventListener('pointercancel',()=>{
- drag=null;
- view.classList.remove('dragging');
-});
-view.addEventListener('wheel',e=>{
- e.preventDefault();
- const r=view.getBoundingClientRect();
- zoom(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top);
-},{passive:false});
-
-/* CONTROLS */
-document.getElementById('expand').onclick=()=>{
- branches.forEach((_,i)=>expanded.add('b'+i));
- draw();
-};
-document.getElementById('collapse').onclick=()=>{
- expanded.clear();
- draw();
-};
+function toggle(id){if(expanded.has(id))expanded.delete(id);else expanded.add(id);draw()}
+function apply(){world.setAttribute('transform',`translate(${tx} ${ty}) scale(${scale})`)}
+function fit(){const r=view.getBoundingClientRect();scale=r.width<700?.38:.5;tx=r.width/2-C.x*scale;ty=28;apply()}
+function zoom(f,cx=view.clientWidth/2,cy=view.clientHeight/2){const ns=Math.max(.12,Math.min(1.5,scale*f));tx=cx-(cx-tx)*(ns/scale);ty=cy-(cy-ty)*(ns/scale);scale=ns;apply()}
+view.addEventListener('pointerdown',e=>{hideHover();if(e.target.closest('.node'))return;drag={x:e.clientX,y:e.clientY,tx,ty};view.setPointerCapture(e.pointerId);view.classList.add('dragging')});
+view.addEventListener('pointermove',e=>{if(drag){tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;apply()}});
+view.addEventListener('pointerup',()=>{drag=null;view.classList.remove('dragging')});
+view.addEventListener('pointercancel',()=>{drag=null;view.classList.remove('dragging')});
+view.addEventListener('wheel',e=>{e.preventDefault();const r=view.getBoundingClientRect();zoom(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+document.getElementById('expand').onclick=()=>{branches.forEach((_,i)=>expanded.add('b'+i));draw()};
+document.getElementById('collapse').onclick=()=>{expanded.clear();draw()};
 document.getElementById('fit').onclick=fit;
-document.getElementById('close').onclick=()=>{
- document.getElementById('detail').classList.remove('show');
-};
-
-/* SEARCH */
+document.getElementById('close').onclick=()=>document.getElementById('detail').classList.remove('show');
 document.getElementById('search').addEventListener('input',e=>{
  const q=e.target.value.toLowerCase().trim();
  document.querySelectorAll('.node').forEach(n=>{
-  const m=!q||
-   (n.__title||'').toLowerCase().includes(q)||
-   (n.__definition||'').toLowerCase().includes(q);
+  const m=!q||(n.__title||'').toLowerCase().includes(q)||(n.__definition||'').toLowerCase().includes(q);
   n.classList.toggle('dim',!!q&&!m);
   n.classList.toggle('match',!!q&&m);
  });
 });
-
-draw();
-requestAnimationFrame(fit);
-window.addEventListener('resize',fit);
+draw();requestAnimationFrame(fit);window.addEventListener('resize',fit);
 })();
-</script>
-</body>
-</html>
+</script></body></html>
