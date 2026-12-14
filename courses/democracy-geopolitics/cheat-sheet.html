@@ -1,0 +1,1472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheat Sheet | Democracy & Geopolitics</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+
+  <style>
+    :root {
+      --case-green: #587562;
+      --case-green-light: #edf3ef;
+      --case-blue: #e8effa;
+      --case-blue-dark: #60718b;
+      --case-ink: #26332d;
+      --case-muted: #78827d;
+      --case-line: #e7ebe8;
+      --case-purple: #75688c;
+      --case-purple-light: #f1eef7;
+      --case-amber: #947a4c;
+      --case-amber-light: #f7f2e8;
+    }
+
+    .cheat-header {
+      margin: 42px 0 30px;
+    }
+
+    .cheat-header h1 {
+      font-size: clamp(34px, 5vw, 48px);
+      letter-spacing: -1.5px;
+      margin: 8px 0 12px;
+    }
+
+    .cheat-header p:last-child {
+      color: var(--muted);
+      max-width: 760px;
+      line-height: 1.65;
+    }
+
+    .section-kicker {
+      color: var(--case-green);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .country-section,
+    .thematic-section {
+      margin: 30px 0 48px;
+    }
+
+    .country-section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .country-section-heading h2 {
+      font-size: 23px;
+      letter-spacing: -.5px;
+      margin-top: 5px;
+    }
+
+    .country-section-heading p {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
+      align-items: stretch;
+    }
+
+    .country-card {
+      background: #fff;
+      border: 1px solid var(--case-line);
+      border-radius: 21px;
+      overflow: hidden;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .country-top {
+      padding: 23px 23px 19px;
+      background: #f7f9f7;
+      border-bottom: 1px solid var(--case-line);
+    }
+
+    .country-code {
+      color: var(--case-green);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+    }
+
+    .country-top h3 {
+      font-size: 25px;
+      letter-spacing: -.8px;
+      margin: 7px 0 5px;
+    }
+
+    .government-type {
+      color: var(--case-muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .country-body {
+      padding: 21px 23px 23px;
+      display: flex;
+      flex-direction: column;
+      gap: 21px;
+      flex: 1;
+    }
+
+    .info-label {
+      color: var(--case-muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.25px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .leader-name {
+      font-size: 21px;
+      line-height: 1.15;
+      letter-spacing: -.5px;
+      font-weight: 750;
+      color: var(--case-ink);
+    }
+
+    .leader-role {
+      font-size: 11px;
+      color: var(--case-muted);
+      margin-top: 5px;
+    }
+
+    .party-block {
+      background: var(--case-green-light);
+      border-radius: 14px;
+      padding: 14px 15px;
+    }
+
+    .party-block .info-label {
+      color: #64816e;
+      margin-bottom: 6px;
+    }
+
+    .party-name {
+      color: #3e5b48;
+      font-size: 16px;
+      font-weight: 750;
+      line-height: 1.3;
+    }
+
+    .party-detail {
+      color: #6c8172;
+      font-size: 10px;
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .secondary-leadership {
+      border-top: 1px solid var(--case-line);
+      padding-top: 13px;
+      margin-top: -7px;
+    }
+
+    .secondary-leadership p {
+      color: #66716d;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .oligarch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .oligarch {
+      border-left: 3px solid #dce7df;
+      padding-left: 11px;
+    }
+
+    .oligarch strong {
+      display: block;
+      color: var(--case-ink);
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .oligarch span {
+      display: block;
+      color: var(--case-muted);
+      font-size: 10px;
+      line-height: 1.55;
+    }
+
+    .context-note {
+      background: var(--case-blue);
+      border-radius: 13px;
+      padding: 13px 14px;
+      margin-top: auto;
+    }
+
+    .context-note p {
+      color: var(--case-blue-dark);
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .context-note strong {
+      color: #485e7d;
+    }
+
+    .country-footnote,
+    .source-note {
+      color: var(--case-muted);
+      font-size: 10px;
+      line-height: 1.65;
+    }
+
+    .country-footnote {
+      margin-top: 17px;
+    }
+
+    .country-footnote strong {
+      color: #58665e;
+    }
+
+    .source-note {
+      border-top: 1px solid var(--case-line);
+      padding-top: 16px;
+      margin-top: 25px;
+    }
+
+    .source-note a {
+      color: var(--case-green);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Thematic sections */
+
+    .section-intro {
+      color: var(--case-muted);
+      font-size: 12px;
+      line-height: 1.7;
+      max-width: 760px;
+      margin: 9px 0 20px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .theme-card {
+      background: #fff;
+      border: 1px solid var(--case-line);
+      border-radius: 19px;
+      padding: 22px;
+      min-width: 0;
+    }
+
+    .theme-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .theme-number {
+      color: var(--case-green);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      margin-bottom: 8px;
+    }
+
+    .theme-card h3 {
+      color: var(--case-ink);
+      font-size: 19px;
+      letter-spacing: -.45px;
+      margin-bottom: 12px;
+    }
+
+    .theme-card h4 {
+      color: var(--case-ink);
+      font-size: 12px;
+      margin: 15px 0 5px;
+    }
+
+    .theme-card p {
+      color: #64716a;
+      font-size: 11px;
+      line-height: 1.7;
+      margin-bottom: 9px;
+    }
+
+    .theme-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .concept {
+      background: #f7f9f7;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 10px 0;
+    }
+
+    .concept strong {
+      color: #3e5b48;
+      font-size: 12px;
+    }
+
+    .concept p {
+      margin: 4px 0 0;
+    }
+
+    .key-takeaway {
+      background: var(--case-green-light);
+      border-radius: 13px;
+      padding: 13px 15px;
+      margin-top: 13px;
+    }
+
+    .key-takeaway p {
+      color: #4e6a58;
+      font-size: 11px;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .blue-takeaway {
+      background: var(--case-blue);
+    }
+
+    .blue-takeaway p {
+      color: var(--case-blue-dark);
+    }
+
+    .purple-takeaway {
+      background: var(--case-purple-light);
+    }
+
+    .purple-takeaway p {
+      color: var(--case-purple);
+    }
+
+    .amber-takeaway {
+      background: var(--case-amber-light);
+    }
+
+    .amber-takeaway p {
+      color: var(--case-amber);
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 13px 0;
+    }
+
+    .comparison-cell {
+      background: #f7f9f7;
+      border-radius: 13px;
+      padding: 14px;
+    }
+
+    .comparison-cell.eu {
+      background: var(--case-blue);
+    }
+
+    .comparison-cell.russia {
+      background: var(--case-amber-light);
+    }
+
+    .comparison-cell h4 {
+      margin: 0 0 7px;
+      font-size: 13px;
+    }
+
+    .comparison-cell p {
+      font-size: 10px;
+      margin: 0;
+    }
+
+    .triangle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .triangle-actor {
+      border: 1px solid var(--case-line);
+      border-radius: 13px;
+      padding: 13px;
+      text-align: center;
+    }
+
+    .triangle-actor:first-child {
+      grid-column: 1 / -1;
+      background: var(--case-green-light);
+      border-color: #dce8df;
+    }
+
+    .triangle-actor strong {
+      display: block;
+      color: var(--case-ink);
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .triangle-actor span {
+      color: var(--case-muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .status-card {
+      background: #f7f9f7;
+      border: 1px solid var(--case-line);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .status-card h4 {
+      font-size: 14px;
+      margin: 0 0 8px;
+    }
+
+    .status-score {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.8px;
+      color: var(--case-ink);
+    }
+
+    .status-label {
+      display: inline-block;
+      margin: 5px 0 9px;
+      padding: 4px 8px;
+      border-radius: 20px;
+      background: var(--case-amber-light);
+      color: var(--case-amber);
+      font-size: 9px;
+      font-weight: 750;
+    }
+
+    .status-card p {
+      font-size: 10px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .rest-section {
+      margin: 58px 0 55px;
+      padding-top: 30px;
+      border-top: 2px solid var(--case-line);
+    }
+
+    .rest-header {
+      background: #f1f3f2;
+      border-radius: 18px;
+      padding: 23px 25px;
+      margin-bottom: 18px;
+    }
+
+    .rest-header h2 {
+      font-size: 26px;
+      letter-spacing: -.7px;
+      margin: 7px 0;
+    }
+
+    .rest-header p:last-child {
+      color: var(--case-muted);
+      font-size: 11px;
+      line-height: 1.65;
+      max-width: 720px;
+    }
+
+    .rest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .rest-card {
+      background: #fff;
+      border: 1px solid var(--case-line);
+      border-radius: 15px;
+      padding: 16px 18px;
+    }
+
+    .rest-card h3 {
+      color: var(--case-ink);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .rest-card p {
+      color: #6b7771;
+      font-size: 10px;
+      line-height: 1.65;
+    }
+
+    .rest-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .final-framework {
+      background: var(--case-ink);
+      border-radius: 19px;
+      padding: 23px;
+      margin-top: 20px;
+    }
+
+    .final-framework .section-kicker {
+      color: #b6c8bc;
+    }
+
+    .final-framework h3 {
+      color: #fff;
+      font-size: 19px;
+      margin: 7px 0 15px;
+    }
+
+    .framework-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .framework-step {
+      background: rgba(255,255,255,.09);
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .framework-step strong {
+      color: #fff;
+      font-size: 11px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .framework-step span {
+      color: #c4d0c8;
+      font-size: 9px;
+      line-height: 1.55;
+      display: block;
+    }
+
+    .framework-conclusion {
+      color: #d4dfd7;
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 15px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      padding-top: 13px;
+    }
+
+
+    /* Expanded comparative status and reading atlas */
+    .status-card { display:flex; flex-direction:column; gap:8px; }
+    .status-score span { font-size:12px; color:var(--case-muted); letter-spacing:0; }
+    .status-card p { font-size:10px; line-height:1.65; }
+    .status-card .lens { background:#eef3f8; color:#526780; padding:11px; border-radius:10px; margin-top:auto; }
+    .status-card .lens strong { color:#405873; }
+    .threat-compare { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:15px 0; }
+    .threat-compare > div { background:#f6f7f6; border:1px solid var(--case-line); border-radius:13px; padding:14px; }
+    .threat-tag { display:inline-block; color:var(--case-green); font-size:9px; font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-bottom:7px; }
+    .threat-compare strong { display:block; font-size:12px; color:var(--case-ink); margin-bottom:5px; }
+    .threat-compare p { color:#68756e; font-size:10px; line-height:1.6; margin:0; }
+    .rest-map { background:#f2f5f3; border:1px solid var(--case-line); border-radius:18px; padding:20px; margin:18px 0 25px; }
+    .map-label,.reading-type { color:var(--case-green); font-size:9px; font-weight:850; letter-spacing:1.15px; text-transform:uppercase; }
+    .rest-map-intro p { color:#64716a; font-size:11px; line-height:1.65; margin:6px 0 15px; max-width:750px; }
+    .rest-pathways { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
+    .pathway { background:#fff; border:1px solid #e5eae6; border-radius:12px; padding:12px; }
+    .pathway span { display:block; color:#82978a; font-size:10px; font-weight:850; margin-bottom:8px; }
+    .pathway strong { display:block; color:var(--case-ink); font-size:11px; line-height:1.35; margin-bottom:5px; }
+    .pathway small { display:block; color:var(--case-muted); font-size:9px; line-height:1.45; }
+    .reading-cluster { margin:27px 0 32px; }
+    .cluster-heading { display:grid; grid-template-columns:42px 1fr; gap:13px; align-items:start; margin-bottom:13px; }
+    .cluster-index { width:38px; height:38px; display:grid; place-items:center; background:var(--case-green-light); color:var(--case-green); border-radius:12px; font-size:14px; font-weight:850; }
+    .cluster-heading .section-kicker { margin-bottom:4px; }
+    .cluster-heading h3 { font-size:19px; letter-spacing:-.4px; margin:0 0 5px; color:var(--case-ink); }
+    .cluster-heading p:last-child { color:var(--case-muted); font-size:10px; line-height:1.6; max-width:760px; }
+    .reading-flow { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+    .reading-card { position:relative; background:#fff; border:1px solid var(--case-line); border-radius:15px; padding:16px 18px; min-width:0; }
+    .reading-card.featured { background:#f8faf8; border-color:#dce7df; }
+    .reading-card h4 { color:var(--case-ink); font-size:13px; line-height:1.4; margin:7px 0; }
+    .reading-card p { color:#68756e; font-size:10px; line-height:1.7; margin-bottom:9px; }
+    .reading-use { border-top:1px solid var(--case-line); padding-top:9px; color:#536b5b; font-size:9px; line-height:1.6; }
+    .reading-use b { color:#3e5b48; }
+    .exam-bridge { background:#f1eef7; border-radius:17px; padding:19px; margin:25px 0 20px; }
+    .bridge-line { display:flex; align-items:stretch; gap:7px; margin:13px 0; }
+    .bridge-line > div { flex:1; min-width:0; background:rgba(255,255,255,.75); border-radius:10px; padding:10px; }
+    .bridge-line b { display:block; color:#554a6a; font-size:10px; line-height:1.35; margin-bottom:5px; }
+    .bridge-line span { display:block; color:#7b718a; font-size:9px; line-height:1.45; }
+    .bridge-line i { align-self:center; color:#8d82a0; font-style:normal; font-size:15px; }
+    .bridge-conclusion { border-top:1px solid #ddd7e8; padding-top:11px; color:#695e7b; font-size:10px; line-height:1.65; margin:0; }
+
+    @media(max-width: 900px) {
+      .country-grid,
+      .status-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .framework-steps,
+      .rest-pathways {
+        grid-template-columns: 1fr 1fr;
+      }
+      .bridge-line { flex-wrap:wrap; }
+      .bridge-line > div { flex:1 1 28%; }
+      .bridge-line i { display:none; }
+    }
+
+    @media(max-width: 620px) {
+      .country-grid,
+      .theme-grid,
+      .status-grid,
+      .rest-grid,
+      .comparison-grid,
+      .framework-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .theme-card.wide {
+        grid-column: auto;
+      }
+
+      .rest-pathways,
+      .threat-compare,
+      .reading-flow {
+        grid-template-columns: 1fr;
+      }
+      .bridge-line { display:grid; grid-template-columns:1fr; }
+      .bridge-line > div { width:100%; }
+      .country-section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .country-section-heading p {
+        text-align: left;
+      }
+
+      .country-top,
+      .country-body {
+        padding: 20px;
+      }
+
+      .rest-header {
+        padding: 20px;
+      }
+    }
+
+    /* Persistent site navigation and cheat-sheet section navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(231,235,232,.9);
+    }
+
+    .cheat-nav {
+      position: sticky;
+      top: 64px;
+      z-index: 990;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 10px 2px;
+      margin: 0 0 14px;
+      background: rgba(248,250,248,.96);
+      border-bottom: 1px solid var(--case-line);
+      scrollbar-width: thin;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .cheat-nav a {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid var(--case-line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.9);
+      color: #64716a;
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 750;
+      transition: background .18s ease, color .18s ease, border-color .18s ease;
+    }
+
+    .cheat-nav a:hover,
+    .cheat-nav a:focus-visible {
+      color: var(--case-green);
+      background: var(--case-green-light);
+      border-color: #d5e2d8;
+      outline: none;
+    }
+
+    html { scroll-padding-top: 145px; }
+    .country-section, .thematic-section, .rest-section, .reading-cluster {
+      scroll-margin-top: 145px;
+    }
+
+    .reading-card {
+      padding: 19px 20px;
+    }
+
+    .reading-card h4 {
+      font-size: 14px;
+      margin: 8px 0 10px;
+    }
+
+    .reading-card p {
+      font-size: 11px;
+      line-height: 1.75;
+      margin-bottom: 10px;
+    }
+
+    .reading-card .card-subhead {
+      color: var(--case-ink);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .45px;
+      text-transform: uppercase;
+      margin: 13px 0 5px;
+    }
+
+    .reading-card .reading-use {
+      font-size: 10px;
+      line-height: 1.7;
+      margin-top: 11px;
+    }
+
+    .reading-card .reading-use b {
+      color: #3e5b48;
+    }
+
+    .reading-card .mini-list {
+      margin: 5px 0 10px;
+      padding-left: 17px;
+      color: #68756e;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .reading-card .mini-list li { margin: 3px 0; }
+
+    @media(max-width: 620px) {
+      .cheat-nav {
+        top: 58px;
+        margin-left: -2px;
+        margin-right: -2px;
+        padding-left: 2px;
+      }
+      html { scroll-padding-top: 125px; }
+      .country-section, .thematic-section, .rest-section, .reading-cluster {
+        scroll-margin-top: 125px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../index.html">
+      <span class="brand-icon">✳</span>
+      <span>my notebook</span>
+    </a>
+    <nav class="navigation">
+      <a href="../../index.html">Home</a>
+      <a href="index.html">Course</a>
+      <a class="active" href="notes.html">Notes</a>
+      <a href="syllabus.html">Syllabus</a>
+    </nav>
+  </header>
+
+
+  <nav class="cheat-nav" aria-label="Cheat sheet sections">
+    <a href="#country-reference">Countries</a>
+    <a href="#core-framework">Core framework</a>
+    <a href="#rest-section">Additional readings</a>
+    <a href="#cluster-a">Geopolitics</a>
+    <a href="#cluster-b">Regimes & power</a>
+    <a href="#cluster-c">Democratic change</a>
+    <a href="#cluster-d">Societal divides</a>
+  </nav>
+
+  <main class="container">
+
+    <header class="cheat-header">
+      <p class="section-kicker">DEMOCRACY & GEOPOLITICS / EXAM REVISION</p>
+      <h1>Course Cheat Sheet</h1>
+      <p>
+        A comparative reference to the course's central concepts, arguments
+        and country cases. The first section brings together the country
+        configurations and the main analytical frameworks. The second
+        condenses the remaining readings and debates.
+      </p>
+    </header>
+
+    <!-- PART I: COUNTRY REFERENCE -->
+
+    <section class="country-section" id="country-reference">
+      <div class="country-section-heading">
+        <div>
+          <p class="section-kicker">01 / COUNTRY REFERENCE</p>
+          <h2>Political leadership & oligarchic power</h2>
+        </div>
+        <p>Political snapshot · December 2026</p>
+      </div>
+
+      <div class="country-grid">
+
+        <!-- UKRAINE -->
+        <article class="country-card">
+          <div class="country-top">
+            <p class="country-code">UA / EASTERN EUROPE</p>
+            <h3>Ukraine</h3>
+            <p class="government-type">Unitary semi-presidential republic</p>
+          </div>
+
+          <div class="country-body">
+            <div>
+              <p class="info-label">Head of state</p>
+              <p class="leader-name">Volodymyr Zelenskyy</p>
+              <p class="leader-role">President · elected 2019</p>
+            </div>
+
+            <div class="party-block">
+              <p class="info-label">Political party</p>
+              <p class="party-name">Servant of the People</p>
+              <p class="party-detail">
+                Zelenskyy's party; the parliamentary force underpinning
+                the governing camp.
+              </p>
+            </div>
+
+            <div class="secondary-leadership">
+              <p class="info-label">Head of government</p>
+              <p><strong>Sergii Koretskyi</strong> · Prime Minister</p>
+              <p>Appointed July 2026; formerly a prominent business executive.</p>
+            </div>
+
+            <div>
+              <p class="info-label">Notable oligarchs</p>
+              <div class="oligarch-list">
+                <div class="oligarch">
+                  <strong>Rinat Akhmetov</strong>
+                  <span>Energy, metals and industrial assets. Historically the country's most powerful oligarch; wartime destruction and disruption have weakened his economic position.</span>
+                </div>
+                <div class="oligarch">
+                  <strong>Ihor Kolomoisky</strong>
+                  <span>Former influence through banking, energy and media, particularly 1+1. His political position has sharply declined following state intervention and criminal proceedings.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="context-note">
+              <p><strong>Political context</strong><br>
+                Wartime executive centralisation and martial law. The old oligarchic system has been weakened, but its legacy remains important.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MOLDOVA -->
+        <article class="country-card">
+          <div class="country-top">
+            <p class="country-code">MD / EASTERN EUROPE</p>
+            <h3>Moldova</h3>
+            <p class="government-type">Unitary parliamentary republic</p>
+          </div>
+
+          <div class="country-body">
+            <div>
+              <p class="info-label">Head of state</p>
+              <p class="leader-name">Maia Sandu</p>
+              <p class="leader-role">President · re-elected 2024</p>
+            </div>
+
+            <div class="party-block">
+              <p class="info-label">Political party</p>
+              <p class="party-name">Party of Action and Solidarity</p>
+              <p class="party-detail">
+                PAS · pro-European governing party with a parliamentary majority.
+              </p>
+            </div>
+
+            <div class="secondary-leadership">
+              <p class="info-label">Head of government</p>
+              <p><strong>Vasile Tofan</strong> · Prime Minister</p>
+              <p>Appointed July 2026; leads the PAS-backed government.</p>
+            </div>
+
+            <div>
+              <p class="info-label">Notable oligarchic figures</p>
+              <div class="oligarch-list">
+                <div class="oligarch">
+                  <strong>Vlad Plahotniuc</strong>
+                  <span>Former Democratic Party leader. His control over political, judicial and media institutions made him the defining figure of Moldova's state-capture period.</span>
+                </div>
+                <div class="oligarch">
+                  <strong>Ilan Șor</strong>
+                  <span>Businessman and politician convicted in the bank fraud case. Maintains political networks from Russia and has supported pro-Russian mobilisation.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="context-note">
+              <p><strong>Political context</strong><br>
+                PAS-centred parliamentary dominance and a pro-European trajectory, alongside persistent vulnerabilities to oligarchic networks and Russian interference.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- GEORGIA -->
+        <article class="country-card">
+          <div class="country-top">
+            <p class="country-code">GE / SOUTH CAUCASUS</p>
+            <h3>Georgia</h3>
+            <p class="government-type">Unitary parliamentary republic</p>
+          </div>
+
+          <div class="country-body">
+            <div>
+              <p class="info-label">Head of government</p>
+              <p class="leader-name">Irakli Kobakhidze</p>
+              <p class="leader-role">Prime Minister</p>
+            </div>
+
+            <div class="party-block">
+              <p class="info-label">Governing party</p>
+              <p class="party-name">Georgian Dream</p>
+              <p class="party-detail">
+                Dominant governing party, founded by Bidzina Ivanishvili in 2012.
+              </p>
+            </div>
+
+            <div class="secondary-leadership">
+              <p class="info-label">Head of state</p>
+              <p><strong>Mikheil Kavelashvili</strong> · President</p>
+              <p>Elected indirectly in 2024; associated with the Georgian Dream-aligned political camp.</p>
+            </div>
+
+            <div>
+              <p class="info-label">Notable oligarchic figures</p>
+              <div class="oligarch-list">
+                <div class="oligarch">
+                  <strong>Bidzina Ivanishvili</strong>
+                  <span>Founder and honorary chairman of Georgian Dream. The central informal power broker, with influence extending beyond his formal office.</span>
+                </div>
+                <div class="oligarch">
+                  <strong>Irakli Rukhadze</strong>
+                  <span>Businessman and media owner associated with pro-government broadcaster Imedi; relevant to the relationship between business interests and media influence.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="context-note">
+              <p><strong>Political context</strong><br>
+                Dominant-party rule and contested democratic legitimacy. The distinction between formal executive office and Ivanishvili's informal influence is essential.
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="country-footnote">
+        <strong>Reading the cards:</strong> The head of state and head of government are
+        distinguished where the constitutional system separates them. Oligarchic
+        figures are included for their political significance, not simply their wealth.
+        Their present influence should not be assumed to equal their historical influence.
+      </p>
+
+      <div class="source-note">
+        <strong>Leadership verification:</strong>
+        <a href="https://www.kmu.gov.ua/en/news/verkhovna-rada-pryznachyla-serhiia-koretskoho-premier-ministrom-ukrainy" target="_blank" rel="noopener">Ukraine PM appointment</a> ·
+        <a href="https://www.gov.md/en/team" target="_blank" rel="noopener">Moldova government</a> ·
+        <a href="https://www.parliament.ge/en/legislation/constitution" target="_blank" rel="noopener">Constitution of Georgia</a> ·
+        <a href="https://www.chathamhouse.org/2019/05/political-elite-renewal-georgia-moldova-and-ukraine-0/4-impact-social-uprisings-elite" target="_blank" rel="noopener">Chatham House: Political Elite Renewal</a>.
+      </div>
+    </section>
+
+    <!-- PART I: CORE THEMATIC FRAMEWORK -->
+
+    <section class="thematic-section" id="core-framework">
+      <div class="country-section-heading">
+        <div>
+          <p class="section-kicker">02 / CORE ANALYTICAL FRAMEWORK</p>
+          <h2>How geopolitics shapes democratic outcomes</h2>
+        </div>
+      </div>
+
+      <p class="section-intro">
+        The central analytical problem of the course is not simply whether
+        external actors promote democracy. It is how external pressure,
+        geopolitical competition and domestic political structures interact
+        to produce different outcomes.
+      </p>
+
+      <div class="theme-grid">
+
+        <!-- LINKAGE AND LEVERAGE -->
+        <article class="theme-card">
+          <p class="theme-number">01 / EXTERNAL INFLUENCE</p>
+          <h3>Linkage and leverage</h3>
+          <p><strong>Levitsky & Way (2006) · How international connections constrain or enable domestic regimes</strong></p>
+          <div class="concept">
+            <strong>Leverage — vulnerability to external pressure</strong>
+            <p>Leverage concerns how costly it is for an external actor to punish, pressure or isolate a state. It is shaped by the state's size and strategic importance, the strength of the external actor, the costs of applying pressure, and the availability of alternative patrons or sources of support. Small, aid-dependent states may be more exposed; strategically important states or those backed by powerful alternatives may be harder to pressure.</p>
+          </div>
+          <div class="concept">
+            <strong>Linkage — density of cross-border connections</strong>
+            <p>Linkage refers to the density of a country's ties to Western states and societies: economic exchange, diplomatic relations, international organisations, transnational civil society, communication, migration, education and cultural connections. These ties create channels through which information, norms, resources and expectations circulate.</p>
+          </div>
+          <h4>How the mechanisms differ</h4>
+          <p><strong>Leverage is a capacity for pressure; linkage is a network of penetration and connection.</strong> Leverage tends to operate through episodic external action—sanctions, diplomatic isolation, aid conditionality or security guarantees. Linkage works more continuously: it connects domestic actors to external audiences and resources, raises the visibility of repression, and can strengthen reform-minded organisations.</p>
+          <h4>Why the combination matters</h4>
+          <p>High linkage can make external pressure more credible and socially consequential, because domestic actors have channels to mobilise support and communicate violations. High leverage without much linkage may still produce pressure, but it can be easier for rulers to portray it as foreign interference. Conversely, dense linkage without credible leverage may expose authoritarian practices without making incumbents pay a meaningful cost.</p>
+          <div class="key-takeaway"><p><strong>Analytical use:</strong> Ask both how connected a state is to democratic actors and how vulnerable it is to their pressure. Neither mechanism guarantees democratisation: domestic elites can adapt, resist, selectively comply or turn external pressure into nationalist mobilisation.</p></div>
+        </article>
+
+        <!-- GRIMM AND WEIFFEN -->
+        <article class="theme-card">
+          <p class="theme-number">02 / DOMESTIC MEDIATION</p>
+          <h3>Grimm & Weiffen's triangular mechanism</h3>
+          <p><strong>Democracy promotion is not a two-player transaction.</strong> External actors do not simply transmit demands to a national government. Outcomes emerge from interaction among external actors, the domestic government and domestic third parties affected by reform.</p>
+          <div class="triangle">
+            <div class="triangle-actor"><strong>External actors</strong><span>Set priorities; offer incentives or assistance; monitor, condition or criticise reform.</span></div>
+            <div class="triangle-actor"><strong>Domestic government</strong><span>Accepts, translates, delays, modifies, selectively implements or resists external demands.</span></div>
+            <div class="triangle-actor"><strong>Domestic third parties</strong><span>Mobilise, negotiate, contest or support reforms; the article's Croatia case highlights trade unions.</span></div>
+          </div>
+          <h4>The policy cycle is where bargaining happens</h4>
+          <p>The triangle operates across agenda-setting, formulation, adoption, implementation and evaluation. External actors may shape what counts as a problem and what solutions are funded; governments decide how far to translate those demands into domestic policy; third parties can supply expertise and legitimacy, demand stronger protections, or obstruct changes that threaten their interests.</p>
+          <h4>Why the outcome is rarely simple compliance</h4>
+          <p>Domestic actors have their own preferences and resources. A government may adopt a reform to secure external rewards but dilute its implementation; third parties may press for stronger safeguards or bargain for exemptions. The resulting policy can therefore be a compromise: meaningful institutional change alongside concessions that preserve parts of the existing power structure.</p>
+          <div class="key-takeaway blue-takeaway"><p><strong>Core insight:</strong> External democracy promotion is negotiated and mediated. Assess not only the external demand, but who inside the country has the capacity to shape, implement or block it.</p></div>
+          <h4>Segue into inbetweenness</h4>
+          <p>Grimm and Weiffen explain the domestic mediation of external demands. Tyushka and German widen the lens: when a state is positioned between competing geopolitical projects, domestic actors also shape how the state navigates rival centres of power. Inbetweenness is therefore both a structural condition and a field of political choice.</p>
+        </article>
+
+        <!-- EU AND RUSSIA -->
+        <article class="theme-card">
+          <p class="theme-number">03 / COMPETING EXTERNAL PROJECTS</p>
+          <h3>Rules of EU and Russian integration</h3>
+          <p>Both the EU and Russia seek influence in the shared neighbourhood, but their integration projects differ in institutional form, scope and the relationship between rules and power. Avoid treating them as equivalent models.</p>
+          <div class="comparison-grid">
+            <div class="comparison-cell eu"><h4>European Union</h4><p>Rule-based, legal and institutional approximation, tied to a defined accession process and a conditional membership reward.</p></div>
+            <div class="comparison-cell russia"><h4>Russia</h4><p>Formal Eurasian economic integration alongside bilateral political, energy, security and economic relationships; influence can involve incentives, dependency and coercion.</p></div>
+          </div>
+          <h4>EU: conditionality through approximation</h4>
+          <p>The acquis communautaire is the body of EU law and obligations that a candidate must adopt and implement. The Copenhagen criteria require stable democratic institutions, rule of law, human rights and minority protection, a functioning market economy, and capacity to take on the obligations of membership. Accession is staged: candidate status does not guarantee negotiations, and opening or closing chapters depends on progress and unanimous member-state decisions.</p>
+          <p>Conditionality works best when the reward is credible, the conditions are clear and consistent, and domestic actors can absorb the costs of reform. If membership appears distant or politically blocked, the incentive weakens; governments may engage in selective or symbolic compliance.</p>
+          <h4>Russia: formal integration plus asymmetric relationships</h4>
+          <p>The Eurasian Economic Union (EAEU) is a formal economic integration project centred on a customs union and common market rules. It must be distinguished from the wider instruments of Russian influence: energy supply and pricing, trade dependence, security relationships, political networks, media and information channels, support for local actors, and coercive pressure. Not every bilateral relationship is EAEU integration.</p>
+          <div class="key-takeaway amber-takeaway"><p><strong>Comparative point:</strong> The EU's main instrument is conditional access to a rule-governed institutional order; Russian influence combines formal integration with a broader set of asymmetric dependencies and security-political tools. Domestic actors can exploit, resist or become constrained by either relationship.</p></div>
+        </article>
+
+        <!-- EUROPEANISATION AND DEMOCRATISATION -->
+        <article class="theme-card">
+          <p class="theme-number">04 / DEMOCRATIC TRANSFORMATION</p>
+          <h3>Europeanisation vs democratisation</h3>
+          <div class="concept"><strong>Europeanisation</strong><p>The adoption, adaptation and internalisation of EU rules, standards, policies and institutional practices within domestic political and administrative systems. It concerns how far the EU's norms and rules become embedded in national governance.</p></div>
+          <div class="concept"><strong>Democratisation</strong><p>A change in the distribution and accountability of political power: meaningful electoral competition, civil and political liberties, pluralism, participation, rule of law, independent oversight and constraints on executive authority.</p></div>
+          <h4>Correlated, but not synonymous</h4>
+          <p>Europeanisation can promote democratisation when EU rules strengthen judicial independence, minority protection, accountability and the capacity of citizens to scrutinise government. But Europeanisation is broader than democratic change: technical, regulatory or administrative rules can be adopted without opening political competition or constraining incumbent power. Conversely, domestic mobilisation can advance democratic practices without deep EU integration.</p>
+          <div class="comparison-grid">
+            <div class="comparison-cell eu"><h4>Reinforcement</h4><p>Credible accession incentives and domestic reform coalitions embed checks and balances, rights and accountable institutions.</p></div>
+            <div class="comparison-cell"><h4>Europeanisation without democratisation</h4><p>Formal legal alignment or administrative compliance occurs while courts, media, opposition and civil society remain constrained.</p></div>
+            <div class="comparison-cell russia"><h4>Potential tension</h4><p>Externally driven technical priorities or a stability-first approach can privilege elite bargains and state capacity over participation and domestic accountability.</p></div>
+            <div class="comparison-cell"><h4>Domestic democratisation</h4><p>Protest, electoral mobilisation or institutional reform can improve democratic accountability even when EU alignment is limited or stalled.</p></div>
+          </div>
+          <h4>What determines the relationship?</h4>
+          <p>Look at conditionality credibility, domestic ownership, the costs of reform to incumbent elites, the strength of civil society and opposition, and whether implementation changes actual practices rather than merely the legal text. The key distinction is between formal rule adoption and a redistribution of power that makes rulers answerable.</p>
+          <div class="key-takeaway purple-takeaway"><p><strong>Reading connection:</strong> Schimmelfennig and Scholtz help explain when EU conditionality works; Poppe et al. show why reform is negotiated; Schedler reminds us that authoritarian incumbents can preserve the appearance of competition while controlling its conditions.</p></div>
+        </article>
+
+        <!-- HISTORICAL LEGACIES -->
+        <article class="theme-card wide">
+          <p class="theme-number">05 / DOMESTIC STRUCTURES</p>
+          <h3>Historical legacies, informality and political divides</h3>
+          <p>External pressure enters societies that already have political networks, institutional habits and contested identities. These inherited structures shape who can mobilise resources, how rules are applied and which geopolitical narratives become politically persuasive.</p>
+          <div class="comparison-grid">
+            <div class="comparison-cell"><h4>Hale — Patronal politics</h4><p>Power is organised through personalised networks linking patrons and clients. Formal institutions exist, but access to resources, protection and political influence can depend on loyalty to powerful individuals. Patronal expectations can become self-reinforcing: actors support the person they expect to dominate, which in turn helps that person dominate. Shifts in expectations about who will control the centre can destabilise the system.</p></div>
+            <div class="comparison-cell eu"><h4>Minbaeva et al. — Informal institutions</h4><p>Informal rules and practices operate alongside formal institutions and can either complement or undermine them. A new law does not automatically change the incentives and networks through which officials, businesses and political actors actually behave. Institutional reform must therefore be assessed in practice, not only on paper.</p></div>
+          </div>
+          <h4>Political cleavages are made politically consequential</h4>
+          <p>Enyedi and Redžić & Everett direct attention to the construction and activation of political divides. Language, ethnicity, religion, class, historical memory and geopolitical orientation do not mechanically produce fixed political camps. Political entrepreneurs select, frame and connect social differences to political choices; institutions, media and electoral competition can then stabilise those divisions as cleavages.</p>
+          <h4>Moldova: plurality rather than a binary map</h4>
+          <p>Knott's work cautions against reducing Moldova to two coherent camps—pro-European and pro-Russian. Identity, language, region, political preference and geopolitical orientation overlap imperfectly. People may hold mixed or context-dependent positions, and political actors can strategically simplify this plurality into a polarising binary.</p>
+          <div class="key-takeaway"><p><strong>Synthesis:</strong> Historical legacies shape informal power; informal power mediates formal reform; political actors activate social divides within that environment. This helps explain why legal Europeanisation can coexist with patronage, oligarchic influence and polarisation—and why external alignment alone cannot remake domestic politics.</p></div>
+        </article>
+
+        <!-- DEMOCRATIC STATUS -->
+        <article class="theme-card wide">
+          <p class="theme-number">06 / COMPARATIVE OUTCOMES</p>
+          <h3>Democratic status and the threats to democratisation</h3>
+          <p>Freedom House's <em>Freedom in the World 2026</em> scores provide a common snapshot of political rights and civil liberties (0–100). The score is a measure, not an explanation: the course asks us to identify the domestic and external mechanisms that produce or threaten democratic change.</p>
+          <div class="status-grid">
+            <div class="status-card">
+              <h4>Georgia</h4><div class="status-score">51<span>/100</span></div><span class="status-label">Partly Free · down 4 points</span>
+              <p><strong>Active threats:</strong> concentration of power around Georgian Dream; Ivanishvili's informal influence; harassment, prosecution and intimidation of opposition figures; restrictive laws and shrinking civic space for NGOs; pressure on journalists and protestors; weakened electoral safeguards and judicial independence.</p>
+              <p><strong>Potential trajectory:</strong> further institutional closure, suppression of pluralism and normalisation of executive dominance, particularly if civil society and independent media lose the capacity to scrutinise government.</p>
+              <p class="lens"><strong>Course lens:</strong> This is not simply a question of geopolitical alignment. Patronal and oligarchic power can capture formal institutions; dominant-party advantage and coercive pressure weaken domestic checks. The government's distancing from EU conditionality reduces an important external leverage channel, while anti-EU rhetoric can recast democratic criticism as foreign interference.</p>
+            </div>
+            <div class="status-card">
+              <h4>Moldova</h4><div class="status-score">60<span>/100</span></div><span class="status-label">Partly Free · unchanged</span>
+              <p><strong>Active threats:</strong> pervasive corruption, links between political figures and powerful economic interests, serious justice-sector and rule-of-law deficiencies. Russian interference, illicit financing and disinformation are additional risks to electoral integrity and public trust, especially in a contested geopolitical environment.</p>
+              <p><strong>Potential trajectory:</strong> external destabilisation and domestic elite networks could erode trust in institutions, polarise society and weaken the reform coalition. A pro-European mandate does not itself guarantee implementation or democratic consolidation.</p>
+              <p class="lens"><strong>Course lens:</strong> Moldova illustrates the interaction of leverage, linkage and inbetweenness. EU conditionality and dense European ties can support reform, but their effects depend on domestic implementation and resilience against rival influence. Knott's plurality warning matters: treating society as two fixed geopolitical camps can itself intensify cleavage politics.</p>
+            </div>
+            <div class="status-card">
+              <h4>Ukraine</h4><div class="status-score">51<span>/100</span></div><span class="status-label">Partly Free · unchanged</span>
+              <p><strong>Active constraints:</strong> martial law and postponed elections; restrictions on political and media activity; corruption and judicial weaknesses. A 2025 attempt to subordinate the independent anti-corruption bodies (NABU and SAPO) exposed the fragility of institutional safeguards, although public protest forced the measure's repeal.</p>
+              <p><strong>Potential trajectory:</strong> emergency powers may become entrenched if not rolled back after the war; wartime centralisation could weaken oversight; oligarchic networks may adapt or re-emerge during reconstruction. The resilience of independent watchdogs, civil society and media will be crucial. These are risks to monitor, not proof that wartime restrictions are equivalent to authoritarian consolidation.</p>
+              <p class="lens"><strong>Course lens:</strong> Russia's invasion is the decisive context. Restrictions under martial law are legally linked to national defence, and the EU recognises the need to balance security with reform. The democratic test is whether emergency measures remain proportionate, oversight survives, anti-corruption reforms continue and competitive politics can resume after the war.</p>
+            </div>
+          </div>
+          <div class="threat-compare">
+            <div><span class="threat-tag">Georgia</span><strong>Incumbent-driven erosion</strong><p>Threat primarily comes from within the governing system: concentration of power, coercion and the narrowing of political competition.</p></div>
+            <div><span class="threat-tag">Moldova</span><strong>Contested resilience</strong><p>Competitive politics persists, but domestic capture legacies and external interference threaten the integrity and legitimacy of the process.</p></div>
+            <div><span class="threat-tag">Ukraine</span><strong>Wartime constraint</strong><p>Democratic life is restricted under invasion and martial law; the key issue is proportionality, accountability and post-war reversibility.</p></div>
+          </div>
+          <div class="key-takeaway blue-takeaway"><p><strong>Comparative conclusion:</strong> Identical scores do not mean identical regimes or causes. Georgia's score fell from 55 to 51 amid deliberate restrictions on pluralism; Ukraine's 51 is unchanged and must be read in the context of full-scale war; Moldova remains at 60, with competitive elections but serious vulnerabilities. Apply the course framework by distinguishing external pressure from domestic agency, formal institutions from informal power, and democratic resilience from democratic erosion.</p></div>
+        </article>      </div>
+
+      <div class="source-note">
+        <strong>Democratic-status sources:</strong>
+        <a href="https://freedomhouse.org/country/georgia/freedom-world/2026" target="_blank" rel="noopener">Freedom House — Georgia</a> ·
+        <a href="https://freedomhouse.org/country/moldova/freedom-world/2026" target="_blank" rel="noopener">Freedom House — Moldova</a> ·
+        <a href="https://freedomhouse.org/country/ukraine/freedom-world/2026" target="_blank" rel="noopener">Freedom House — Ukraine</a> · <a href="https://enlargement.ec.europa.eu/document/download/b95fe91d-e478-4ed1-af12-7acf388f8d71_en?filename=georgia-report-2026.pdf" target="_blank" rel="noopener">European Commission — Georgia Report 2026</a> · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026SC0699" target="_blank" rel="noopener">European Commission — Ukraine Report 2026</a>.
+      </div>
+    </section>
+
+    <!-- PART II: ADDITIONAL READINGS -->
+    <section class="rest-section" id="rest-section">
+      <div class="rest-header">
+        <p class="section-kicker">PART II / ADDITIONAL READINGS</p>
+        <h2>Arguments, mechanisms & case contributions</h2>
+        <p>
+          This section retains the readings that extend the central framework.
+          Each card identifies the author's specific contribution, explains the
+          mechanism or evidence that matters, and shows where the reading fits
+          into a comparative exam argument. These are analytical reminders, not
+          substitutes for the full reading notes.
+        </p>
+      </div>
+
+      <div class="rest-map">
+        <div class="rest-map-intro">
+          <span class="map-label">HOW THE SECTION IS ORGANISED</span>
+          <p>Move from the international environment to domestic power, then to the processes of democratic change and the social foundations of political competition.</p>
+        </div>
+        <div class="rest-pathways">
+          <div class="pathway"><span>01</span><strong>International order</strong><small>Geopolitical rivalry, legitimacy and the agency of in-between states</small></div>
+          <div class="pathway"><span>02</span><strong>Domestic power</strong><small>Regime institutions, oligarchic networks and dominant-party advantage</small></div>
+          <div class="pathway"><span>03</span><strong>Political change</strong><small>Conditionality, negotiation, resilience and resistance</small></div>
+          <div class="pathway"><span>04</span><strong>Social foundations</strong><small>Identity, plurality, cleavages and political mobilisation</small></div>
+        </div>
+      </div>
+
+      <section class="reading-cluster" id="cluster-a">
+        <div class="cluster-heading">
+          <span class="cluster-index">A</span>
+          <div>
+            <p class="section-kicker">THE INTERNATIONAL SETTING</p>
+            <h3>Geopolitics, legitimacy & strategic agency</h3>
+            <p>These readings establish the external environment in which Georgia, Moldova and Ukraine make political choices. They differ in whether they focus on the international order, competing models of legitimate governance, or the strategies available to states caught between power centres.</p>
+          </div>
+        </div>
+        <div class="reading-flow">
+
+          <article class="reading-card featured">
+            <span class="reading-type">INTERNATIONAL ORDER</span>
+            <h4>Mead — The return of geopolitics</h4>
+            <p>Mead challenges the post-Cold War assumption that ideological convergence and economic interdependence had displaced traditional great-power politics. Western policymakers treated the victory of liberal capitalism as if it had made territorial rivalry, military power and spheres of influence increasingly obsolete. Russia, China and Iran did not accept the resulting US-led order as final, however, and continued to pursue strategic influence through hard power and realpolitik.</p>
+            <p class="card-subhead">The central tension</p>
+            <p>The liberal order prioritises rules, institutions and mutually beneficial cooperation; revisionist powers challenge the distribution of influence embedded in that order. Economic interdependence does not necessarily pacify geopolitical competition: states can use economic and strategic resources to contest the existing settlement.</p>
+            <div class="reading-use"><b>Use it to establish:</b> the macro-level return of power politics. Mead explains why the neighbourhood is contested, but does not by itself explain how domestic institutions or political actors respond to that contestation.</div>
+          </article>
+
+          <article class="reading-card">
+            <span class="reading-type">COMPETING LEGITIMACY</span>
+            <h4>Noutcheva — Whose legitimacy? The EU and Russia in contest for the Eastern Neighbourhood</h4>
+            <p>Noutcheva argues that external influence cannot be understood only through material incentives, coercion or elite empowerment. The EU and Russia also promote competing understandings of legitimate political authority. The EU advances liberal-democratic governance, while Russia offers an alternative model that gives greater weight to sovereignty, state paternalism and less liberal forms of authority. Both seek to shape what domestic actors and societies regard as appropriate political order.</p>
+            <p class="card-subhead">Four channels of soft influence</p>
+            <p>The article examines how external actors exercise influence through persuasion, the external legitimisation of domestic actors and actions, and the diffusion of political ideas and practices. These mechanisms connect external agency with the structural appeal—or rejection—of the norms being promoted. Their effects depend on domestic receptiveness: an external model cannot simply be transferred into a society that does not regard it as legitimate.</p>
+            <p class="card-subhead">Ukraine as the empirical case</p>
+            <p>EU and Russian influence was appropriated by domestic political actors and became embedded in competing visions of Ukraine's future. The EU's support for democratic governance and the Russian use of political, economic and cultural networks reinforced domestic political competition. Noutcheva argues that this contest contributed to Ukraine's uneven democratic trajectory; after 2014, Russia's appeal declined sharply.</p>
+            <div class="reading-use"><b>Analytical contribution:</b> distinguish material leverage from normative legitimacy. External actors shape domestic politics partly by influencing which political models appear legitimate, but domestic actors remain the mediators of that influence.</div>
+          </article>
+
+          <article class="reading-card featured">
+            <span class="reading-type">GEOSTRATEGIC POSITION</span>
+            <h4>Tyushka & German — Geostrategic “inbetweenness”</h4>
+            <p>The authors reject the treatment of Eastern European states as passive buffer zones between Russia and the EU. <b>Geopolitical inbetweenness</b> describes a structural position shaped by geography, historical relationships, political identity and the interaction of competing power centres. It creates exposure to external pressure, uncertainty about strategic belonging and vulnerability to great-power rivalry. It can also create opportunities to attract attention, extract concessions and influence regional calculations.</p>
+            <p class="card-subhead">From position to strategy</p>
+            <p><b>Geostrategic inbetweenness</b> concerns how states respond to that position. States can attempt to navigate, exploit or escape their liminal status rather than simply accept it. Their room for manoeuvre is constrained by asymmetric power, dependencies and the credibility of external commitments, but it is not eliminated.</p>
+            <p>Inbetweenness also creates an ontological-security problem: an unsettled international identity can make it difficult for a state to sustain a coherent understanding of its place and future. External actors may objectify in-between states by treating them as instruments of rivalry rather than sovereign political subjects.</p>
+            <div class="reading-use"><b>Remember:</b> inbetweenness is simultaneously leverage and vulnerability. Agency means the capacity to make consequential choices within constraints—not independence from those constraints.</div>
+          </article>
+
+          <article class="reading-card">
+            <span class="reading-type">CRITICAL GEOPOLITICS</span>
+            <h4>Moisio — Geopolitics and Russia's invasion of Ukraine</h4>
+            <p>Moisio challenges explanations that reduce Russia's invasion either to an allegedly timeless Russian political culture or to an abstract realist logic in which great powers naturally control the choices of smaller states. He argues that contemporary geopolitics combines territorial sovereignty with economic connectivity: global networks and flows have not replaced territorial power, and territorial power can be exercised through economic and financial connections.</p>
+            <p class="card-subhead">The politics of explanation</p>
+            <p>The article criticises the objectification of Ukraine and other Eastern European states in Western commentary. Treating them as pawns, buffers or geopolitical spaces denies their populations the capacity to determine their own political and geographical position. Moisio uses the idea of <b>“westsplaining”</b> to criticise external interpretations that impose analytical frameworks and prescriptions while disregarding regional voices.</p>
+            <p>The geopolitics of containment also shows how economic and financial restrictions can reposition a state within global networks. The invasion therefore exposes the interaction between territorial force, economic connectivity, sovereignty and the power to define the region's political future.</p>
+            <div class="reading-use"><b>Use it to challenge:</b> deterministic accounts of great-power politics. Ukraine is not merely an object of Russian-Western rivalry; sovereignty and local agency are central to explaining the conflict.</div>
+          </article>
+
+          <article class="reading-card featured">
+            <span class="reading-type">UKRAINE CASE</span>
+            <h4>Kapitonenko — Ukraine's geostrategic responses to inbetweenness</h4>
+            <p>Kapitonenko traces Ukraine's changing responses to its position between Russia and the West. The central argument is that Ukraine's strategic posture evolved as the balance of power and the credibility of external commitments changed. Its choices cannot be explained by geography alone: domestic preferences and political decisions mattered, but strategic agency was constrained by military asymmetry and dependence on external support.</p>
+            <p class="card-subhead">Changing strategic responses</p>
+            <p><b>Multivectorism</b> sought to preserve flexibility by maintaining relations with both Russia and the West. As Russian revisionism intensified, this approach became increasingly inadequate. Ukraine moved towards a Western orientation, but alignment did not provide a credible security guarantee. The gap between political alignment and actual protection exposed the limits of relying on external partners.</p>
+            <p><b>Underbalancing</b> describes a response that falls short of what the scale of the threat would appear to require. <b>Hassling</b> refers to limited acts of resistance that signal resolve without necessarily escalating into full confrontation. The full-scale invasion transformed the strategic environment and forced a more direct defence of sovereignty.</p>
+            <div class="reading-use"><b>Core lesson:</b> strategy must adapt to changing threats. Ukraine demonstrates that geopolitical significance does not automatically translate into power, Western alignment does not equal security, and agency does not equal independence.</div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="reading-cluster" id="cluster-b">
+        <div class="cluster-heading">
+          <span class="cluster-index">B</span>
+          <div>
+            <p class="section-kicker">REGIME TYPES & POWER</p>
+            <h3>How domestic power is organised and defended</h3>
+            <p>These readings move beyond formal regime labels to examine how institutions, elite networks and unequal resources structure political competition. They help explain why elections and constitutional reforms may coexist with authoritarian practices or oligarchic influence.</p>
+          </div>
+        </div>
+        <div class="reading-flow">
+
+          <article class="reading-card featured">
+            <span class="reading-type">REGIME TYPOLOGY</span>
+            <h4>Magyar & Madlovics — A conceptual framework for post-communist regimes</h4>
+            <p>Magyar and Madlovics reject the assumption that post-communist regimes are simply incomplete versions of Western liberal democracy. They argue that analysis should begin with the actual organisation of power across political, economic and communal spheres. Formal constitutional arrangements are insufficient if informal networks determine who exercises authority, distributes resources or controls access to institutions.</p>
+            <p class="card-subhead">The central analytical distinctions</p>
+            <p><b>De jure versus de facto power:</b> formal office and legal authority may differ from the actual location of decision-making power. <b>Patronalism:</b> political and economic relations are organised through personal networks of dependence, loyalty, reward and punishment. <b>Separation of spheres:</b> liberal democracy requires political, economic and communal life to retain meaningful autonomy; their merger enables political power to penetrate ownership and social relations.</p>
+            <p>The concept of an <b>adopted political family</b> captures the informal network surrounding a chief patron. Oligarchs possess economic wealth accompanied by informal political power, while poligarchs hold formal political authority alongside informal economic power. Patrimonialisation occurs when public institutions and resources are treated as the private domain of the ruling network.</p>
+            <p class="card-subhead">Why formal transition is not enough</p>
+            <p>Formal institutional change can coexist with persistent patronal structures because networks adapt to new rules and use them as new channels of influence. Regime change, model change and anti-patronal transformation should therefore be distinguished: changing the formal regime does not automatically dismantle the informal organisation of power.</p>
+            <div class="reading-use"><b>Use it to argue:</b> classify regimes by how power operates in practice, not by the democratic appearance of their institutions alone.</div>
+          </article>
+
+          <article class="reading-card">
+            <span class="reading-type">ELECTORAL AUTHORITARIANISM</span>
+            <h4>Schedler — Shaping the authoritarian arena</h4>
+            <p>Schedler explains how electoral authoritarian rulers preserve power without abolishing the institutional architecture of democracy. Elections, parties, legislatures, courts and media remain in place, but incumbents manipulate their operation so that political competition is systematically unequal. The aim is not necessarily to eliminate uncertainty altogether: authoritarian rulers need representative institutions to govern and to maintain legitimacy, even as they try to prevent those institutions from becoming autonomous.</p>
+            <p class="card-subhead">Two institutional logics</p>
+            <p><b>Institutions of domination</b> sustain authoritarian control through resources such as coercion, money and ideology. <b>Institutions of representation</b> are formally designed to constrain power and enable pluralism, including elections, legislatures, courts, parties and independent media. Electoral authoritarianism combines the two.</p>
+            <p>Schedler distinguishes <b>institutional landscaping</b>—decisions about the overall institutional architecture—from <b>institutional gardening</b>—continuous adjustments and manipulation of existing institutions. The resulting <b>institutional ambivalence</b> is important: institutions can serve rulers while also creating opportunities for opposition, contestation and resistance.</p>
+            <div class="reading-use"><b>Key distinction:</b> the existence of elections is not evidence of meaningful electoral competition. Ask whether institutions can constrain incumbents and whether opposition actors can realistically challenge them.</div>
+          </article>
+
+          <article class="reading-card">
+            <span class="reading-type">OLIGARCHIC POWER</span>
+            <h4>Dempsey — Oligarchs, media and civil society</h4>
+            <p>The relevant issue is the conversion of concentrated economic resources into political influence. Wealth can provide access to decision-makers, shape party competition and give private actors influence over media and public debate. Media ownership is particularly consequential because it affects which issues receive attention, which actors gain visibility and how citizens encounter political information.</p>
+            <p class="card-subhead">The countervailing problem</p>
+            <p>Independent media and civil society can expose abuses, organise scrutiny and provide alternatives to elite-controlled information. Their capacity is not automatic, however: concentrated ownership, dependence on private funding and pressure on civic organisations can weaken their autonomy. The result is a struggle over the resources through which political influence is exercised outside formal office.</p>
+            <div class="reading-use"><b>Analytical connection:</b> treat oligarchic influence as a relationship between wealth, media access and political power—not simply as the presence of rich individuals in politics. This card follows the existing course summary; consult the full reading for its specific case evidence.</div>
+          </article>
+
+          <article class="reading-card featured">
+            <span class="reading-type">MOLDOVA CASE</span>
+            <h4>Marandici — Taming the oligarchs? Democratisation and state capture</h4>
+            <p>Marandici identifies a paradox in Moldova's post-2009 trajectory: oligarchs helped dismantle competitive authoritarianism, but subsequently obstructed democratic consolidation by capturing state institutions. Vlad Filat and Vlad Plahotniuc initially built rival political camps capable of challenging the Communist government. Once in power, oligarchic networks penetrated public institutions, distributed positions through patronage and used state resources for political and private advantage.</p>
+            <p class="card-subhead">The sequence of capture and backlash</p>
+            <p>Oligarchic competition initially helped produce political turnover, but competition between wealthy networks did not create an autonomous state. The struggle over institutions and resources developed into extensive state exploitation and grand corruption. Public anger eventually generated a cross-ideological backlash against the captured political order. This contributed to partial deoligarchization, but removing or weakening particular oligarchs did not automatically restore state autonomy.</p>
+            <p><b>State autonomy</b> is the capacity of public institutions to formulate and pursue goals independently of powerful private interests. <b>Deoligarchization</b> means reducing oligarchic control; it is not synonymous with democratic consolidation. Durable democratisation requires institutions capable of resisting capture after individual oligarchs leave office.</p>
+            <div class="reading-use"><b>Use it to explain:</b> how elite competition can help end one authoritarian arrangement while reproducing informal capture under a new political configuration.</div>
+          </article>
+
+          <article class="reading-card">
+            <span class="reading-type">GEORGIA CASE</span>
+            <h4>Burkadze — Autocracy and democracy in Georgia</h4>
+            <p>Burkadze explains Georgia's democratic trajectory through the interaction of domestic political developments and external competition. Russia functioned as an external autocratiser, seeking to constrain Georgia's Western orientation and preserve influence through political, economic, energy and security instruments. The United States, EU and NATO acted as external democratisers through assistance, institutional cooperation, political engagement and support for Western integration.</p>
+            <p class="card-subhead">External influence is mediated domestically</p>
+            <p>External resources do not determine outcomes by themselves. Their effects depend on domestic political agency, institutional conditions and popular preferences. Russia's strategic rivalry and institutional arrangements can restrict Georgia's room for manoeuvre; Western support can strengthen democratic institutions, but cannot guarantee consolidation where domestic power is concentrated or democratic accountability is weak.</p>
+            <p>The chapter therefore treats Georgia as a site of competition between different external orientations, while retaining domestic actors as consequential participants. The relevant question is not simply which external actor is stronger, but how domestic institutions and political actors use, resist or become constrained by external influence.</p>
+            <div class="reading-use"><b>Case application:</b> connect geopolitical contestation to domestic agency. A pro-Western orientation is not, by itself, proof of democratic consolidation.</div>
+          </article>
+
+          <article class="reading-card featured">
+            <span class="reading-type">DEMOCRACY SUPPORT</span>
+            <h4>Godfrey & Youngs — Strengthening democracy support in regimes with dominant parties</h4>
+            <p>Godfrey and Youngs argue that conventional democracy assistance often fails in dominant-party regimes because ruling parties can appropriate state institutions and external resources to reinforce their own position. Such regimes retain elections and some political pluralism, but incumbents enjoy institutional, financial and organisational advantages that make the playing field manifestly unfair.</p>
+            <p class="card-subhead">Why conventional assistance can backfire</p>
+            <p>Assistance directed at state institutions or official organisations may strengthen the incumbent when the dominant party has captured those institutions. The party can use public resources, clientelist networks and institutional access to entrench its advantage while opposition parties remain formally legal but structurally disadvantaged.</p>
+            <p>The authors therefore recommend shifting democracy support towards the actual conditions of political competition: opposition parties, electoral integrity, civic activism and organisations capable of challenging incumbent dominance. Support should be designed to avoid strengthening institutions that have been appropriated by the ruling party.</p>
+            <div class="reading-use"><b>Use it to argue:</b> democracy support must be politically strategic. The relevant target is not only institutional capacity, but the unequal playing field that reproduces dominant-party rule.</div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="reading-cluster" id="cluster-c">
+        <div class="cluster-heading">
+          <span class="cluster-index">C</span>
+          <div>
+            <p class="section-kicker">EXTERNAL INFLUENCE & DOMESTIC CHANGE</p>
+            <h3>Conditionality, negotiation, resilience & resistance</h3>
+            <p>These readings explain why external incentives sometimes produce reform, why they are negotiated or diluted, and how domestic actors can constrain democratic erosion.</p>
+          </div>
+        </div>
+        <div class="reading-flow">
+
+          <article class="reading-card featured">
+            <span class="reading-type">EU CONDITIONALITY</span>
+            <h4>Schimmelfennig & Scholtz — Legacies and leverage</h4>
+            <p>The authors examine whether EU political conditionality can promote democratisation despite unfavourable historical legacies. Their central finding is that historical conditions matter, but do not determine democratic outcomes: credible EU incentives—especially the prospect of membership—have an independent positive relationship with democratisation and can partly compensate for difficult starting conditions.</p>
+            <p class="card-subhead">Three mechanisms of democratisation</p>
+            <p><b>EU political conditionality</b> is an international, top-down mechanism: the EU offers assistance, association or membership in return for democratic reform. Its effect depends on the value and credibility of the reward. <b>Economic development</b> is a domestic, bottom-up mechanism: prosperity, education, urbanisation and middle-class expansion can create more favourable conditions for democracy. <b>Transnational exchange</b> is an international, bottom-up mechanism: trade, investment, communication and cultural contact facilitate democratic diffusion and strengthen domestic actors.</p>
+            <p class="card-subhead">Historical legacies as constraints, not destiny</p>
+            <p>The study considers religious civilisation, imperial tradition, experience of independent statehood and Leninist legacies. These inherited conditions influence the starting point and can moderate the effectiveness of contemporary incentives. The authors' historical perspective does not imply that countries are trapped by their past: external incentives can still make an independent contribution to democratic development.</p>
+            <div class="reading-use"><b>Use it to explain:</b> why EU conditionality varies across countries and why the credibility of the membership reward matters. Do not treat historical legacies and contemporary leverage as mutually exclusive explanations.</div>
+          </article>
+
+          <article class="reading-card">
+            <span class="reading-type">NEGOTIATED REFORM</span>
+            <h4>Poppe, Leininger & Wolff — Beyond contestation</h4>
+            <p>The authors conceptualise democracy promotion as an ongoing process of negotiation between external promoters and local actors, rather than a unilateral transfer of democratic norms. Recipient actors possess agency: they can contest the meaning of promoted norms, reinterpret policies, bargain over implementation or reject demands. Negotiation involves communication and some form of exchange; it is distinct from pure coercion or passive acceptance.</p>
+            <p class="card-subhead">What is negotiated?</p>
+            <p>The authors distinguish five increasingly fundamental objects of negotiation: <b>resources</b> (assistance, incentives and sanctions); <b>implementation</b> (how agreed activities are carried out); <b>policy formulation</b> (priorities, objectives and partners); <b>problem definition</b> (how the political situation is understood); and <b>normative premises</b> (what democracy means and when external intervention is legitimate).</p>
+            <p>The depth of negotiation depends on actor characteristics and context. Recipient regime type and government strength are expected to have curvilinear relationships with substantive negotiation: intermediate regimes and governments may be most able to negotiate because they can resist external demands while remaining susceptible to pressure. Promoter commitment and power asymmetries also shape the process.</p>
+            <div class="reading-use"><b>Connect to Grimm & Weiffen:</b> both reject a simple external-imposition model. Poppe et al. specify what is negotiated and under what conditions; Grimm & Weiffen map the interaction between external actors, governments and domestic third parties.</div>
+          </article>
+
+          <article class="reading-card featured">
+            <span class="reading-type">DEMOCRATIC RESILIENCE</span>
+            <h4>Riedl et al. — Backsliding, resilience and resistance</h4>
+            <p>This reading belongs in the course's discussion of democratic erosion and the capacity of political systems to withstand it. The key distinction is between <b>resilience</b> and <b>resistance</b>: resilience concerns the capacity of institutions and society to absorb or withstand democratic threats, whereas resistance refers to active efforts by political and societal actors to oppose attempts to undermine democratic rules.</p>
+            <p class="card-subhead">Where the distinction matters</p>
+            <p>Independent institutions may constrain incumbents even without visible mobilisation; opposition parties, civil society and citizens may also actively challenge attacks on democratic procedures. These capacities are related but not identical. A society can possess resilient institutions yet lack organised resistance, while mobilisation may occur even when institutions are already weak.</p>
+            <p>Neither concept implies that democratic decline is automatically reversible. The effectiveness of resistance depends on organisation, coordination, resources and political opportunity; resilience depends on whether institutions retain enough autonomy and legitimacy to withstand pressure.</p>
+            <div class="reading-use"><b>Use it to assess:</b> not only the threats facing a regime, but also the institutional and societal capacities that can contain them. This summary retains the distinction used in the course material; check the assigned text for its specific framework and case evidence.</div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="reading-cluster" id="cluster-d">
+        <div class="cluster-heading">
+          <span class="cluster-index">D</span>
+          <div>
+            <p class="section-kicker">IDENTITY & SOCIETAL DIVIDES</p>
+            <h3>Cleavages, plurality & political mobilisation</h3>
+            <p>These readings distinguish social difference from political division. They show why identity categories do not automatically become coherent political camps, and why the relationship between social structure, ideology and party competition must be examined empirically.</p>
+          </div>
+        </div>
+        <div class="reading-flow">
+
+          <article class="reading-card featured">
+            <span class="reading-type">GEORGIA CASE</span>
+            <h4>Wheatley — The politics of culture and identity in postcommunist states</h4>
+            <p>Wheatley challenges the assumption that Georgian political competition is explained primarily by charismatic leaders and clientelistic networks. Using public-opinion data, he identifies a politically significant cultural dimension concerning national identity and Georgia's relationship with the wider world. This cultural dimension is more prominent than the economic left–right dimension in the data.</p>
+            <p class="card-subhead">Two ideological dimensions—and an unusual alignment</p>
+            <p>Mokken Scale Analysis identifies a dominant cultural scale comprising 11 policy items and a much weaker economic mini-dimension comprising three. The cultural scale includes attitudes towards Russia and the West, the Orthodox Church, LGBT rights, national identity and foreign ownership. The economic scale includes workers' rights, import duties and the minimum wage.</p>
+            <p>The dimensions are correlated, but not identical (Pearson's r = 0.35). The Georgian configuration also differs from the conventional Western European pattern: economically left-wing positions tend to align with nationalist-conservative cultural attitudes, while economically right-wing positions tend to align with cosmopolitan and socially liberal attitudes.</p>
+            <p class="card-subhead">Social structure and party choice</p>
+            <p>The cultural cleavage is socially embedded. Age, education and gender are associated with different cultural orientations; younger people and university graduates tend more towards cosmopolitan-liberal positions, while older people and those with technical education tend more towards nationalist-conservative positions. These orientations are reflected only partly in party preferences: party electorates remain heterogeneous and party cues are not consistently strong.</p>
+            <div class="reading-use"><b>Analytical contribution:</b> distinguish socioeconomic position, economic policy preferences, cultural orientation and party preference. In Georgia, the economic and cultural dimensions do not align in the familiar Western European way; this is a context-specific cleavage configuration, not proof that the dimensions are wholly unrelated.</div>
+          </article>
+
+          <article class="reading-card">
+            <span class="reading-type">MOLDOVA CASE · HYBRID REGIMES</span>
+            <h4>Knott (2018) — Perpetually “Partly Free”</h4>
+            <p>Knott challenges linear transition accounts that treat hybrid regimes as temporary stages on the way to democracy or authoritarianism. Moldova and Ukraine experienced repeated episodes of democratic progress and backsliding without consolidating either regime type. This produces what she calls a <b>democratic-authoritarian dynamic equilibrium</b>: a durable pattern in which forces obstructing democratisation coexist with forces preventing full authoritarian consolidation.</p>
+            <p class="card-subhead">The two forces sustaining the equilibrium</p>
+            <p><b>Informal elite power</b>—including business-political networks, state capture, media capture and corruption—preserves an unequal playing field and obstructs democratisation. <b>Societal mobilisation</b>—including civil society, protest and citizens' capacity to organise—constrains authoritarian consolidation. Neither force necessarily defeats the other, so political development can oscillate between progress and backsliding.</p>
+            <p>The argument shifts attention away from regime labels alone and towards the interaction between informal power and collective mobilisation. Hybridism can be reproduced because actors benefit from the existing arrangement, while citizens and organisations retain enough capacity to resist its complete closure.</p>
+            <div class="reading-use"><b>Use it to explain:</b> why “partly free” can be a persistent political equilibrium rather than a temporary transitional category. Connect elite capture to the constraints imposed by civil society and collective action.</div>
+          </article>
+
+          <article class="reading-card featured">
+            <span class="reading-type">MOLDOVA CASE · SOCIAL PLURALITY</span>
+            <h4>Knott (2025) — Mapping plurality in Moldova</h4>
+            <p>Knott questions the common portrayal of Moldova as a deeply divided society organised into coherent ethnic, linguistic or geopolitical camps. She distinguishes political narratives about identity from the more complex ways ordinary people experience and manage difference. Using census data and a bottom-up perspective, she shows that distinct identities can coexist with bilingualism, shared practices and everyday cooperation.</p>
+            <p class="card-subhead">Identity is not the same as social division</p>
+            <p>Ethnicity, native language and language use are separate dimensions. A person's ethnic identification does not necessarily determine the language they identify as native, and neither automatically predicts the language they use in everyday interaction. Russian, for example, can function as a common language across ethnic boundaries. Regional variation—including Gagauz and Bulgarian communities—also complicates any single national map of identity.</p>
+            <p>The article contrasts a <b>top-down</b> approach, which reads society through elite narratives and political disputes, with a <b>bottom-up</b> approach, which examines everyday interaction. Soviet nationality policies help explain the institutionalisation of identity categories, but those categories do not necessarily correspond to rigid social boundaries in contemporary life.</p>
+            <div class="reading-use"><b>Use it to challenge:</b> binary accounts of Moldova as simply pro-European versus pro-Russian, Romanian versus Russian-speaking, or divided into fixed ethnic blocs. Political narratives can exaggerate or simplify plurality; social diversity does not automatically equal societal division.</div>
+          </article>
+
+        </div>
+      </section>
+
+      <div class="exam-bridge">
+        <p class="section-kicker">HOW THE READINGS SPEAK TO EACH OTHER</p>
+        <div class="bridge-line">
+          <div><b>Mead / Moisio</b><span>establish the geopolitical environment and challenge deterministic explanations</span></div><i>→</i>
+          <div><b>Noutcheva / Tyushka & German</b><span>explain competing legitimacy claims and the constraints/opportunities of inbetweenness</span></div><i>→</i>
+          <div><b>Kapitonenko / Burkadze</b><span>show how state strategies and domestic agency shape country trajectories</span></div><i>→</i>
+          <div><b>Magyar / Schedler / Marandici</b><span>explain how formal institutions interact with informal power and unequal competition</span></div><i>→</i>
+          <div><b>Poppe / Schimmelfennig / Knott</b><span>explain reform, negotiation, resistance and social foundations</span></div>
+        </div>
+        <p class="bridge-conclusion">A strong comparative answer connects levels of analysis without collapsing them. Geopolitical competition shapes external incentives and constraints; domestic institutions, elites and societal actors mediate those pressures; social structures and political mobilisation influence the resulting strategies and outcomes. Alignment is not democratisation, elections are not necessarily meaningful competition, and social diversity is not automatically political division.</p>
+      </div>
+
+      <div class="final-framework">
+        <p class="section-kicker">THE COURSE IN ONE FRAMEWORK</p>
+        <h3>From geopolitical competition to democratic outcomes</h3>
+        <div class="framework-steps">
+          <div class="framework-step">
+            <strong>1. External environment</strong>
+            <span>Great-power rivalry · EU conditionality · Russian influence · legitimacy · linkage and leverage</span>
+          </div>
+          <div class="framework-step">
+            <strong>2. Domestic mediation</strong>
+            <span>Political elites · third parties · informal networks · institutions · social cleavages</span>
+          </div>
+          <div class="framework-step">
+            <strong>3. Strategic responses</strong>
+            <span>Alignment · hedging · multivectorism · balancing · accommodation · resistance</span>
+          </div>
+          <div class="framework-step">
+            <strong>4. Political outcomes</strong>
+            <span>Democratic consolidation · hybrid equilibrium · stagnation · capture · backsliding</span>
+          </div>
+        </div>
+        <p class="framework-conclusion">
+          The central proposition: external competition creates opportunities and
+          constraints, but it does not mechanically determine domestic outcomes.
+          Political actors interpret and negotiate external demands through existing
+          institutions, informal power relations and social divisions. The result
+          depends on who has the resources to shape the process—and whether
+          institutions and societal actors can hold political power accountable.
+        </p>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
