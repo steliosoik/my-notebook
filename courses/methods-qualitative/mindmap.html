@@ -3,116 +3,114 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research Mindmap | My Notebook</title>
-<link rel="stylesheet" href="../../style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Design Mindmap</title>
 
 <style>
 :root {
-  --ink: #26313b;
-  --muted: #78838d;
-  --line: #dce3e6;
-  --green: #6b9478;
-  --blue: #7291bd;
-  --purple: #987bb0;
-  --amber: #c19a55;
-  --bg: #f5f7f8;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #20232a;
+  --muted: #777e8b;
+  --line: #cbd1dc;
+  --accent: #4569d4;
+  --accent-light: #eaf0ff;
+  --border: #e5e8ee;
+  --shadow: 0 5px 20px rgba(30,40,60,.07);
 }
 
 * { box-sizing: border-box; }
 
 body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+               sans-serif;
+  color: var(--text);
   background: var(--bg);
   overflow: hidden;
 }
 
-.topbar {
-  padding: 0 4%;
-  height: 65px;
-}
-
-.navigation { gap: 22px; }
-
-/* PAGE */
-
-.workspace {
-  height: calc(100vh - 65px);
-  display: flex;
-  flex-direction: column;
-}
-
-.toolbar {
-  min-height: 65px;
-  padding: 10px 24px;
-  background: white;
-  border-bottom: 1px solid #e8ecef;
+header {
+  height: 72px;
+  padding: 0 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  z-index: 10;
-}
-
-.toolbar-left h1 {
-  font-size: 17px;
-  letter-spacing: -.4px;
-}
-
-.toolbar-left p {
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 2px;
-}
-
-.controls {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-
-.controls button {
-  background: white;
-  border: 1px solid #e1e6e9;
-  border-radius: 9px;
-  padding: 8px 11px;
-  font-size: 11px;
-  font-weight: 700;
-  color: #53616d;
-  cursor: pointer;
-}
-
-.controls button:hover {
-  background: #edf3ef;
-}
-
-/* WORKSPACE */
-
-.main-area {
-  flex: 1;
-  min-height: 0;
-  display: flex;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
   position: relative;
+  z-index: 5;
 }
 
-#viewport {
+.brand {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -.3px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+button {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text);
+  padding: 9px 13px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #f0f3f9;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+button.primary:hover {
+  background: #3457bd;
+}
+
+main {
+  display: flex;
+  height: calc(100vh - 72px);
+}
+
+#canvas {
   flex: 1;
   min-width: 0;
   position: relative;
   overflow: hidden;
   cursor: grab;
-  background-color: #f9fbfb;
-  background-image: radial-gradient(#dce3e6 0.8px, transparent .8px);
-  background-size: 22px 22px;
+  background-color: var(--bg);
+  background-image: radial-gradient(#d9dee8 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-#viewport.dragging { cursor: grabbing; }
+#canvas.dragging {
+  cursor: grabbing;
+}
 
 #world {
   position: absolute;
-  left: 0;
-  top: 0;
   width: 1px;
   height: 1px;
+  left: 0;
+  top: 0;
   transform-origin: 0 0;
 }
 
@@ -130,562 +128,391 @@ body {
   top: 0;
 }
 
-/* NODES */
-
-.map-node {
+.node {
   position: absolute;
   width: 205px;
-  min-height: 65px;
+  min-height: 58px;
   padding: 12px 14px;
-  background: white;
-  border: 1px solid #e0e6e9;
   border-radius: 13px;
-  box-shadow: 0 4px 13px #2633440b;
+  background: white;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
   cursor: pointer;
-  text-align: left;
-  color: var(--ink);
-  transition: box-shadow .18s, border-color .18s,
-              transform .18s;
-  z-index: 2;
+  transform: translate(-50%, -50%);
+  transition: border-color .15s, box-shadow .15s;
+  user-select: none;
 }
 
-.map-node:hover {
-  box-shadow: 0 7px 19px #26334416;
-  transform: translateY(-2px);
+.node:hover {
+  border-color: #9aafea;
+  box-shadow: 0 7px 22px rgba(50,70,120,.12);
 }
 
-.map-node.selected {
-  border: 2px solid #789c82;
-  box-shadow: 0 0 0 4px #789c821b;
+.node.selected {
+  border: 2px solid var(--accent);
+  background: var(--accent-light);
 }
 
-.map-node .node-type {
-  display: block;
-  font-size: 8px;
-  font-weight: 850;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 5px;
-  color: var(--muted);
+.node.root {
+  width: 230px;
+  background: #202d4d;
+  border-color: #202d4d;
+  color: white;
+  text-align: center;
+  padding: 18px;
 }
 
-.map-node .node-title {
-  display: block;
-  font-size: 12px;
-  line-height: 1.4;
-  font-weight: 750;
+.node.root .node-meta {
+  color: #cbd6f3;
 }
 
-.map-node .node-subtitle {
-  display: block;
-  margin-top: 4px;
-  font-size: 9px;
-  color: var(--muted);
-  line-height: 1.45;
-}
-
-.map-node .expand-symbol {
-  position: absolute;
-  right: 9px;
-  top: 9px;
+.node-title {
   font-size: 13px;
-  color: #8c999f;
-  background: #f1f4f5;
-  border-radius: 6px;
-  width: 18px;
-  height: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.node-meta {
+  margin-top: 5px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.node-count {
+  display: inline-block;
+  margin-left: 5px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.expand-indicator {
+  position: absolute;
+  right: -9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-}
-
-.map-node.root {
-  width: 235px;
-  min-height: 105px;
-  background: #263b32;
+  background: var(--accent);
   color: white;
-  border: none;
-  padding: 21px;
-  text-align: center;
-  border-radius: 20px;
-  box-shadow: 0 12px 30px #263b3220;
+  font-size: 12px;
+  font-weight: 700;
+  border: 2px solid white;
 }
 
-.map-node.root .node-type { color: #b9d1c0; }
-.map-node.root .node-title { font-size: 20px; }
-.map-node.root .node-subtitle { color: #d2ded5; }
-
-.map-node.root .expand-symbol {
+.node.root .expand-indicator {
   display: none;
 }
 
-.map-node[data-color="green"] { border-left: 4px solid var(--green); }
-.map-node[data-color="blue"] { border-left: 4px solid var(--blue); }
-.map-node[data-color="purple"] { border-left: 4px solid var(--purple); }
-.map-node[data-color="amber"] { border-left: 4px solid var(--amber); }
-
-.map-node.root[data-color] { border-left: none; }
-
-.map-node .node-color-green { color: var(--green); }
-.map-node .node-color-blue { color: var(--blue); }
-.map-node .node-color-purple { color: var(--purple); }
-.map-node .node-color-amber { color: var(--amber); }
-
-/* CONNECTORS */
-
-.connection {
-  fill: none;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  opacity: .7;
-}
-
-.connection.green { stroke: var(--green); }
-.connection.blue { stroke: var(--blue); }
-.connection.purple { stroke: var(--purple); }
-.connection.amber { stroke: var(--amber); }
-
-/* DETAIL PANEL */
-
-#detail-panel {
-  width: 0;
-  overflow: hidden;
-  background: white;
-  border-left: 1px solid #e6eaed;
-  transition: width .25s ease;
+#panel {
+  width: 340px;
   flex-shrink: 0;
-}
-
-#detail-panel.visible {
-  width: 355px;
-}
-
-.panel-inner {
-  width: 355px;
-  height: 100%;
-  overflow-y: auto;
-  padding: 27px 25px;
-}
-
-.panel-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
-}
-
-.panel-top span {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 1px;
-  font-weight: 850;
-  text-transform: uppercase;
-}
-
-.panel-top button {
-  border: 0;
-  background: #f0f3f4;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-#detail-content .detail-kicker {
-  color: #6c9077;
-  font-size: 9px;
-  font-weight: 850;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-#detail-content h2 {
-  font-size: 24px;
-  line-height: 1.2;
-  margin: 8px 0 14px;
-  letter-spacing: -.6px;
-}
-
-#detail-content h3 {
-  font-size: 13px;
-  margin: 22px 0 7px;
-}
-
-#detail-content p,
-#detail-content li {
-  font-size: 12px;
-  color: #697681;
-  line-height: 1.75;
-}
-
-#detail-content ul {
-  padding-left: 18px;
-}
-
-#detail-content li + li { margin-top: 5px; }
-
-.detail-box {
-  background: #f5f8f6;
-  border: 1px solid #e7eee8;
-  border-radius: 12px;
-  padding: 14px;
-  margin-top: 15px;
-}
-
-.detail-box strong {
-  display: block;
-  font-size: 11px;
-  margin-bottom: 5px;
-}
-
-/* CANVAS INFORMATION */
-
-.canvas-hint {
-  position: absolute;
-  bottom: 17px;
-  left: 18px;
-  background: #ffffffdf;
-  border: 1px solid #e7ecee;
-  border-radius: 10px;
-  padding: 9px 12px;
-  color: var(--muted);
-  font-size: 10px;
-  pointer-events: none;
-}
-
-.zoom-label {
-  position: absolute;
-  bottom: 17px;
-  right: 18px;
   background: white;
-  border: 1px solid #e7ecee;
-  border-radius: 9px;
-  padding: 8px 11px;
+  border-left: 1px solid var(--border);
+  padding: 25px;
+  overflow-y: auto;
+}
+
+.panel-label {
+  text-transform: uppercase;
+  letter-spacing: 1px;
   font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+#panel h2 {
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 0 0 14px;
+}
+
+#panel p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #525a68;
+}
+
+#panel h3 {
+  font-size: 12px;
+  margin-top: 25px;
+  margin-bottom: 8px;
+}
+
+.panel-hint {
+  padding: 14px;
+  background: #f5f7fb;
+  border-radius: 11px;
   color: var(--muted);
-  pointer-events: none;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
-/* RESPONSIVE */
-
-@media(max-width: 750px) {
-  .toolbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .main-area { position: relative; }
-
-  #detail-panel.visible {
-    position: absolute;
-    z-index: 8;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    width: min(355px, 92%);
-    box-shadow: -10px 0 30px #26334412;
-  }
-
-  .panel-inner { width: 100%; }
-
-  .map-node { width: 180px; }
-  .map-node.root { width: 215px; }
+.panel-list {
+  padding-left: 17px;
+  font-size: 12px;
+  color: #525a68;
+  line-height: 1.8;
 }
 
+#zoomLabel {
+  min-width: 42px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media (max-width: 800px) {
+  #panel { width: 270px; padding: 18px; }
+  header { padding: 0 14px; }
+  .subtitle { display: none; }
+}
+
+@media (max-width: 600px) {
+  main { flex-direction: column; }
+  #panel {
+    width: 100%;
+    height: 220px;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  #canvas { min-height: 0; }
+}
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-  <a class="brand" href="../../index.html">
-    <span class="brand-icon">✳</span>
-    <span>my notebook</span>
-  </a>
-
-  <nav class="navigation">
-    <a href="../../index.html">Home</a>
-    <a href="index.html">Course</a>
-    <a href="cheat-sheet.html">Cheat Sheet</a>
-    <a class="active" href="mindmap.html">Mindmap</a>
-    <a href="syllabus.html">Syllabus</a>
-  </nav>
-</header>
-
-<div class="workspace">
+<header>
+  <div>
+    <div class="brand">Research Design Mindmap</div>
+    <div class="subtitle">From research topic to methodological application</div>
+  </div>
 
   <div class="toolbar">
-    <div class="toolbar-left">
-      <h1>Research Decision Mindmap</h1>
-      <p>Explore the research process by opening nodes and following branches.</p>
-    </div>
-
-    <div class="controls">
-      <button onclick="resetMap()">Reset map</button>
-      <button onclick="expandAll()">Expand all</button>
-      <button onclick="collapseAll()">Collapse all</button>
-      <button onclick="zoomBy(1.15)">＋ Zoom</button>
-      <button onclick="zoomBy(.87)">− Zoom</button>
-    </div>
+    <button id="zoomOut">−</button>
+    <span id="zoomLabel">100%</span>
+    <button id="zoomIn">+</button>
+    <button id="fitButton">Fit map</button>
+    <button id="resetButton">Reset</button>
   </div>
+</header>
 
-  <div class="main-area">
-
-    <div id="viewport">
-      <div id="world">
-        <svg id="connections"></svg>
-        <div id="nodes"></div>
-      </div>
-
-      <div class="canvas-hint">
-        Click nodes to reveal branches · Drag to move · Scroll to zoom
-      </div>
-
-      <div class="zoom-label" id="zoom-label">100%</div>
+<main>
+  <section id="canvas">
+    <div id="world">
+      <svg id="connections"></svg>
+      <div id="nodes"></div>
     </div>
+  </section>
 
-    <aside id="detail-panel">
-      <div class="panel-inner">
-        <div class="panel-top">
-          <span>Method details</span>
-          <button onclick="closePanel()">×</button>
-        </div>
-        <div id="detail-content">
-          <p>Select a method node to see its explanation.</p>
-        </div>
-      </div>
-    </aside>
-
-  </div>
-</div>
+  <aside id="panel">
+    <div class="panel-label">How to use this map</div>
+    <h2>Start with your research topic.</h2>
+    <p>
+      Click one of the branches to explore the questions that
+      determine your research design.
+    </p>
+    <div class="panel-hint">
+      <strong>Explore:</strong> Click nodes to reveal their
+      branches. Click again to collapse them.
+      <br><br>
+      <strong>Navigate:</strong> Drag the canvas to move around.
+      Use the buttons to zoom or fit the map.
+      <br><br>
+      <strong>Understand:</strong> Select a node to see its
+      methodological explanation here.
+    </div>
+  </aside>
+</main>
 
 <script>
-/* --------------------------------------------------
-   RESEARCH TREE CONTENT
--------------------------------------------------- */
-
-const tree = {
-  id: "root",
-  title: "Democratic Backsliding",
-  subtitle: "Why and how do democracies experience backsliding?",
+const data = {
+  id: "topic",
+  title: "Democratic backsliding",
   type: "Research topic",
-  color: "green",
-  detail: {
-    description: "A hypothetical research topic. The first decision is to establish what the researcher actually wants to find out.",
-    purpose: "Different research questions require different designs and methods."
-  },
+  description:
+    "A hypothetical research topic. The aim is to move from a broad subject to a clearly defined research question, a defensible research design and appropriate methods.",
   children: [
     {
-      id: "compare",
-      title: "Why do countries experience different outcomes?",
-      subtitle: "Compare patterns across cases",
+      id: "question",
+      title: "What do I want to know?",
       type: "Research question",
-      color: "green",
-      detail: {
-        description: "The researcher wants to explain variation between countries or other comparable cases.",
-        purpose: "Identify relationships between explanatory factors (X) and an outcome (Y)."
-      },
+      description:
+        "First establish the intellectual purpose of the study. The question determines what kind of evidence you need and what methodological approach is appropriate.",
       children: [
         {
-          id: "crosscase",
-          title: "Cross-case comparison",
-          subtitle: "Compare multiple cases",
+          id: "describe",
+          title: "Describe a phenomenon",
+          type: "Descriptive question",
+          description:
+            "What does democratic backsliding look like in a particular country? Identify and describe the phenomenon, its characteristics, extent and development.",
+          children: [
+            {
+              id: "descriptive-evidence",
+              title: "Identify indicators and patterns",
+              type: "Research procedure",
+              description:
+                "Define what counts as backsliding. Examine changes in electoral competition, executive constraints, civil liberties and judicial independence. Use reports, legal documents and historical records."
+            }
+          ]
+        },
+        {
+          id: "explain",
+          title: "Explain why or how it happens",
+          type: "Explanatory question",
+          description:
+            "Why does backsliding occur, or through what process does it happen? Identify a possible cause (X), an outcome (Y), and the relationship you want to investigate.",
+          children: [
+            {
+              id: "cause",
+              title: "Causes of an outcome",
+              type: "Research question",
+              description:
+                "Start with the outcome, such as democratic erosion, and investigate the conditions that produced it."
+            },
+            {
+              id: "effect",
+              title: "Effects of a cause",
+              type: "Research question",
+              description:
+                "Start with a proposed cause, such as executive aggrandisement, and investigate its consequences for democratic institutions."
+            },
+            {
+              id: "mechanism",
+              title: "Identify a causal mechanism",
+              type: "Analytical task",
+              description:
+                "Investigate the intervening steps connecting X to Y. A mechanism explains how a cause produces an outcome, rather than merely showing that two variables are associated."
+            }
+          ]
+        },
+        {
+          id: "conditional",
+          title: "Under what conditions?",
+          type: "Conditional question",
+          description:
+            "Investigate when or under which circumstances a relationship occurs. Consider contextual factors that strengthen, weaken or alter the relationship between X and Y.",
+          children: [
+            {
+              id: "conditions-evidence",
+              title: "Compare relevant conditions",
+              type: "Research procedure",
+              description:
+                "Identify theoretically relevant conditions and compare cases or periods in which those conditions differ."
+            }
+          ]
+        },
+        {
+          id: "meaning",
+          title: "How do actors understand it?",
+          type: "Interpretive question",
+          description:
+            "Investigate how political actors understand, justify, experience or construct the phenomenon. The focus is on meaning, interpretation and context.",
+          children: [
+            {
+              id: "interpretive-evidence",
+              title: "Explore meanings and narratives",
+              type: "Research procedure",
+              description:
+                "Examine speeches, interviews, public statements, documents and political language to understand how actors construct the issue."
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      id: "design",
+      title: "What research design fits?",
+      type: "Research design",
+      description:
+        "Choose the overall strategy that connects your research question to the evidence needed to answer it. The design is not the same as the specific data-collection method.",
+      children: [
+        {
+          id: "single-case",
+          title: "Single-case study",
           type: "Research design",
-          color: "green",
-          detail: {
-            description: "Cross-case research compares two or more cases to identify similarities, differences and potential explanations.",
-            application: [
-              "Define the outcome (Y).",
-              "Identify possible explanatory factors (X).",
-              "Select cases with a defensible comparative logic.",
-              "Gather comparable evidence.",
-              "Evaluate patterns and rival explanations."
-            ],
-            limitation: "Comparative patterns do not automatically establish causation."
-          },
+          description:
+            "Study one case in depth. Particularly useful for examining context, sequences, actors and causal mechanisms. The case must be justified rather than selected simply because it is familiar.",
+          children: [
+            {
+              id: "case-selection",
+              title: "Justify case selection",
+              type: "Procedure",
+              description:
+                "Is the case typical, extreme, deviant, influential or otherwise theoretically relevant? Explain what selecting this case allows you to investigate."
+            }
+          ]
+        },
+        {
+          id: "comparative",
+          title: "Comparative case study",
+          type: "Research design",
+          description:
+            "Compare two or more cases to investigate similarities, differences or relationships between conditions and outcomes.",
           children: [
             {
               id: "mssd",
-              title: "MSSD · Most Similar Systems",
-              subtitle: "Similar cases, different outcomes",
-              type: "Case selection",
-              color: "green",
-              detail: {
-                description: "Select cases that are similar in theoretically relevant respects but differ in their outcome (Y).",
-                purpose: "Investigate whether differences in possible explanatory factors (X) help account for variation in Y.",
-                application: [
-                  "Identify cases with different outcomes.",
-                  "Establish which similarities matter theoretically.",
-                  "Identify differences in possible explanatory factors.",
-                  "Compare the evidence across cases."
-                ],
-                example: "Two similarly structured democracies experience different levels of democratic backsliding. What might explain the difference?",
-                limitation: "Cases are never identical. Other differences may still explain the outcome."
-              }
+              title: "Most Similar Systems Design",
+              type: "Comparative strategy",
+              description:
+                "Select cases that are similar in relevant respects but have different outcomes. Investigate which differences might explain the variation."
             },
             {
               id: "mdsd",
-              title: "MDSD · Most Different Systems",
-              subtitle: "Different cases, same outcome",
-              type: "Case selection",
-              color: "green",
-              detail: {
-                description: "Select cases that differ in many respects but share the same outcome (Y).",
-                purpose: "Identify potentially shared explanatory conditions that might account for the common outcome.",
-                application: [
-                  "Select diverse cases with a similar outcome.",
-                  "Identify conditions shared across the cases.",
-                  "Assess whether these conditions are theoretically relevant.",
-                  "Investigate whether they plausibly contribute to the outcome."
-                ],
-                example: "Two very different countries experience democratic transition. What conditions might they share?",
-                limitation: "A common condition is not automatically a causal explanation."
-              }
+              title: "Most Different Systems Design",
+              type: "Comparative strategy",
+              description:
+                "Select cases that differ in relevant respects but share an outcome. Investigate whether a common explanatory factor helps account for that outcome."
             },
             {
-              id: "selection",
-              title: "Other case-selection strategies",
-              subtitle: "Select cases for a specific purpose",
-              type: "Case selection",
-              color: "green",
-              detail: {
-                description: "Different case-selection strategies allow researchers to investigate established relationships, unusual observations and variation.",
-                purpose: "The case must be selected for an explicit analytical reason."
-              },
-              children: [
-                {
-                  id: "typical",
-                  title: "Typical case",
-                  type: "Strategy",
-                  color: "green",
-                  detail: {
-                    description: "A case that fits an established cross-case relationship.",
-                    purpose: "Examine how an established relationship operates in a representative instance.",
-                    limitation: "Typical does not simply mean average or ordinary."
-                  }
-                },
-                {
-                  id: "extreme",
-                  title: "Extreme case",
-                  type: "Strategy",
-                  color: "green",
-                  detail: {
-                    description: "A case with an unusually high or low value on a relevant variable relative to a defensible comparison group.",
-                    purpose: "Investigate a particularly pronounced instance of a phenomenon.",
-                    limitation: "An interesting or dramatic case is not automatically extreme."
-                  }
-                },
-                {
-                  id: "deviant",
-                  title: "Deviant case",
-                  type: "Strategy",
-                  color: "green",
-                  detail: {
-                    description: "A case that departs from an established cross-case relationship or expectation.",
-                    purpose: "Investigate anomalies and develop alternative explanations.",
-                    limitation: "The researcher must first establish the expectation from which the case deviates."
-                  }
-                },
-                {
-                  id: "diverse",
-                  title: "Diverse case",
-                  type: "Strategy",
-                  color: "green",
-                  detail: {
-                    description: "Select cases that vary across theoretically relevant characteristics.",
-                    purpose: "Explore different configurations and forms of variation."
-                  }
-                },
-                {
-                  id: "influential",
-                  title: "Influential case",
-                  type: "Strategy",
-                  color: "green",
-                  detail: {
-                    description: "A case whose inclusion may substantially affect estimates of a broader cross-case relationship.",
-                    purpose: "Investigate whether the wider findings depend disproportionately on a particular observation.",
-                    limitation: "Historical importance or political prominence alone does not make a case influential."
-                  }
-                }
-              ]
+              id: "diverse",
+              title: "Diverse case selection",
+              type: "Comparative strategy",
+              description:
+                "Select cases that vary across theoretically relevant dimensions. This can help explore different configurations and identify patterns."
             }
           ]
-        }
-      ]
-    },
-
-    {
-      id: "process",
-      title: "How did the outcome happen?",
-      subtitle: "Reconstruct a process within a case",
-      type: "Research question",
-      color: "blue",
-      detail: {
-        description: "The researcher is interested in how a particular outcome came about within a particular case.",
-        purpose: "Investigate the process connecting a proposed cause (X) to an outcome (Y)."
-      },
-      children: [
+        },
         {
-          id: "within",
+          id: "within-case",
           title: "Within-case analysis",
-          subtitle: "Study one case in depth",
           type: "Research design",
-          color: "blue",
-          detail: {
-            description: "Within-case research investigates events, decisions and causal processes in depth.",
-            purpose: "Explain how a particular outcome developed."
-          },
+          description:
+            "Investigate what happened inside a particular case. Focus on the sequence of events, decisions, interactions and processes that connect conditions to outcomes.",
           children: [
             {
-              id: "pt",
+              id: "process-tracing",
               title: "Process tracing",
-              subtitle: "Investigate causal mechanisms",
-              type: "Specific method",
-              color: "blue",
-              detail: {
-                description: "Process tracing examines whether and how a proposed cause (X) contributes to an outcome (Y) through a causal mechanism.",
-                purpose: "Establish the steps linking a cause to an outcome, using evidence from within the case.",
-                application: [
-                  "Specify X and Y.",
-                  "State the proposed causal mechanism.",
-                  "Break the mechanism into observable steps.",
-                  "Identify evidence expected at each step.",
-                  "Collect and assess relevant evidence.",
-                  "Consider rival explanations and missing links."
-                ],
-                example: "Concentration of executive power → weakened parliamentary oversight → reduced institutional constraints → democratic backsliding.",
-                limitation: "A chronological sequence is not automatically a causal mechanism. Evidence must support the steps and their causal connections."
-              },
+              type: "Research strategy",
+              description:
+                "Trace the causal process linking X to Y using within-case evidence. Investigate whether the expected mechanism operated and whether the evidence supports the proposed explanation.",
               children: [
                 {
-                  id: "pt-testing",
+                  id: "theory-testing",
                   title: "Theory-testing",
-                  type: "Process tracing type",
-                  color: "blue",
-                  detail: {
-                    description: "Start with an existing theory and test whether its proposed mechanism explains the outcome in the selected case.",
-                    application: ["Derive observable implications from the theory.", "Collect evidence for the proposed mechanism.", "Assess whether the evidence supports the explanation."]
-                  }
+                  type: "Process-tracing approach",
+                  description:
+                    "Start with an existing theoretical explanation and assess whether its proposed causal mechanism is supported by evidence in the case."
                 },
                 {
-                  id: "pt-building",
+                  id: "theory-building",
                   title: "Theory-building",
-                  type: "Process tracing type",
-                  color: "blue",
-                  detail: {
-                    description: "Use evidence from a case to develop a new causal mechanism or explanation where existing theory is insufficient.",
-                    application: ["Investigate the case.", "Identify relevant patterns and sequences.", "Develop a plausible causal mechanism grounded in evidence."]
-                  }
+                  type: "Process-tracing approach",
+                  description:
+                    "Use empirical evidence to develop a plausible causal mechanism or theoretical explanation."
                 },
                 {
-                  id: "pt-outcome",
+                  id: "explaining-outcome",
                   title: "Explaining-outcome",
-                  type: "Process tracing type",
-                  color: "blue",
-                  detail: {
-                    description: "Develop a sufficiently complete explanation of a particular outcome without necessarily seeking to generalise it into a broader theory.",
-                    application: ["Identify the outcome.", "Reconstruct the relevant conditions and events.", "Integrate the evidence into a coherent explanation."]
-                  }
+                  type: "Process-tracing approach",
+                  description:
+                    "Construct a sufficiently complete explanation of a particular outcome in a particular case. The primary goal is explaining that outcome, not necessarily generalising a theory."
                 }
               ]
             }
@@ -695,359 +522,334 @@ const tree = {
     },
 
     {
-      id: "actors",
-      title: "How do actors understand or experience it?",
-      subtitle: "Explore meanings and practices",
-      type: "Research question",
-      color: "purple",
-      detail: {
-        description: "The researcher wants to understand actors' perspectives, interpretations, experiences or everyday practices.",
-        purpose: "Investigate social meanings and behaviour in context."
-      },
+      id: "evidence",
+      title: "What evidence do I need?",
+      type: "Evidence",
+      description:
+        "Determine what information would actually allow you to answer the research question. Consider the source, quality, availability and limitations of the evidence.",
       children: [
         {
           id: "interviews",
           title: "Interviews",
-          subtitle: "Obtain accounts and perspectives",
-          type: "Specific method",
-          color: "purple",
-          detail: {
-            description: "Interviews provide access to participants' accounts, experiences, interpretations and specialised knowledge.",
-            application: [
-              "Identify relevant participants and justify their selection.",
-              "Prepare an interview guide.",
-              "Use clear, open questions and follow-up probes.",
-              "Record and transcribe the material.",
-              "Analyse recurring themes and meaningful differences."
-            ],
-            example: "Interview political journalists, civil servants or opposition politicians about their experience of institutional change.",
-            limitation: "Accounts may be affected by recall, social desirability, selection bias and interviewer influence."
-          },
+          type: "Method",
+          description:
+            "Use interviews to obtain actors' perspectives, experiences, knowledge or interpretations. Semi-structured interviews combine comparability with flexibility.",
           children: [
             {
-              id: "expert",
-              title: "Expert interviews",
-              type: "Interview approach",
-              color: "purple",
-              detail: {
-                description: "Interview people with specialised knowledge of a relevant institution, process or field.",
-                purpose: "Obtain informed assessments and knowledge that may not be publicly documented."
-              }
+              id: "interview-procedure",
+              title: "Prepare and conduct interviews",
+              type: "Procedure",
+              description:
+                "Identify relevant participants, justify selection, develop an interview guide, obtain informed consent, conduct and record interviews appropriately, transcribe and analyse the material."
             },
             {
-              id: "semi",
-              title: "Semi-structured interviews",
-              type: "Interview approach",
-              color: "purple",
-              detail: {
-                description: "Use a common interview guide while allowing follow-up questions and flexibility.",
-                purpose: "Balance comparability across interviews with the opportunity to explore unexpected insights."
-              }
+              id: "interview-limits",
+              title: "Assess limitations",
+              type: "Critical consideration",
+              description:
+                "Consider access, selection bias, recall problems, social desirability, interviewer effects and the relationship between the researcher and participant."
+            }
+          ]
+        },
+        {
+          id: "archives",
+          title: "Archival research",
+          type: "Method",
+          description:
+            "Use historical and institutional records to investigate decisions, events, processes and political developments.",
+          children: [
+            {
+              id: "archive-procedure",
+              title: "Assess documentary sources",
+              type: "Procedure",
+              description:
+                "Examine provenance, authorship, purpose, intended audience, historical context and authenticity. Consider why some records survive while others do not."
             }
           ]
         },
         {
           id: "ethnography",
-          title: "Ethnography",
-          subtitle: "Observe practices in context",
-          type: "Specific method",
-          color: "purple",
-          detail: {
-            description: "Ethnography investigates social practices and interactions through sustained engagement with a relevant setting or community.",
-            application: [
-              "Gain access to a relevant setting.",
-              "Use participant or non-participant observation.",
-              "Record interactions, routines and context in fieldnotes.",
-              "Reflect on the researcher's role and positionality.",
-              "Interpret behaviour within its social context."
-            ],
-            limitation: "Access, reactivity, positionality and ethical concerns shape the evidence."
-          }
+          title: "Ethnography and observation",
+          type: "Method",
+          description:
+            "Study practices, interactions and meanings in their natural social context through sustained observation and engagement.",
+          children: [
+            {
+              id: "ethno-procedure",
+              title: "Observe and document",
+              type: "Procedure",
+              description:
+                "Define the field site and research role, establish access, conduct participant or non-participant observation, keep fieldnotes and reflect on positionality and reactivity."
+            }
+          ]
+        },
+        {
+          id: "documents",
+          title: "Documents and texts",
+          type: "Evidence",
+          description:
+            "Analyse speeches, legislation, policy documents, media content, party manifestos and other textual material.",
+          children: [
+            {
+              id: "content",
+              title: "Qualitative content analysis",
+              type: "Method",
+              description:
+                "Develop a coding frame, define categories and units of analysis, systematically code the material and interpret patterns in the corpus."
+            },
+            {
+              id: "discourse",
+              title: "Discourse analysis",
+              type: "Method",
+              description:
+                "Examine how language constructs meaning, identities, categories and power relations. Attend to framing, assumptions, context and silences."
+            }
+          ]
         }
       ]
     },
 
     {
-      id: "texts",
-      title: "How is the issue documented or represented?",
-      subtitle: "Analyse texts, language and records",
-      type: "Research question",
-      color: "amber",
-      detail: {
-        description: "The researcher wants to study documents, speeches, archives, political communication or historical records.",
-        purpose: "Investigate recorded evidence and the meanings constructed through it."
-      },
+      id: "quality",
+      title: "How do I ensure quality?",
+      type: "Research quality",
+      description:
+        "A defensible study must explain why its evidence and procedures support the conclusions. Methodological rigour requires transparency about both strengths and limitations.",
       children: [
         {
-          id: "archives",
-          title: "Archival research",
-          subtitle: "Reconstruct historical developments",
-          type: "Specific method",
-          color: "amber",
-          detail: {
-            description: "Archival research examines historical documents and records to reconstruct and interpret past developments.",
-            application: [
-              "Identify relevant archives and repositories.",
-              "Assess provenance and authorship.",
-              "Establish the purpose and audience of documents.",
-              "Corroborate records across sources.",
-              "Interpret omissions and silences cautiously."
-            ],
-            limitation: "Archives are incomplete and shaped by decisions about what was created, preserved and made accessible."
-          }
+          id: "validity",
+          title: "Validity",
+          type: "Quality criterion",
+          description:
+            "Does the research actually investigate what it claims to investigate? Consider conceptualisation, measurement and whether the evidence supports the proposed inference."
         },
         {
-          id: "content",
-          title: "Qualitative content analysis",
-          subtitle: "Categorise and interpret material",
-          type: "Specific method",
-          color: "amber",
-          detail: {
-            description: "Qualitative content analysis systematically categorises and interprets material.",
-            application: [
-              "Define the material and unit of analysis.",
-              "Develop categories and a coding frame.",
-              "Code material systematically.",
-              "Revise categories transparently where necessary.",
-              "Interpret patterns and support conclusions with examples."
-            ],
-            limitation: "Categories may oversimplify meaning. Coding decisions must be clear and consistent."
-          }
+          id: "reliability",
+          title: "Reliability and consistency",
+          type: "Quality criterion",
+          description:
+            "Are research procedures sufficiently systematic and transparent? Could another researcher understand how the material was collected, coded and interpreted?"
         },
         {
-          id: "discourse",
-          title: "Discourse analysis",
-          subtitle: "Examine language, meaning and power",
-          type: "Specific method",
-          color: "amber",
-          detail: {
-            description: "Discourse analysis investigates how language constructs meaning, identities, assumptions and power relations.",
-            application: [
-              "Define the discourse, texts, actors and context.",
-              "Examine framing and categories.",
-              "Identify assumptions and silences.",
-              "Analyse how language makes particular interpretations possible.",
-              "Connect textual choices to wider political and social contexts."
-            ],
-            limitation: "Interpretations must be grounded in textual evidence and context."
-          }
+          id: "triangulation",
+          title: "Triangulation",
+          type: "Research strategy",
+          description:
+            "Use different sources, methods or forms of evidence to examine the same phenomenon. Explain how the sources complement or challenge each other."
+        },
+        {
+          id: "ethics",
+          title: "Research ethics",
+          type: "Quality criterion",
+          description:
+            "Consider informed consent, confidentiality, potential harm, power relations, data protection and the researcher's responsibilities."
+        },
+        {
+          id: "limitations",
+          title: "Limitations and scope",
+          type: "Critical assessment",
+          description:
+            "State what the design can and cannot establish. Address case-selection limitations, access to evidence, alternative explanations and the limits of generalisation."
         }
       ]
     }
   ]
 };
 
-/* --------------------------------------------------
-   MAP STATE
--------------------------------------------------- */
+// --------------------------------------------------
+// STATE
+// --------------------------------------------------
 
-const viewport = document.getElementById("viewport");
+const canvas = document.getElementById("canvas");
 const world = document.getElementById("world");
 const nodesLayer = document.getElementById("nodes");
 const svg = document.getElementById("connections");
-const panel = document.getElementById("detail-panel");
-const panelContent = document.getElementById("detail-content");
+const panel = document.getElementById("panel");
 
-const state = {
-  x: 0,
-  y: 0,
-  zoom: 1,
-  expanded: new Set(["root"]),
-  positions: new Map(),
-  selected: null
-};
+let expanded = new Set(["topic"]);
+let selected = "topic";
+
+let scale = 1;
+let offsetX = 0;
+let offsetY = 0;
 
 const NODE_W = 205;
-const NODE_H = 75;
-const ROOT_W = 235;
-const ROOT_H = 105;
-const LEVEL_GAP = 285;
-const SIBLING_GAP = 105;
+const NODE_H = 72;
+const X_GAP = 310;
+const Y_GAP = 110;
 
-const rootDirections = {
-  compare: { dx: -1, dy: -0.5, color: "green" },
-  process: { dx: 1, dy: -0.5, color: "blue" },
-  actors: { dx: -1, dy: 0.5, color: "purple" },
-  texts: { dx: 1, dy: 0.5, color: "amber" }
-};
+// --------------------------------------------------
+// TREE HELPERS
+// --------------------------------------------------
 
-function childrenOf(node) {
+function findNode(node, id) {
+  if (node.id === id) return node;
+
+  for (const child of node.children || []) {
+    const found = findNode(child, id);
+    if (found) return found;
+  }
+
+  return null;
+}
+
+function findParent(node, id) {
+  for (const child of node.children || []) {
+    if (child.id === id) return node;
+
+    const found = findParent(child, id);
+    if (found) return found;
+  }
+
+  return null;
+}
+
+function visibleChildren(node) {
+  if (!expanded.has(node.id)) return [];
   return node.children || [];
 }
 
-function findNode(id, current = tree) {
-  if (current.id === id) return current;
+// --------------------------------------------------
+// LAYOUT
+// --------------------------------------------------
 
-  for (const child of childrenOf(current)) {
-    const result = findNode(id, child);
-    if (result) return result;
-  }
+// Each branch is laid out as its own horizontal tree.
+// The root branches are distributed around the central topic.
 
-  return null;
+function subtreeHeight(node) {
+  const children = visibleChildren(node);
+
+  if (!children.length) return Y_GAP;
+
+  const heights = children.map(subtreeHeight);
+  return Math.max(Y_GAP, heights.reduce((a, b) => a + b, 0));
 }
 
-function parentOf(id, current = tree) {
-  for (const child of childrenOf(current)) {
-    if (child.id === id) return current;
+function layoutBranch(node, x, y, direction, positions) {
+  positions[node.id] = { x, y };
 
-    const result = parentOf(id, child);
-    if (result) return result;
-  }
+  const children = visibleChildren(node);
+  if (!children.length) return;
 
-  return null;
+  const heights = children.map(subtreeHeight);
+  const total = heights.reduce((a, b) => a + b, 0);
+
+  let cursor = y - total / 2;
+
+  children.forEach((child, index) => {
+    const h = heights[index];
+    const childY = cursor + h / 2;
+    const childX = x + direction * X_GAP;
+
+    layoutBranch(child, childX, childY, direction, positions);
+    cursor += h;
+  });
 }
 
-/* --------------------------------------------------
-   NODE POSITIONING
--------------------------------------------------- */
-
-function getDirection(node) {
-  if (rootDirections[node.id]) return rootDirections[node.id];
-
-  let current = node;
-
-  while (current && current.id !== "root") {
-    const parent = parentOf(current.id);
-    if (parent && rootDirections[parent.id]) {
-      return rootDirections[parent.id];
-    }
-    current = parent;
-  }
-
-  return { dx: 1, dy: 0, color: node.color || "green" };
-}
-
-function getRootPosition() {
-  return {
-    x: 0,
-    y: 0,
-    width: ROOT_W,
-    height: ROOT_H
-  };
-}
-
-function getPosition(id) {
-  if (state.positions.has(id)) return state.positions.get(id);
-
-  if (id === "root") {
-    const pos = getRootPosition();
-    state.positions.set(id, pos);
-    return pos;
-  }
-
-  const node = findNode(id);
-  const parent = parentOf(id);
-  const parentPos = getPosition(parent.id);
-  const siblings = childrenOf(parent);
-  const index = siblings.findIndex(n => n.id === id);
-  const direction = getDirection(node);
-
-  const perpendicular = index - (siblings.length - 1) / 2;
-
-  const pos = {
-    x: parentPos.x + direction.dx * LEVEL_GAP,
-    y: parentPos.y + direction.dy * LEVEL_GAP +
-       perpendicular * SIBLING_GAP,
-    width: NODE_W,
-    height: NODE_H
+function calculatePositions() {
+  const positions = {
+    topic: { x: 0, y: 0 }
   };
 
-  state.positions.set(id, pos);
-  return pos;
+  const branches = visibleChildren(data);
+
+  const branchHeights = branches.map(subtreeHeight);
+  const total = branchHeights.reduce((a, b) => a + b, 0);
+
+  let cursor = -total / 2;
+
+  branches.forEach((branch, index) => {
+    const h = branchHeights[index];
+    const y = cursor + h / 2;
+
+    // Alternate branches to the left and right.
+    const direction = index % 2 === 0 ? 1 : -1;
+    const x = direction * X_GAP;
+
+    layoutBranch(branch, x, y, direction, positions);
+    cursor += h;
+  });
+
+  return positions;
 }
 
-/* --------------------------------------------------
-   RENDER MAP
--------------------------------------------------- */
+// --------------------------------------------------
+// RENDER NODES AND CONNECTIONS
+// --------------------------------------------------
 
 function render() {
+  const positions = calculatePositions();
+
   nodesLayer.innerHTML = "";
   svg.innerHTML = "";
 
-  state.positions.clear();
+  const allNodes = [];
 
-  renderNode(tree);
+  function collect(node) {
+    allNodes.push(node);
+    visibleChildren(node).forEach(collect);
+  }
 
-  const bounds = {
-    minX: -1800,
-    minY: -1400,
-    maxX: 1800,
-    maxY: 1400
-  };
+  collect(data);
 
-  svg.setAttribute("width", bounds.maxX - bounds.minX);
-  svg.setAttribute("height", bounds.maxY - bounds.minY);
-  svg.style.left = bounds.minX + "px";
-  svg.style.top = bounds.minY + "px";
-  nodesLayer.style.left = bounds.minX + "px";
-  nodesLayer.style.top = bounds.minY + "px";
+  allNodes.forEach(node => {
+    const pos = positions[node.id];
+    if (!pos) return;
 
-  renderConnections(tree);
+    const el = document.createElement("div");
+    el.className = "node";
 
-  updateTransform();
-}
+    if (node.id === "topic") el.classList.add("root");
+    if (node.id === selected) el.classList.add("selected");
 
-function renderNode(node) {
-  const pos = getPosition(node.id);
-  const element = document.createElement("button");
+    el.style.left = pos.x + "px";
+    el.style.top = pos.y + "px";
 
-  element.className = "map-node";
-  element.dataset.id = node.id;
-  element.dataset.color = node.color || "green";
+    const hasChildren = node.children && node.children.length;
+    const isExpanded = expanded.has(node.id);
 
-  if (node.id === "root") element.classList.add("root");
-  if (state.selected === node.id) element.classList.add("selected");
+    el.innerHTML = `
+      <div class="node-title">${node.title}</div>
+      <div class="node-meta">
+        ${node.type || ""}
+        ${hasChildren ? `<span class="node-count">${node.children.length} branches</span>` : ""}
+      </div>
+      ${hasChildren && node.id !== "topic"
+        ? `<span class="expand-indicator">${isExpanded ? "−" : "+"}</span>`
+        : ""}
+    `;
 
-  element.style.left = (pos.x - pos.width / 2) + "px";
-  element.style.top = (pos.y - pos.height / 2) + "px";
+    el.addEventListener("click", event => {
+      event.stopPropagation();
+      selectNode(node);
 
-  const hasChildren = childrenOf(node).length > 0;
-  const isExpanded = state.expanded.has(node.id);
-
-  element.innerHTML = `
-    <span class="node-type">${node.type || "Method"}</span>
-    <span class="node-title">${escapeHTML(node.title)}</span>
-    ${node.subtitle ? `<span class="node-subtitle">${escapeHTML(node.subtitle)}</span>` : ""}
-    ${hasChildren ? `<span class="expand-symbol">${isExpanded ? "−" : "+"}</span>` : ""}
-  `;
-
-  element.addEventListener("click", event => {
-    event.stopPropagation();
-    selectNode(node.id);
-
-    if (hasChildren) {
-      if (state.expanded.has(node.id)) {
-        collapseBranch(node.id);
-      } else {
-        state.expanded.add(node.id);
+      if (hasChildren) {
+        if (expanded.has(node.id)) {
+          collapseDescendants(node);
+          expanded.delete(node.id);
+        } else {
+          expanded.add(node.id);
+        }
+        render();
       }
-      render();
-    }
+    });
+
+    nodesLayer.appendChild(el);
   });
 
-  nodesLayer.appendChild(element);
+  // Draw connectors after nodes have been positioned.
+  allNodes.forEach(node => {
+    const parent = findParent(data, node.id);
+    if (!parent) return;
 
-  if (hasChildren && state.expanded.has(node.id)) {
-    childrenOf(node).forEach(renderNode);
-  }
-}
+    const a = positions[parent.id];
+    const b = positions[node.id];
+    if (!a || !b) return;
 
-function renderConnections(node) {
-  if (!state.expanded.has(node.id)) return;
-
-  const parentPos = getPosition(node.id);
-
-  childrenOf(node).forEach(child => {
-    const childPos = getPosition(child.id);
-    const direction = getDirection(child);
-
-    const startX = parentPos.x + direction.dx * parentPos.width / 2;
-    const startY = parentPos.y + direction.dy * parentPos.height / 2;
-    const endX = childPos.x - direction.dx * childPos.width / 2;
-    const endY = childPos.y - direction.dy * childPos.height / 2;
-
-    const curveX = (startX + endX) / 2;
-    const curveY = (startY + endY) / 2;
+    const direction = Math.sign(b.x - a.x);
+    const startX = a.x + direction * 105;
+    const endX = b.x - direction * 105;
+    const middleX = (startX + endX) / 2;
 
     const path = document.createElementNS(
       "http://www.w3.org/2000/svg", "path"
@@ -1055,244 +857,220 @@ function renderConnections(node) {
 
     path.setAttribute(
       "d",
-      `M ${startX} ${startY} Q ${curveX} ${startY} ${curveX} ${curveY}
-       Q ${curveX} ${endY} ${endX} ${endY}`
+      `M ${startX} ${a.y}
+       C ${middleX} ${a.y},
+         ${middleX} ${b.y},
+         ${endX} ${b.y}`
     );
 
-    path.setAttribute("class", `connection ${direction.color}`);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "#cbd1dc");
+    path.setAttribute("stroke-width", "2");
+    path.setAttribute("stroke-linecap", "round");
 
     svg.appendChild(path);
-
-    renderConnections(child);
   });
-}
 
-/* --------------------------------------------------
-   EXPANSION AND COLLAPSE
--------------------------------------------------- */
-
-function collapseBranch(id) {
-  const node = findNode(id);
-  if (!node) return;
-
-  function removeDescendants(current) {
-    childrenOf(current).forEach(child => {
-      state.expanded.delete(child.id);
-      removeDescendants(child);
-    });
-  }
-
-  removeDescendants(node);
-  state.expanded.delete(id);
-}
-
-function expandAll() {
-  function visit(node) {
-    if (childrenOf(node).length) {
-      state.expanded.add(node.id);
-      childrenOf(node).forEach(visit);
-    }
-  }
-
-  visit(tree);
-  render();
-}
-
-function collapseAll() {
-  state.expanded = new Set(["root"]);
-  render();
-}
-
-function resetMap() {
-  state.expanded = new Set(["root"]);
-  state.selected = null;
-  closePanel();
-  state.zoom = 1;
-
-  render();
-
-  const rect = viewport.getBoundingClientRect();
-  state.x = rect.width / 2;
-  state.y = rect.height / 2;
-
+  updateSvgBounds(positions);
   updateTransform();
 }
 
-/* --------------------------------------------------
-   DETAIL PANEL
--------------------------------------------------- */
+function updateSvgBounds(positions) {
+  const values = Object.values(positions);
 
-function selectNode(id) {
-  state.selected = id;
-  const node = findNode(id);
+  if (!values.length) return;
 
-  document.querySelectorAll(".map-node").forEach(element => {
-    element.classList.toggle(
-      "selected",
-      element.dataset.id === id
-    );
-  });
+  const minX = Math.min(...values.map(p => p.x)) - 180;
+  const maxX = Math.max(...values.map(p => p.x)) + 180;
+  const minY = Math.min(...values.map(p => p.y)) - 120;
+  const maxY = Math.max(...values.map(p => p.y)) + 120;
 
-  showDetails(node);
+  const width = maxX - minX;
+  const height = maxY - minY;
+
+  svg.setAttribute("width", width);
+  svg.setAttribute("height", height);
+  svg.style.left = minX + "px";
+  svg.style.top = minY + "px";
+  svg.setAttribute("viewBox", `${minX} ${minY} ${width} ${height}`);
 }
 
-function showDetails(node) {
-  if (!node) return;
+function collapseDescendants(node) {
+  (node.children || []).forEach(child => {
+    expanded.delete(child.id);
+    collapseDescendants(child);
+  });
+}
 
-  const detail = node.detail || {};
+// --------------------------------------------------
+// DETAIL PANEL
+// --------------------------------------------------
 
-  let content = `
-    <div class="detail-kicker">${escapeHTML(node.type || "Research node")}</div>
-    <h2>${escapeHTML(node.title)}</h2>
+function selectNode(node) {
+  selected = node.id;
+
+  const children = node.children || [];
+
+  panel.innerHTML = `
+    <div class="panel-label">${node.type || "Research element"}</div>
+    <h2>${node.title}</h2>
+    <p>${node.description || "No additional explanation available."}</p>
+
+    ${children.length ? `
+      <h3>Questions to consider</h3>
+      <ul class="panel-list">
+        ${children.map(child => `<li>${child.title}</li>`).join("")}
+      </ul>
+      <div class="panel-hint">
+        Click the node on the map to reveal these branches.
+      </div>
+    ` : `
+      <h3>End point</h3>
+      <div class="panel-hint">
+        Consider how this method or procedure would work
+        in your specific research scenario. Justify your
+        choice and identify its limitations.
+      </div>
+    `}
   `;
 
-  if (detail.description) {
-    content += `<p>${escapeHTML(detail.description)}</p>`;
-  }
+  document.querySelectorAll(".node").forEach(el => {
+    el.classList.remove("selected");
+  });
 
-  if (detail.purpose) {
-    content += `
-      <div class="detail-box">
-        <strong>What is it for?</strong>
-        <p>${escapeHTML(detail.purpose)}</p>
-      </div>
-    `;
-  }
-
-  if (detail.application) {
-    content += `<h3>How to apply it</h3><ul>`;
-    detail.application.forEach(item => {
-      content += `<li>${escapeHTML(item)}</li>`;
-    });
-    content += `</ul>`;
-  }
-
-  if (detail.example) {
-    content += `
-      <h3>Example</h3>
-      <div class="detail-box">
-        <p>${escapeHTML(detail.example)}</p>
-      </div>
-    `;
-  }
-
-  if (detail.limitation) {
-    content += `
-      <h3>Limitations</h3>
-      <p>${escapeHTML(detail.limitation)}</p>
-    `;
-  }
-
-  panelContent.innerHTML = content;
-  panel.classList.add("visible");
+  renderSelection();
 }
 
-function closePanel() {
-  panel.classList.remove("visible");
+function renderSelection() {
+  const node = document.querySelector(
+    `.node[data-id="${selected}"]`
+  );
+
+  if (node) node.classList.add("selected");
 }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-/* --------------------------------------------------
-   ZOOM AND PAN
--------------------------------------------------- */
+// --------------------------------------------------
+// PAN AND ZOOM
+// --------------------------------------------------
 
 function updateTransform() {
   world.style.transform =
-    `translate(${state.x}px, ${state.y}px) scale(${state.zoom})`;
+    `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
 
-  document.getElementById("zoom-label").textContent =
-    Math.round(state.zoom * 100) + "%";
+  document.getElementById("zoomLabel").textContent =
+    Math.round(scale * 100) + "%";
 }
-
-function zoomBy(amount, anchorX, anchorY) {
-  const oldZoom = state.zoom;
-  const newZoom = Math.max(.35, Math.min(2.2, oldZoom * amount));
-
-  if (anchorX !== undefined) {
-    const ratio = newZoom / oldZoom;
-    state.x = anchorX - (anchorX - state.x) * ratio;
-    state.y = anchorY - (anchorY - state.y) * ratio;
-  }
-
-  state.zoom = newZoom;
-  updateTransform();
-}
-
-viewport.addEventListener("wheel", event => {
-  event.preventDefault();
-
-  const rect = viewport.getBoundingClientRect();
-  const x = event.clientX - rect.left;
-  const y = event.clientY - rect.top;
-
-  zoomBy(event.deltaY < 0 ? 1.08 : .92, x, y);
-}, { passive: false });
 
 let dragging = false;
 let startX = 0;
 let startY = 0;
-let moved = false;
 
-viewport.addEventListener("pointerdown", event => {
-  if (event.target.closest(".map-node")) return;
+canvas.addEventListener("pointerdown", event => {
+  if (event.target.closest(".node")) return;
 
   dragging = true;
-  moved = false;
-  startX = event.clientX - state.x;
-  startY = event.clientY - state.y;
+  startX = event.clientX - offsetX;
+  startY = event.clientY - offsetY;
 
-  viewport.classList.add("dragging");
-  viewport.setPointerCapture(event.pointerId);
+  canvas.classList.add("dragging");
+  canvas.setPointerCapture(event.pointerId);
 });
 
-viewport.addEventListener("pointermove", event => {
+canvas.addEventListener("pointermove", event => {
   if (!dragging) return;
 
-  moved = true;
-  state.x = event.clientX - startX;
-  state.y = event.clientY - startY;
+  offsetX = event.clientX - startX;
+  offsetY = event.clientY - startY;
 
   updateTransform();
 });
 
-viewport.addEventListener("pointerup", () => {
+canvas.addEventListener("pointerup", () => {
   dragging = false;
-  viewport.classList.remove("dragging");
+  canvas.classList.remove("dragging");
 });
 
-viewport.addEventListener("pointercancel", () => {
+canvas.addEventListener("pointercancel", () => {
   dragging = false;
-  viewport.classList.remove("dragging");
+  canvas.classList.remove("dragging");
 });
 
-/* --------------------------------------------------
-   INITIAL VIEW
--------------------------------------------------- */
+function zoom(amount) {
+  scale = Math.max(.35, Math.min(1.8, scale + amount));
+  updateTransform();
+}
 
-function initialPosition() {
-  const rect = viewport.getBoundingClientRect();
+document.getElementById("zoomIn").onclick = () => zoom(.1);
+document.getElementById("zoomOut").onclick = () => zoom(-.1);
 
-  state.x = rect.width / 2;
-  state.y = rect.height / 2;
+canvas.addEventListener("wheel", event => {
+  event.preventDefault();
+  zoom(event.deltaY < 0 ? .06 : -.06);
+}, { passive: false });
+
+// --------------------------------------------------
+// FIT MAP AND RESET
+// --------------------------------------------------
+
+function fitMap() {
+  const positions = calculatePositions();
+  const values = Object.values(positions);
+
+  if (!values.length) return;
+
+  const minX = Math.min(...values.map(p => p.x)) - 140;
+  const maxX = Math.max(...values.map(p => p.x)) + 140;
+  const minY = Math.min(...values.map(p => p.y)) - 100;
+  const maxY = Math.max(...values.map(p => p.y)) + 100;
+
+  const width = maxX - minX;
+  const height = maxY - minY;
+
+  const availableWidth = canvas.clientWidth - 80;
+  const availableHeight = canvas.clientHeight - 80;
+
+  scale = Math.min(
+    availableWidth / width,
+    availableHeight / height,
+    1
+  );
+
+  offsetX = canvas.clientWidth / 2 -
+            ((minX + maxX) / 2) * scale;
+
+  offsetY = canvas.clientHeight / 2 -
+            ((minY + maxY) / 2) * scale;
 
   updateTransform();
 }
 
-render();
+document.getElementById("fitButton").onclick = fitMap;
 
-requestAnimationFrame(initialPosition);
+document.getElementById("resetButton").onclick = () => {
+  expanded = new Set(["topic"]);
+  selected = "topic";
 
-window.addEventListener("resize", initialPosition);
+  selectNode(data);
+  render();
+  fitMap();
+};
 
+// --------------------------------------------------
+// INITIALISE
+// --------------------------------------------------
+
+function initialise() {
+  expanded.add("topic");
+
+  render();
+  selectNode(data);
+
+  requestAnimationFrame(fitMap);
+}
+
+window.addEventListener("resize", fitMap);
+
+initialise();
 </script>
 
 </body>
